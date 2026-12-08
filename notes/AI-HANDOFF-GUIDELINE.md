@@ -165,6 +165,22 @@ Auth: `Authorization: Bearer <SUPPORT_API_TOKEN>` (for n8n/Chatwoot bot) OR `Aut
 
 ---
 
+## 4D. Live Production Deployment & VPS Infrastructure (187.77.77.228)
+
+- **Deploy Status:** Phases 0–3 deployed to `main` at commit `82402cb` via GitHub Actions (`Deploy API (VPS)` and `Deploy Admin (VPS)` both green). Production MongoDB verified `0` duplicate and `0` null `orderId` records across `220` `orders` and `188` `earnings` prior to index rollout.
+- **VPS Specs & Headroom (`187.77.77.228`):** 1 vCPU, 3.8 GiB RAM (`~1.0 GiB` available with Noodle + Chatwoot + n8n running), 6 GiB swap, 50 GiB disk (`~19 GiB` free).
+
+| Service | URL & Host Location | Notes & Configuration |
+|---|---|---|
+| **Noodle API** | `https://foodapp-api.alaaeallam.com` · `/root/noodle/apps/api` (PM2 `noodle-api`) | `.env` configures `SUPPORT_API_TOKEN`, `SUPPORT_WEBHOOK_URL=https://n8n.alaaeallam.com/webhook/noodle-support-alerts`, `SUPPORT_WEBHOOK_SECRET`, `SUPPORT_WATCHERS_ENABLED=false`, `ERPNEXT_SYNC_ENABLED=false`. |
+| **Noodle Admin** | `https://foodapp-admin.alaaeallam.com` · `/root/noodle/apps/admin` (PM2 `noodle-admin`) | Chatwoot Dashboard App sidebar live at `/support/sidebar`. |
+| **Chatwoot v4.20.3** | `https://support.alaaeallam.com` · `/home/alaa/chatwoot` (`127.0.0.1:3005`) | `pgvector/pgvector:pg16`, `redis:7-alpine`, RAM-tuned (`WEB_CONCURRENCY=1`, `RAILS_MAX_THREADS=3`, `SIDEKIQ_CONCURRENCY=3`, `ENABLE_ACCOUNT_SIGNUP=false`). Nginx `/etc/nginx/sites-available/chatwoot` includes WebSocket headers + **`underscores_in_headers on;`** (required for `api_access_token`). Account `1` webhook (`/app/accounts/1/settings/integrations/webhook`, singular path in v4) points to `https://n8n.alaaeallam.com/webhook/chatwoot-noodle-bot` (`message_created`); Dashboard App `Noodle Order Context` points to `https://foodapp-admin.alaaeallam.com/support/sidebar`. |
+| **n8n** | `https://n8n.alaaeallam.com` · `/home/alaa/n8n` (`n8n-n8n-1`, `n8n-postgres-1`) | Wired non-destructively via `/home/alaa/n8n/docker-compose.override.yml` (`N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"`) and `/home/alaa/n8n/.env.noodle` (`NOODLE_API_URL`, `SUPPORT_API_TOKEN`, `CHATWOOT_URL`, `CHATWOOT_ACCOUNT_ID`, `CHATWOOT_API_TOKEN`). Workflow `Noodle — Chatwoot WhatsApp Support Bot` (`dqFtVc0Iz9ZcEu25`) is **Published** and verified `HTTP 200` to both Noodle API and Chatwoot. |
+| **Evolution API** | `https://evolution.alaaeallam.com` · `/home/alaa/evolution-api` (`evoapicloud/evolution-api:latest`) | Existing instance `main` is personal WhatsApp (`+201007777344`) — **do NOT attach `main` to Chatwoot without a phone allowlist** while the auto-reply bot is active. Create a dedicated `noodle-support` instance when a support SIM is ready. |
+| **ERPNext** | Verified locally (`http://localhost:8080`, company `BTB`, `EGP`, 7 accounts + 5 `custom_noodle_ref` fields via `npm run erp:setup -- --apply`) | **Host production ERPNext on a separate 4–8 GB VPS or Frappe Cloud** — do not co-locate on the 3.8 GiB VPS alongside Noodle, Chatwoot, and n8n. |
+
+---
+
 ## 5. Customer Support Reference ("Where's My Order?" & Scenarios)
 
 ### 4-Layer Resolution Model
@@ -195,12 +211,13 @@ Auth: `Authorization: Bearer <SUPPORT_API_TOKEN>` (for n8n/Chatwoot bot) OR `Aut
 
 ## 6. Remaining Roadmap (What to Build Next)
 
-- **Phase 2 — Support UI, Automation & Proactive Jobs (DONE):**
-  - ✅ Chatwoot Dashboard App sidebar in `apps/admin` (`/support/sidebar`), proactive Bull/on-demand watchers (`queue/supportWatchers.js`, `POST /support/watchers/run`), `supportNotifier.js` (`computeChatwootIdentityHash` + signed webhook alerts), and importable n8n workflow (`apps/api/integrations/n8n-chatwoot-whatsapp-bot.json`).
-  - *Optional scaling/app tasks:* Mount Chatwoot widget in `apps/app` & `apps/web` using `computeChatwootIdentityHash`, and replace in-memory `PubSub` (`helpers/pubsub.js`) with Redis PubSub before running >1 API instance.
-- **Phase 3 — ERPNext Activation & Reconciliation (DONE — tooling & jobs ready):**
-  - ✅ Provisioning helpers (`helpers/erpProvisioner.js`, `npm run erp:setup -- --check|--apply|--sync-parties`), `ReconciliationReport` model, `backfillMissingDeliveredEvents`, `reconcileDate` + nightly `0 2 * * *` Bull job, ops endpoints (`/support/erp/reconciliation*`, `/support/erp/check-setup`), and local Docker Compose template.
-  - *When deploying to live ERPNext:* Run `npm run erp:setup -- --apply --sync-parties`, create any missing accounts reported, then set `ERPNEXT_SYNC_ENABLED=true`.
+- **Phase 2 & Production Support Stack (LIVE on VPS):**
+  - ✅ Chatwoot Dashboard App sidebar in `apps/admin` (`/support/sidebar`), proactive watchers (`queue/supportWatchers.js`, `POST /support/watchers/run`), `supportNotifier.js`, and importable n8n workflow (`apps/api/integrations/n8n-chatwoot-whatsapp-bot.json`).
+  - ✅ Live on `187.77.77.228`: Noodle API + Admin (`82402cb`), Chatwoot v4.20.3 (`https://support.alaaeallam.com`), and n8n (`https://n8n.alaaeallam.com`, `dqFtVc0Iz9ZcEu25` published).
+  - *Remaining activation:* Connect a dedicated WhatsApp SIM via Evolution API instance `noodle-support`; add an `n8n` `noodle-support-alerts` workflow before setting `SUPPORT_WATCHERS_ENABLED=true`.
+- **Phase 3 — ERPNext Activation & Reconciliation (TOOLING DONE — Ready for Separate ERPNext Host):**
+  - ✅ Provisioning helpers (`helpers/erpProvisioner.js`, `npm run erp:setup -- --check|--apply|--sync-parties`), `ReconciliationReport` model, `backfillMissingDeliveredEvents`, `reconcileDate` + nightly `0 2 * * *` Bull job, and ops endpoints (`/support/erp/reconciliation*`, `/support/erp/check-setup`). Verified locally against ERPNext (`BTB` / `EGP`).
+  - *When deploying production ERPNext (separate 4–8 GB VPS or Frappe Cloud):* Run `npm run erp:setup -- --apply --sync-parties`, create any missing accounts reported, add `ERPNEXT_*` vars to `/root/noodle/apps/api/.env`, and set `ERPNEXT_SYNC_ENABLED=true`.
 - **Phase 4 — Egypt Localization & Scale (Recommended Next):**
   - Integrate **Paymob / Kashier** payment & automated refund APIs (handle `ORDER_CANCELLED_PAID`).
   - Add rider COD cash-in-hand ledger (`cashCollected` vs handed over).
@@ -211,10 +228,10 @@ Auth: `Authorization: Bearer <SUPPORT_API_TOKEN>` (for n8n/Chatwoot bot) OR `Aut
 
 ## 7. Hard Rules & Pitfalls for Any AI Model
 
-1. **Test first & after edits:** Run `cd /Users/alaaeallam/dev/enatega/Noodle/apps/api && npm test` (must pass 25/25 offline) and `npx eslint` on edited/new files.
+1. **Test first & after edits:** Run `cd /Users/alaaeallam/dev/enatega/Noodle/apps/api && npm test` (must pass 25/25 offline; `test/phase1.test.js` and `test/phase3.test.js` isolate `ERPNEXT_URL` and `ERPNEXT_ACCOUNT_*` from local `.env`) and `npx eslint` on edited/new files.
 2. **Code style:** `apps/api` is CommonJS (`require`/`module.exports`), `standard` ESLint (`space-before-function-paren: ["error", "never"]`, 2 spaces, single quotes, no semicolons).
 3. **Never connect to Redis/Mongo at import time:** Follow `queue/erpSync.js` (lazy initialization gated by feature flags) so tests and CLI checks never hang on sockets.
 4. **Preserve GraphQL client compatibility:** Keep existing mutation/query arguments; compute financial numbers on the server.
 5. **POS orders have `user: null`:** Always guard `if (order.user)` before calling `.toString()`, `User.findById`, `publishToUser`, or user notifications.
-6. **Production index cleanup:** Clean up any legacy duplicate `orderId` documents in `orders` and `earnings` MongoDB collections before running unique index creation in production.
+6. **Nginx underscores & Evolution safety:** Keep `underscores_in_headers on;` in `/etc/nginx/sites-available/chatwoot` so `api_access_token` is never stripped, and never attach personal Evolution API instance `main` directly to Chatwoot while auto-reply is active.
 7. **Do not commit sensitive/untracked files:** Ignore `.DS_Store`, `Noodle-Security-Assessment-2026-08-18.pdf`, and verify `serviceAccountKey.json` / `.env` files before pushing.

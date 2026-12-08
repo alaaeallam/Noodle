@@ -58,6 +58,8 @@ export default function SupportSidebarPage() {
   const [query, setQuery] = useState('');
   const [tokenOverride, setTokenOverride] = useState('');
   const [showTokenBox, setShowTokenBox] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [hasAdminSession, setHasAdminSession] = useState(false);
 
   const [chatwootContact, setChatwootContact] = useState<ChatwootContact | null>(null);
   const [customerData, setCustomerData] = useState<SupportCustomerResponse | null>(null);
@@ -145,6 +147,8 @@ export default function SupportSidebarPage() {
 
   // Restore saved token override & URL query params on mount
   useEffect(() => {
+    setMounted(true);
+    setHasAdminSession(Boolean(getToken()));
     const saved =
       typeof window !== 'undefined'
         ? window.sessionStorage.getItem('noodle.support.token') || ''
@@ -189,13 +193,23 @@ export default function SupportSidebarPage() {
       if (contact.phone_number) {
         setMode('phone');
         setQuery(contact.phone_number);
-        runSearch('phone', contact.phone_number);
+        const storedToken =
+          typeof window !== 'undefined'
+            ? window.sessionStorage.getItem('noodle.support.token') || ''
+            : '';
+        runSearch('phone', contact.phone_number, tokenOverride || storedToken);
       }
     };
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [runSearch]);
+  }, [runSearch, tokenOverride]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
+      window.parent.postMessage('chatwoot-dashboard-app:fetch-info', '*');
+    }
+  }, []);
 
   const handleTokenChange = (val: string) => {
     setTokenOverride(val);
@@ -276,7 +290,7 @@ export default function SupportSidebarPage() {
     }
   };
 
-  const hasToken = Boolean(tokenOverride.trim() || getToken());
+  const hasToken = Boolean(tokenOverride.trim() || hasAdminSession);
   const allOrders: SupportOrder[] = customerData
     ? [
         ...customerData.activeOrders,
@@ -324,7 +338,7 @@ export default function SupportSidebarPage() {
             </div>
           )}
 
-          {!hasToken && (
+          {mounted && !hasToken && (
             <div className="bg-amber-50 border border-amber-200 text-amber-800 rounded p-2 text-[11px]">
               No Admin session detected. Sign in to Noodle Admin or click{' '}
               <strong>Token</strong> above to authenticate.
