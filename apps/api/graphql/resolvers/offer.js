@@ -1,5 +1,6 @@
 const Offer = require('../../models/offer')
 const { transformOffer } = require('./merge')
+const { requireRole, ADMIN_ROLES } = require('../../helpers/guards')
 module.exports = {
   Query: {
     offers: async(_, args, context) => {
@@ -14,6 +15,7 @@ module.exports = {
   },
   Mutation: {
     createOffer: async(_, args, { req, res }) => {
+      requireRole(req, ADMIN_ROLES)
       console.log('createOffer')
       try {
         const offer = new Offer({
@@ -28,6 +30,7 @@ module.exports = {
       }
     },
     editOffer: async(_, args, context) => {
+      requireRole(context.req, ADMIN_ROLES)
       console.log('editOffer')
       try {
         const offer = await Offer.findById(args.offer._id)
@@ -41,6 +44,7 @@ module.exports = {
       }
     },
     deleteOffer: async(_, args, context) => {
+      requireRole(context.req, ADMIN_ROLES)
       console.log('deleteOffer')
       try {
         const offer = await Offer.findById(args.id)
@@ -52,6 +56,7 @@ module.exports = {
       }
     },
     addRestaurantToOffer: async(_, { id, restaurant }, { req, res }) => {
+      requireRole(req, ADMIN_ROLES)
       console.log('addRestaurantToOffer')
       try {
         const offer = await Offer.findById(id)

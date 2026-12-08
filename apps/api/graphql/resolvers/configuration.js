@@ -6,13 +6,29 @@ const { recordAuditLog } = require('../../helpers/auditLog')
 // trail must record WHICH fields an admin changed, never the actual values.
 const auditFieldsUpdated = fields => ({ fieldsUpdated: fields })
 
+const PRIVATE_CONFIG_KEYS = [
+  'secretKey',
+  'clientSecret',
+  'password',
+  'twilioAccountSid',
+  'twilioAuthToken',
+  'sendGridApiKey',
+  'sendGridPassword',
+  'cloudinaryApiKey',
+  'apiSentryUrl',
+  'testOtp'
+]
+
 module.exports = {
   Query: {
-    configuration: async() => {
+    configuration: async(_, args, context) => {
       console.log('configuration')
+      const isAdmin = Boolean(
+        context?.req?.isAuth && ADMIN_ROLES.has(context.req.userType || '')
+      )
       const configuration = await Configuration.findOne()
-      if (!configuration) {
-        return {
+      const doc = !configuration
+        ? {
           _id: '',
           email: '',
           password: '',
@@ -67,11 +83,16 @@ module.exports = {
           skipMobileVerification: false,
           skipEmailVerification: false
         }
+        : {
+          ...configuration._doc,
+          _id: configuration.id
+        }
+      if (!isAdmin) {
+        for (const key of PRIVATE_CONFIG_KEYS) {
+          doc[key] = ''
+        }
       }
-      return {
-        ...configuration._doc,
-        _id: configuration.id
-      }
+      return doc
     },
     getVersions: async() => {
       const configuration = await Configuration.findOne()

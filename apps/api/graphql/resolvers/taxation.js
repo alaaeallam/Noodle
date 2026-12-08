@@ -1,4 +1,5 @@
 const Taxation = require('../../models/taxation')
+const { requireRole, ADMIN_ROLES } = require('../../helpers/guards')
 
 module.exports = {
   Query: {
@@ -25,6 +26,7 @@ module.exports = {
   },
   Mutation: {
     createTaxation: async(_, args, context) => {
+      requireRole(context.req, ADMIN_ROLES)
       console.log('createTaxation')
       try {
         const count = await Taxation.countDocuments({
@@ -46,6 +48,7 @@ module.exports = {
       }
     },
     editTaxation: async(_, args, context) => {
+      requireRole(context.req, ADMIN_ROLES)
       console.log('editTaxation')
       try {
         const taxation = await Taxation.findById(args.taxationInput._id)

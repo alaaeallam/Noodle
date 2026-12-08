@@ -1779,6 +1779,7 @@ const typeDefs = gql`
       name: String
       notificationToken: String
       isActive: Boolean
+      idToken: String
     ): AuthData!
     ownerLogin(email: String!, password: String!): OwnerAuthData!
     createUser(userInput: UserInput): AuthData!
@@ -1896,8 +1897,8 @@ const typeDefs = gql`
     pushToken(token: String): User!
     updateOrderStatus(id: String!, status: String!, reason: String): Order!
     uploadToken(id: String!, pushToken: String!): OwnerData!
-    forgotPassword(email: String!, otp: String!): ForgotPassword!
-    resetPassword(password: String!, email: String!): ForgotPassword!
+    forgotPassword(email: String!, otp: String): ForgotPassword!
+    resetPassword(password: String!, email: String!, otp: String): ForgotPassword!
     vendorResetPassword(oldPassword: String!, newPassword: String!): Boolean!
     deleteCategory(id: String!, restaurant: String!): Restaurant!
     deleteFood(

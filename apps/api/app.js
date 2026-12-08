@@ -17,12 +17,14 @@ const { useServer } = require('graphql-ws/use/ws')
 const config = require('./config.js')
 const graphqlTools = require('@graphql-tools/schema')
 const { startSupportWatchers } = require('./queue/supportWatchers')
+const { createDepthLimitRule } = require('./helpers/graphqlDepthLimit')
 
 console.log('[boot] JWT_SECRET present?', !!process.env.JWT_SECRET)
 const http = require('http')
 const populateCountries = require('./helpers/populate-countries-data.js')
 async function startApolloServer() {
   const app = express()
+  app.disable('x-powered-by')
   const httpServer = http.createServer(app)
 
   // initializing bug reporting platform i.e Sentry
@@ -48,6 +50,7 @@ async function startApolloServer() {
     cache: 'bounded',
 
     introspection: config.NODE_ENV !== 'production',
+    validationRules: [createDepthLimitRule(12)],
     formatError: formattedError => {
       console.error('[GraphQL Error]', JSON.stringify(formattedError, null, 2))
       // Security: never let a stack trace reach the client response in
@@ -61,7 +64,30 @@ async function startApolloServer() {
   const GRAPHQL_PATH = '/graphql'
 
   const wsServer = new WebSocketServer({ noServer: true })
-  useServer({ schema }, wsServer)
+  useServer(
+    {
+      schema,
+      onConnect: ctx => {
+        const authHeader =
+          ctx?.connectionParams?.authorization ||
+          ctx?.connectionParams?.Authorization ||
+          ''
+        const auth = isAuthenticated({ headers: { authorization: authHeader } })
+        if (process.env.WS_AUTH_REQUIRED === 'true' && !auth.isAuth) {
+          return false
+        }
+        return { req: auth }
+      },
+      context: ctx => {
+        const authHeader =
+          ctx?.connectionParams?.authorization ||
+          ctx?.connectionParams?.Authorization ||
+          ''
+        return { req: isAuthenticated({ headers: { authorization: authHeader } }) }
+      }
+    },
+    wsServer
+  )
 
   const attachSubscriptionUpgradeRouting = httpServer => {
     httpServer.on('upgrade', (request, socket, head) => {
@@ -83,6 +109,18 @@ async function startApolloServer() {
   app.engine('ejs', engines.ejs)
   app.set('views', './views')
   app.set('view engine', 'ejs')
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff')
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+    res.setHeader('X-Frame-Options', 'DENY')
+    if (config.NODE_ENV === 'production') {
+      res.setHeader(
+        'Strict-Transport-Security',
+        'max-age=31536000; includeSubDomains'
+      )
+    }
+    next()
+  })
 
   // Use JSON parser for all non-webhook routes. The default 100kb limit
   // rejects base64-encoded image uploads (uploadImageToS3) before they ever
@@ -103,7 +141,12 @@ async function startApolloServer() {
   const isAllowedOrigin = origin => {
     if (!origin) return true
     if (allowedOrigins.includes(origin)) return true
-    if (/^https?:\/\/localhost(:\d+)?$/.test(origin)) return true
+    if (
+      config.NODE_ENV !== 'production' &&
+      /^https?:\/\/localhost(:\d+)?$/.test(origin)
+    ) {
+      return true
+    }
     return false
   }
   app.use((req, res, next) => {
@@ -125,7 +168,7 @@ async function startApolloServer() {
   app.use(
     GRAPHQL_PATH,
     expressMiddleware(server, {
-      context: async ({ req, res }) => {
+      context: async({ req, res }) => {
         const { isAuth, userId, userType, restaurantId } = isAuthenticated(req)
         req.isAuth = isAuth
         req.userId = userId

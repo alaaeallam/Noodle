@@ -1,10 +1,13 @@
 // apps/api/graphql/resolvers/auth.js
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const path = require('path');
 const User = require('../../models/user');
 const Owner = require('../../models/owner');
 const Reset = require('../../models/reset');
 const Rider = require('../../models/rider');
+const Configuration = require('../../models/configuration');
+const { requireAuth, ADMIN_ROLES } = require('../../helpers/guards');
 const { sign, TOKEN_EXP_SECONDS } = require('../../helpers/jwt');
 const { transformUser, transformOwner } = require('./merge');
 const { sendEmail } = require('../../helpers/email');
@@ -15,6 +18,31 @@ const {
 } = require('../../helpers/templates');
 const { v4 } = require('uuid');
 const { rateLimitByIp } = require('../../helpers/rateLimit');
+
+const ALLOWED_LOGIN_TYPES = new Set(['default', 'google', 'apple']);
+
+const hashOtp = otp => crypto.createHash('sha256').update(String(otp)).digest('hex');
+
+const safeHexEqual = (a, b) => {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(a, 'utf8'), Buffer.from(b, 'utf8'));
+};
+
+const verifyGoogleIdToken = async (idToken, expectedEmail) => {
+  const res = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`);
+  if (!res.ok) throw new Error('Invalid Google identity token');
+  const info = await res.json();
+  const emailVerified = info.email_verified === true || info.email_verified === 'true';
+  if (!emailVerified || !info.email) throw new Error('Google email not verified');
+  if (expectedEmail && String(info.email).toLowerCase() !== String(expectedEmail).toLowerCase()) {
+    throw new Error('Google token email mismatch');
+  }
+  const cfg = await Configuration.findOne();
+  const allowedClientIds = [cfg?.webClientID, cfg?.androidClientID, cfg?.iOSClientID, cfg?.expoClientID].filter(Boolean);
+  if (allowedClientIds.length > 0 && !allowedClientIds.includes(info.aud)) {
+    throw new Error('Google token audience mismatch');
+  }
+};
 
 module.exports = {
   Mutation: {
@@ -99,17 +127,31 @@ adminLogin: async (_, { email, password }, { req }) => {
 
     login: async (
       _,
-      { appleId, email, password, type, name, notificationToken },
+      { appleId, email, password, type, name, notificationToken, idToken },
       { req }
     ) => {
       rateLimitByIp('login', req, { max: 10, windowMs: 15 * 60 * 1000 });
+      if (!ALLOWED_LOGIN_TYPES.has(type)) {
+        throw new Error('Invalid login type');
+      }
+
+      if (type === 'google' || type === 'apple') {
+        if (process.env.ALLOW_UNVERIFIED_SOCIAL_LOGIN !== 'true') {
+          if (type === 'google' && idToken) {
+            await verifyGoogleIdToken(idToken, email);
+          } else {
+            throw new Error('Verified social identity token is required');
+          }
+        }
+      }
+
       let isNewUser = false;
 
       let user = appleId
         ? await User.findOne({ appleId })
         : await User.findOne({ email });
 
-      if (!user && appleId) {
+      if (!user && appleId && type === 'apple') {
         isNewUser = true;
         user = new User({
           appleId,
@@ -142,6 +184,9 @@ adminLogin: async (_, { email, password }, { req }) => {
       }
 
       if (type === 'default') {
+        if (!password || !user.password) {
+          throw new Error('Invalid credentials!');
+        }
         const isEqual = await bcrypt.compare(password, user.password);
         if (!isEqual) {
           throw new Error('Invalid credentials!');
@@ -234,23 +279,32 @@ adminLogin: async (_, { email, password }, { req }) => {
       }
     },
 
-    forgotPassword: async (_, { email, otp }, { req }) => {
+    forgotPassword: async (_, { email }, { req }) => {
       rateLimitByIp('forgotPassword', req, { max: 5, windowMs: 15 * 60 * 1000 });
       const user = await User.findOne({ email });
       if (!user) {
         throw new Error('User does not exist!');
       }
 
-      // generate token
+      await Reset.updateMany(
+        { user: user._id, used: { $ne: true } },
+        { $set: { used: true } }
+      );
+
+      // Server always generates OTP rather than trusting client-supplied values
+      const serverOtp = String(crypto.randomInt(100000, 1000000));
       const token = v4();
       const reset = new Reset({
         user: user.id,
         token,
+        otpHash: hashOtp(serverOtp),
+        expiresAt: new Date(Date.now() + 15 * 60 * 1000),
+        used: false,
       });
 
       await reset.save();
-      const resetPasswordTemp = await resetPasswordTemplate(otp);
-      const resetPasswordTxt = resetPasswordText(otp);
+      const resetPasswordTemp = await resetPasswordTemplate(serverOtp);
+      const resetPasswordTxt = resetPasswordText(serverOtp);
       const attachment = path.join(
         __dirname,
         '../../public/assets/tempImages/btb.png'
@@ -266,12 +320,33 @@ adminLogin: async (_, { email, password }, { req }) => {
       return { result: true };
     },
 
-    resetPassword: async (_, { password, email }, { req }) => {
+    resetPassword: async (_, { password, email, otp }, { req }) => {
       rateLimitByIp('resetPassword', req, { max: 5, windowMs: 15 * 60 * 1000 });
+      if (!otp || typeof otp !== 'string') {
+        throw new Error('Valid reset OTP is required');
+      }
+      if (!password || String(password).length < 6) {
+        throw new Error('Password must be at least 6 characters');
+      }
+
       const user = await User.findOne({ email });
       if (!user) {
-        throw new Error('Something went wrong. Please try again later!');
+        throw new Error('Invalid or expired reset OTP');
       }
+
+      const reset = await Reset.findOne({
+        user: user._id,
+        used: { $ne: true },
+        expiresAt: { $gt: new Date() },
+      }).sort({ createdAt: -1 });
+
+      if (!reset || !reset.otpHash || !safeHexEqual(reset.otpHash, hashOtp(otp.trim()))) {
+        throw new Error('Invalid or expired reset OTP');
+      }
+
+      reset.used = true;
+      await reset.save();
+
       const hashedPassword = await bcrypt.hash(password, 12);
       user.password = hashedPassword;
       await user.save();
@@ -300,8 +375,12 @@ adminLogin: async (_, { email, password }, { req }) => {
       }
     },
 
-    uploadToken: async (_, args) => {
-      console.log(args.pushToken);
+    uploadToken: async (_, args, { req }) => {
+      requireAuth(req);
+      const isAdmin = ADMIN_ROLES.has(req.userType || '');
+      if (!isAdmin && String(req.userId) !== String(args.id)) {
+        throw new Error('Forbidden');
+      }
       const user = await Owner.findById(args.id);
       if (!user) {
         throw new Error('User not found');
@@ -311,6 +390,7 @@ adminLogin: async (_, { email, password }, { req }) => {
       return {
         ...result._doc,
         _id: result.id,
+        password: '',
       };
     },
   },

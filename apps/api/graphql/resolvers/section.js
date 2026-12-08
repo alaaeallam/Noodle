@@ -1,6 +1,7 @@
 const Section = require('../../models/section')
 const Restaurant = require('../../models/restaurant')
 const { transformSection } = require('./merge')
+const { requireRole, ADMIN_ROLES } = require('../../helpers/guards')
 module.exports = {
   Query: {
     sections: async(_, args, context) => {
@@ -15,6 +16,7 @@ module.exports = {
   },
   Mutation: {
     createSection: async(_, args, { req, res }) => {
+      requireRole(req, ADMIN_ROLES)
       console.log('createSections: ', args)
       try {
         const section = new Section({
@@ -35,6 +37,7 @@ module.exports = {
       }
     },
     editSection: async(_, args, context) => {
+      requireRole(context.req, ADMIN_ROLES)
       // db.inventory.update(
       //   { _id: 2 },
       //   { $addToSet: { tags: { $each: [ "camera", "electronics", "accessories" ] } } }
@@ -66,6 +69,7 @@ module.exports = {
       }
     },
     deleteSection: async(_, args, context) => {
+      requireRole(context.req, ADMIN_ROLES)
       console.log('deleteSection')
       try {
         const section = await Section.findById(args.id)

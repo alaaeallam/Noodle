@@ -11,6 +11,16 @@ const ResetSchema = new Schema(
     token: {
       type: String,
       required: true
+    },
+    otpHash: {
+      type: String
+    },
+    expiresAt: {
+      type: Date
+    },
+    used: {
+      type: Boolean,
+      default: false
     }
   },
   { timestamps: true }

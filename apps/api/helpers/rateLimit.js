@@ -35,9 +35,14 @@ setInterval(() => {
 }, 10 * 60 * 1000).unref();
 
 const getClientIp = (req) => {
+  const realIp = req?.headers?.['x-real-ip'];
+  if (realIp && typeof realIp === 'string') return realIp.trim();
   const forwarded = req?.headers?.['x-forwarded-for'];
-  if (forwarded) return forwarded.split(',')[0].trim();
-  return req?.ip || req?.connection?.remoteAddress || 'unknown';
+  if (forwarded && typeof forwarded === 'string') {
+    const parts = forwarded.split(',').map(s => s.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
+  }
+  return req?.socket?.remoteAddress || req?.ip || 'unknown';
 };
 
 // Convenience wrapper: rate-limit a named endpoint by client IP.
