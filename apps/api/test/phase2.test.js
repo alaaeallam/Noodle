@@ -363,3 +363,43 @@ test('integrations: n8n-chatwoot-whatsapp-bot.json is valid and wired to Noodle 
   assert.ok(raw.includes('$env.SUPPORT_API_TOKEN'))
   assert.ok(raw.includes('$env.CHATWOOT_API_TOKEN'))
 })
+
+test('integrations: n8n-noodle-support-alerts.json is valid and posts private Chatwoot ops alerts', () => {
+  const wfPath = path.join(
+    __dirname,
+    '../integrations/n8n-noodle-support-alerts.json'
+  )
+  const raw = fs.readFileSync(wfPath, 'utf8')
+  const wf = JSON.parse(raw)
+
+  assert.ok(Array.isArray(wf.nodes) && wf.nodes.length >= 10)
+  assert.ok(wf.connections && typeof wf.connections === 'object')
+
+  const names = new Set(wf.nodes.map(n => n.name))
+  assert.ok(names.has('Noodle Alert Webhook'))
+  assert.ok(names.has('Compute HMAC Signature'))
+  assert.ok(names.has('Verify Signature & Format Alert'))
+  assert.ok(names.has('Post Private Ops Alert Note'))
+  assert.ok(raw.includes('$env.SUPPORT_WEBHOOK_SECRET'))
+  assert.ok(raw.includes('$env.CHATWOOT_API_TOKEN'))
+  assert.ok(raw.includes('private: true') || raw.includes('"private": true'))
+})
+
+test('integrations: n8n-noodle-watchers-cron.json schedules POST /support/watchers/run', () => {
+  const wfPath = path.join(
+    __dirname,
+    '../integrations/n8n-noodle-watchers-cron.json'
+  )
+  const raw = fs.readFileSync(wfPath, 'utf8')
+  const wf = JSON.parse(raw)
+
+  assert.ok(Array.isArray(wf.nodes) && wf.nodes.length >= 2)
+  assert.ok(wf.connections && typeof wf.connections === 'object')
+
+  const names = new Set(wf.nodes.map(n => n.name))
+  assert.ok(names.has('Every 3 Minutes'))
+  assert.ok(names.has('Run Noodle Support Watchers'))
+  assert.ok(raw.includes('$env.NOODLE_API_URL'))
+  assert.ok(raw.includes('$env.SUPPORT_API_TOKEN'))
+  assert.ok(raw.includes('/support/watchers/run'))
+})

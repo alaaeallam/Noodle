@@ -1,0 +1,353 @@
+{
+  "name": "Noodle — Proactive Ops Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "noodle-support-alerts",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-alert-webhook",
+      "name": "Noodle Alert Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ JSON.stringify($json.body || {}) }}",
+        "dataPropertyName": "computedSignature",
+        "secret": "={{ $env.SUPPORT_WEBHOOK_SECRET || 'unsigned' }}",
+        "encoding": "hex"
+      },
+      "id": "node-compute-hmac",
+      "name": "Compute HMAC Signature",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [440, 300],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const webhookItem = $('Noodle Alert Webhook').first().json || {};\nconst headers = webhookItem.headers || {};\nconst body = webhookItem.body || {};\nconst secret = $env.SUPPORT_WEBHOOK_SECRET || '';\nconst sigHeader = String(headers['x-noodle-signature'] || headers['X-Noodle-Signature'] || '').trim();\nconst computed = String($json.computedSignature || '').trim();\n\nlet valid = true;\nlet signatureNote = 'Verified (HMAC-SHA256)';\nif (secret) {\n  const expected = `sha256=${computed}`;\n  valid = Boolean(sigHeader && computed && sigHeader.toLowerCase() === expected.toLowerCase());\n} else {\n  signatureNote = 'Unsigned mode (set SUPPORT_WEBHOOK_SECRET in n8n to enforce)';\n}\n\nconst type = String(body.type || 'UNKNOWN_ALERT');\nconst orderId = body.orderId || 'N/A';\nconst customerPhone = body.customerPhone || 'N/A';\nconst timestamp = body.timestamp || new Date().toISOString();\nconst p = body.payload || {};\n\nconst formatters = {\n  RESTAURANT_TIMEOUT_WARNING: () =>\n    `⚠️ Restaurant Timeout Warning (${orderId})\\nRestaurant hasn't accepted after ${p.warnMin ?? 5} min.`,\n  RESTAURANT_TIMEOUT_CANCELLED: () =>\n    `🛑 Auto-Cancelled Timeout (${orderId})\\nReason: ${p.reason || 'Restaurant did not respond'}\\nPayment: ${p.paymentStatus || 'UNKNOWN'}${p.refundRequired ? ' (REFUND REQUIRED)' : ''}`,\n  NO_RIDER_AVAILABLE: () =>\n    `🛵 No Rider Available (${orderId})\\nReady for pickup: ${p.isReadyToPickUp ? 'YES' : 'no'}\\nAccepted at: ${p.acceptedAt || 'N/A'}`,\n  ORDER_DELAYED: () =>\n    `⏰ Order Delayed (${orderId})\\nLate by: ${p.minutesLate ?? '?'} min | Status: ${p.orderStatus || 'N/A'}\\nPromised completion: ${p.completionTime || 'N/A'}`,\n  STRIPE_ORPHAN_RECOVERED: () =>\n    `💳 Stripe Orphan Order Recovered (${orderId})\\nSession: ${p.stripeSessionId || 'N/A'} | Amount: ${p.orderAmount ?? 'N/A'}`,\n  ERP_RECONCILIATION_MISMATCH: () =>\n    `📊 ERP Reconciliation Mismatch (${p.date || 'N/A'})\\nDelivered: ${p.deliveredCount ?? '?'} | Mismatches: ${p.mismatchCount ?? '?'}\\nSummary: ${JSON.stringify(p.summary || p)}`\n};\n\nconst headline = (formatters[type] ? formatters[type]() : `🔔 Noodle Ops Alert [${type}] (${orderId})\\nPayload: ${JSON.stringify(p)}`);\nconst alertNote = [\n  headline,\n  `Type: ${type}`,\n  `Customer Phone: ${customerPhone}`,\n  `Order Mongo ID: ${body.orderMongoId || 'N/A'}`,\n  `Restaurant ID: ${body.restaurantId || 'N/A'} | Rider ID: ${body.riderId || 'N/A'}`,\n  `Timestamp: ${timestamp}`,\n  `Signature: ${signatureNote}`\n].join('\\n');\n\nreturn [{\n  json: {\n    valid,\n    inboxId: Number($env.CHATWOOT_OPS_INBOX_ID || 2),\n    searchPhone: body.customerPhone || '+200000000000',\n    contactName: body.orderId ? `Ops Alert: ${body.orderId}` : 'Noodle Ops Alerts',\n    alertNote\n  }\n}];"
+      },
+      "id": "node-verify-format",
+      "name": "Verify Signature & Format Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-sig-valid",
+              "leftValue": "={{ Boolean($json.valid) }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-sig-valid",
+      "name": "Signature Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [880, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.CHATWOOT_URL + '/api/v1/accounts/' + $env.CHATWOOT_ACCOUNT_ID + '/contacts/search' }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $json.searchPhone }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "={{ $env.CHATWOOT_API_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "node-find-contact",
+      "name": "Find Chatwoot Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1100, 300],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-contact-exists",
+              "leftValue": "={{ Array.isArray($json.payload) && $json.payload.length > 0 }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-contact-exists",
+      "name": "Contact Exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1320, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CHATWOOT_URL + '/api/v1/accounts/' + $env.CHATWOOT_ACCOUNT_ID + '/contacts' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "={{ $env.CHATWOOT_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ inbox_id: $('Verify Signature & Format Alert').item.json.inboxId, name: $('Verify Signature & Format Alert').item.json.contactName, phone_number: $('Verify Signature & Format Alert').item.json.searchPhone }) }}"
+      },
+      "id": "node-create-contact",
+      "name": "Create Chatwoot Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1540, 420]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json || {};\nconst alert = $('Verify Signature & Format Alert').first().json || {};\nconst contactId = input.payload?.[0]?.id || input.payload?.contact?.id || input.id;\nif (!contactId) {\n  throw new Error('Unable to resolve Chatwoot contactId for Ops Alert');\n}\nconst sourceId = `ops-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;\nreturn [{\n  json: {\n    contactId,\n    inboxId: alert.inboxId,\n    sourceId,\n    alertNote: alert.alertNote\n  }\n}];"
+      },
+      "id": "node-prepare-conv",
+      "name": "Prepare Conversation Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1760, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CHATWOOT_URL + '/api/v1/accounts/' + $env.CHATWOOT_ACCOUNT_ID + '/contacts/' + $json.contactId + '/contact_inboxes' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "={{ $env.CHATWOOT_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ inbox_id: $json.inboxId, source_id: $json.sourceId }) }}"
+      },
+      "id": "node-ensure-ci",
+      "name": "Ensure Contact Inbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1980, 300],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CHATWOOT_URL + '/api/v1/accounts/' + $env.CHATWOOT_ACCOUNT_ID + '/conversations' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "={{ $env.CHATWOOT_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ source_id: $('Prepare Conversation Payload').item.json.sourceId, inbox_id: $('Prepare Conversation Payload').item.json.inboxId, contact_id: $('Prepare Conversation Payload').item.json.contactId, status: 'open' }) }}"
+      },
+      "id": "node-create-conv",
+      "name": "Create Ops Alert Conversation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2200, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CHATWOOT_URL + '/api/v1/accounts/' + $env.CHATWOOT_ACCOUNT_ID + '/conversations/' + $json.id + '/messages' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "={{ $env.CHATWOOT_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: $('Prepare Conversation Payload').item.json.alertNote, message_type: 'outgoing', private: true }) }}"
+      },
+      "id": "node-post-alert",
+      "name": "Post Private Ops Alert Note",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2420, 300]
+    }
+  ],
+  "connections": {
+    "Noodle Alert Webhook": {
+      "main": [
+        [
+          {
+            "node": "Compute HMAC Signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute HMAC Signature": {
+      "main": [
+        [
+          {
+            "node": "Verify Signature & Format Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Signature & Format Alert": {
+      "main": [
+        [
+          {
+            "node": "Signature Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Signature Valid?": {
+      "main": [
+        [
+          {
+            "node": "Find Chatwoot Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Find Chatwoot Contact": {
+      "main": [
+        [
+          {
+            "node": "Contact Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contact Exists?": {
+      "main": [
+        [
+          {
+            "node": "Prepare Conversation Payload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Chatwoot Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Chatwoot Contact": {
+      "main": [
+        [
+          {
+            "node": "Prepare Conversation Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Conversation Payload": {
+      "main": [
+        [
+          {
+            "node": "Ensure Contact Inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ensure Contact Inbox": {
+      "main": [
+        [
+          {
+            "node": "Create Ops Alert Conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Ops Alert Conversation": {
+      "main": [
+        [
+          {
+            "node": "Post Private Ops Alert Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
