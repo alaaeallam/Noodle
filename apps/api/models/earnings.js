@@ -4,7 +4,9 @@ const Schema = mongoose.Schema
 const earningsSchema = new Schema(
   {
     orderId: {
-      type: String
+      type: String,
+      required: true,
+      unique: true
     },
     orderType: {
       type: String,

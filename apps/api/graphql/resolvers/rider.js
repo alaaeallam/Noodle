@@ -30,6 +30,11 @@ const {
   requireWalletAccess
 } = require('../../helpers/guards')
 const { recordAuditLog } = require('../../helpers/auditLog')
+const {
+  assertValidStatusTransition,
+  appendStatusHistory,
+  settleDeliveredOrder
+} = require('../../helpers/orderState')
 
 // Same unsigned Cloudinary preset the admin panel already uploads
 // restaurant/cuisine images through (apps/admin/.env.production) --
@@ -351,47 +356,70 @@ module.exports = {
     updateOrderStatusRider: async (_, args, { req }) => {
       console.log('updateOrderStatusRider', args, req.userId)
       try {
-        if (!req.isAuth) throw new Error('Unauthenticated')
+        requireRole(req, ['RIDER'])
         const order = await Order.findById(args.id)
+        if (!order) throw new Error('Order does not exist')
+        if (!order.rider || String(order.rider) !== String(req.userId)) {
+          throw new Error('Forbidden')
+        }
+        if (!['PICKED', 'DELIVERED'].includes(args.status)) {
+          throw new Error(`Invalid rider order status: ${args.status}`)
+        }
+        assertValidStatusTransition(order.orderStatus, args.status, {
+          isPickedUp: order.isPickedUp
+        })
         order.orderStatus = args.status
         if (args.status === 'PICKED') {
           order.completionTime = new Date(Date.now() + 15 * 60 * 1000)
           order.pickedAt = new Date()
         }
         if (args.status === 'DELIVERED') {
-          notificationsQueue.add(
-            JOB_TYPE.REVIEW_ORDER_NOTIFICATION,
-            {
-              type: 'REVIEW_ORDER',
-              orderId: args.id,
-              order,
-              user: order.user,
-              message: 'How was your order?'
-            },
-            { delay: JOB_DELAY_DEFAULT }
-          )
-
+          order.deliveredAt = new Date()
+        }
+        appendStatusHistory(order, {
+          status: args.status,
+          actorType: 'RIDER',
+          actorId: req.userId
+        })
+        const result = await order.save()
+        if (args.status === 'DELIVERED') {
+          await settleDeliveredOrder({ order: result })
+          if (result.user) {
+            notificationsQueue.add(
+              JOB_TYPE.REVIEW_ORDER_NOTIFICATION,
+              {
+                type: 'REVIEW_ORDER',
+                orderId: args.id,
+                order: result,
+                user: result.user,
+                message: 'How was your order?'
+              },
+              { delay: JOB_DELAY_DEFAULT }
+            )
+          }
           await Rider.updateMany(
-            { assigned: { $in: [order.id] } },
-            { $pull: { assigned: { $in: [order.id] } } }
+            { assigned: { $in: [result.id] } },
+            { $pull: { assigned: { $in: [result.id] } } }
           )
           await Rider.updateOne(
             { _id: req.userId },
-            { $push: { delivered: order.id } }
+            { $push: { delivered: result.id } }
           )
-          order.deliveredAt = new Date()
         }
-        const result = await order.save()
-        const user = await User.findById(order.user)
         const transformedOrder = await transformOrder(result)
         publishOrder(transformedOrder)
-        publishToUser(result.user.toString(), transformedOrder, 'update')
-        sendNotificationToUser(result.user, result)
-        sendNotificationToCustomerWeb(
-          user.notificationTokenWeb,
-          `Order status: ${result.orderStatus}`,
-          `Order ID ${result.orderId}`
-        )
+        if (result.user) {
+          const user = await User.findById(result.user)
+          publishToUser(result.user.toString(), transformedOrder, 'update')
+          sendNotificationToUser(result.user, result)
+          if (user?.notificationTokenWeb) {
+            sendNotificationToCustomerWeb(
+              user.notificationTokenWeb,
+              `Order status: ${result.orderStatus}`,
+              `Order ID ${result.orderId}`
+            )
+          }
+        }
         return transformedOrder
       } catch (err) {
         throw err
@@ -400,20 +428,47 @@ module.exports = {
     assignOrder: async (_, args, { req }) => {
       console.log('assignOrder', args.id, req.userId)
       try {
-        const order = await Order.findById(args.id)
-        if (!order) throw new Error('Order does not exist')
-        if (order.rider) {
-          throw new Error('Order was assigned to someone else.')
+        requireRole(req, ['RIDER'])
+        const result = await Order.findOneAndUpdate(
+          {
+            _id: args.id,
+            rider: null,
+            orderStatus: 'ACCEPTED',
+            isPickedUp: { $ne: true }
+          },
+          {
+            $set: {
+              rider: req.userId,
+              orderStatus: order_status[6],
+              assignedAt: new Date(),
+              isRiderRinged: false
+            },
+            $push: {
+              statusHistory: {
+                status: order_status[6],
+                actorType: 'RIDER',
+                actorId: String(req.userId),
+                reason: null,
+                at: new Date()
+              }
+            }
+          },
+          { new: true }
+        )
+        if (!result) {
+          const existing = await Order.findById(args.id)
+          if (!existing) throw new Error('Order does not exist')
+          if (existing.rider) {
+            throw new Error('Order was assigned to someone else.')
+          }
+          throw new Error('Order is not available for rider assignment')
         }
-        order.rider = req.userId
-        order.orderStatus = order_status[6]
-        order.assignedAt = new Date()
-        order.isRiderRinged = false
-        const result = await order.save()
         const transformedOrder = await transformOrder(result)
-        sendNotificationToUser(order.user.toString(), transformedOrder)
+        if (result.user) {
+          sendNotificationToUser(result.user.toString(), transformedOrder)
+          publishToUser(result.user.toString(), transformedOrder, 'update')
+        }
         publishOrder(transformedOrder)
-        publishToUser(order.user.toString(), transformedOrder, 'update')
         return transformedOrder
       } catch (error) {
         throw error

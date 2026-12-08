@@ -22,9 +22,15 @@ const {
 } = require('./merge')
 const {
   order_status,
+  ORDER_STATUS,
   SHOP_TYPE,
   getThirtyDaysAgo
 } = require('../../helpers/enum')
+const {
+  assertValidStatusTransition,
+  appendStatusHistory,
+  settleDeliveredOrder
+} = require('../../helpers/orderState')
 const {
   publishToZoneRiders,
   publishOrder,
@@ -688,19 +694,26 @@ module.exports = {
         Date.now() + (parseInt(args.time) || 0) * 60000
       )
       console.log('preparation', newDateObj)
-      if (!req.restaurantId) {
-        throw new Error('Unauthenticated!')
-      }
       try {
         const order = await Order.findById(args._id)
-        const status = order_status[1] // TODO: we should make variables named status instead. e.g const ACCEPTED="ACCEPTED"
+        if (!order) throw new Error('Order does not exist')
+        await requireRestaurantAccess(req, order.restaurant, Restaurant)
+        assertValidStatusTransition(order.orderStatus, ORDER_STATUS.ACCEPTED, {
+          isPickedUp: order.isPickedUp
+        })
+        const status = ORDER_STATUS.ACCEPTED
         order.orderStatus = status
-        const restaurant = await Restaurant.findById(req.restaurantId)
+        const restaurant = await Restaurant.findById(order.restaurant)
         order.preparationTime = newDateObj
         order.completionTime = new Date(
-          Date.now() + restaurant.deliveryTime * 60 * 1000
+          Date.now() + (restaurant?.deliveryTime || 30) * 60 * 1000
         )
         order.acceptedAt = new Date()
+        appendStatusHistory(order, {
+          status,
+          actorType: req.userType || 'RESTAURANT',
+          actorId: req.restaurantId || req.userId
+        })
         const result = await order.save()
         const transformedOrder = await transformOrder(result)
         if (result.user) {
@@ -728,15 +741,23 @@ module.exports = {
     },
     cancelOrder: async(_, args, { req }) => {
       console.log('cancelOrder')
-      if (!req.restaurantId) {
-        throw new Error('Unauthenticated!')
-      }
       try {
         const order = await Order.findById(args._id)
-        const status = order_status[4] // TODO: we should make variables named status instead. e.g const ACCEPTED="ACCEPTED"
+        if (!order) throw new Error('Order does not exist')
+        await requireRestaurantAccess(req, order.restaurant, Restaurant)
+        assertValidStatusTransition(order.orderStatus, ORDER_STATUS.CANCELLED, {
+          isPickedUp: order.isPickedUp
+        })
+        const status = ORDER_STATUS.CANCELLED
         order.orderStatus = status
         order.reason = args.reason
         order.cancelledAt = new Date()
+        appendStatusHistory(order, {
+          status,
+          actorType: req.userType || 'RESTAURANT',
+          actorId: req.restaurantId || req.userId,
+          reason: args.reason
+        })
         const result = await order.save()
         const transformedOrder = await transformOrder(result)
         if (result.user) {
@@ -833,26 +854,33 @@ module.exports = {
     },
     orderPickedUp: async(_, args, { req }) => {
       console.log('orderPickedUp')
-      if (!req.restaurantId) {
-        throw new Error('Unauthenticated!')
-      }
       try {
         const order = await Order.findById(args._id)
-        const status = order_status[3] // TODO: we should make variables named status instead. e.g const ACCEPTED="ACCEPTED"
+        if (!order) throw new Error('Order does not exist')
+        await requireRestaurantAccess(req, order.restaurant, Restaurant)
+        if (!order.isPickedUp) {
+          throw new Error('Only pickup orders can be marked picked up by restaurant')
+        }
+        assertValidStatusTransition(order.orderStatus, ORDER_STATUS.DELIVERED, {
+          isPickedUp: true
+        })
+        const status = ORDER_STATUS.DELIVERED
         order.orderStatus = status
-        const restaurant = await Restaurant.findById(req.restaurantId)
+        const restaurant = await Restaurant.findById(order.restaurant)
         order.completionTime = new Date(
-          Date.now() + restaurant.deliveryTime * 60 * 1000
+          Date.now() + (restaurant?.deliveryTime || 30) * 60 * 1000
         )
         order.deliveredAt = new Date()
+        appendStatusHistory(order, {
+          status,
+          actorType: req.userType || 'RESTAURANT',
+          actorId: req.restaurantId || req.userId
+        })
         const result = await order.save()
+        await settleDeliveredOrder({ order: result })
         const transformedOrder = await transformOrder(result)
         if (result.user) {
           const user = await User.findById(result.user)
-          if (!transformedOrder.isPickedUp) {
-            publishToZoneRiders(order.zone.toString(), transformedOrder, 'new')
-            sendNotificationToZoneRiders(order.zone.toString(), transformedOrder)
-          }
           publishToUser(result.user.toString(), transformedOrder, 'update')
           sendNotificationToUser(result.user.toString(), transformedOrder)
           if (user?.notificationTokenWeb) {
@@ -871,11 +899,10 @@ module.exports = {
     },
     markOrderReadyForPickup: async(_, args, { req }) => {
       console.log('markOrderReadyForPickup')
-      if (!req.restaurantId) {
-        throw new Error('Unauthenticated!')
-      }
       try {
         const order = await Order.findById(args._id)
+        if (!order) throw new Error('Order does not exist')
+        await requireRestaurantAccess(req, order.restaurant, Restaurant)
         if (!order.rider) {
           throw new Error('Order has no rider assigned yet')
         }

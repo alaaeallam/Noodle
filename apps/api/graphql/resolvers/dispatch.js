@@ -23,6 +23,13 @@ const {
 } = require('../../helpers/notifications')
 const { order_status } = require('../../helpers/enum')
 const { requireRole, requireOrderAccess, ADMIN_ROLES } = require('../../helpers/guards')
+const { recordAuditLog } = require('../../helpers/auditLog')
+const {
+  TERMINAL_STATUSES,
+  assertValidStatusTransition,
+  appendStatusHistory,
+  settleDeliveredOrder
+} = require('../../helpers/orderState')
 
 module.exports = {
   Subscription: {
@@ -80,10 +87,15 @@ module.exports = {
         requireRole(req, ADMIN_ROLES)
         const order = await Order.findById(args.id)
         if (!order) throw new Error('Order not found')
+        const oldStatus = order.orderStatus
+        assertValidStatusTransition(oldStatus, args.orderStatus, {
+          isPickedUp: order.isPickedUp,
+          allowAdminSkip: true
+        })
         const restaurant = await Restaurant.findById(order.restaurant)
         if (args.orderStatus === 'ACCEPTED') {
           order.completionTime = new Date(
-            Date.now() + restaurant.deliveryTime * 60 * 1000
+            Date.now() + (restaurant?.deliveryTime || 30) * 60 * 1000
           )
           order.acceptedAt = new Date()
         }
@@ -98,11 +110,21 @@ module.exports = {
           order.deliveredAt = new Date()
         }
         order.orderStatus = args.orderStatus
+        appendStatusHistory(order, {
+          status: args.orderStatus,
+          actorType: req.userType,
+          actorId: req.userId
+        })
         const result = await order.save()
-        sendNotificationToUser(result.user, result)
+        if (args.orderStatus === 'DELIVERED') {
+          await settleDeliveredOrder({ order: result })
+        }
         const transformedOrder = await transformOrder(result)
+        if (result.user) {
+          sendNotificationToUser(result.user, result)
+          publishToUser(result.user.toString(), transformedOrder, 'update')
+        }
         publishOrder(transformedOrder)
-        publishToUser(result.user.toString(), transformedOrder, 'update')
         if (!order.isPickedUp) {
           if (args.orderStatus === 'ACCEPTED' && order.rider) {
             publishToAssignedRider(order.rider, transformedOrder, 'new')
@@ -120,6 +142,13 @@ module.exports = {
             sendNotificationToRider(result.rider.toString(), transformedOrder)
           }
         }
+        await recordAuditLog({
+          req,
+          action: 'DISPATCH_UPDATE_STATUS',
+          targetType: 'Order',
+          targetId: order._id,
+          changes: { oldStatus, newStatus: args.orderStatus }
+        })
         return transformedOrder
       } catch (error) {
         console.log(error)
@@ -134,6 +163,21 @@ module.exports = {
         const rider = await Rider.findById(args.riderId)
         if (!order) throw new Error('Order does not exist')
         if (!rider) throw new Error('Rider does not exist')
+        if (
+          TERMINAL_STATUSES.has(order.orderStatus) ||
+          order.orderStatus === 'PICKED'
+        ) {
+          throw new Error(
+            `Cannot assign rider to an order in status ${order.orderStatus}`
+          )
+        }
+        if (order.orderStatus !== 'ASSIGNED') {
+          assertValidStatusTransition(order.orderStatus, order_status[6], {
+            isPickedUp: order.isPickedUp,
+            allowAdminSkip: true
+          })
+        }
+        const previousRider = order.rider ? order.rider.toString() : null
         const currentTransformedOrder = await transformOrder(order)
         if (order.rider) {
           publishToAssignedRider(
@@ -150,9 +194,19 @@ module.exports = {
         order.rider = args.riderId
         order.orderStatus = order_status[6]
         order.assignedAt = new Date()
+        appendStatusHistory(order, {
+          status: order_status[6],
+          actorType: req.userType,
+          actorId: req.userId,
+          reason: previousRider
+            ? `Reassigned rider to ${args.riderId}`
+            : `Assigned rider ${args.riderId}`
+        })
         const result = await order.save()
         const transformedOrder = await transformOrder(result)
-        sendNotificationToUser(order.user.toString(), transformedOrder)
+        if (result.user) {
+          sendNotificationToUser(result.user.toString(), transformedOrder)
+        }
         publishToAssignedRider(args.riderId, transformedOrder, 'new')
         sendNotificationToRider(
           args.riderId,
@@ -160,6 +214,13 @@ module.exports = {
           `New order was assigned. ${transformedOrder.orderId}`
         )
         publishOrder(transformedOrder)
+        await recordAuditLog({
+          req,
+          action: 'DISPATCH_ASSIGN_RIDER',
+          targetType: 'Order',
+          targetId: order._id,
+          changes: { previousRider, riderId: args.riderId }
+        })
 
         return transformedOrder
       } catch (error) {

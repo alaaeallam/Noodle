@@ -51,6 +51,12 @@ const stripeSchema = new Schema(
       enum: order_status
     },
     orderAmount: { type: Number, required: true },
+    itemsSubtotal: { type: Number, default: 0 },
+    discountAmount: { type: Number, default: 0 },
+    netItemsSubtotal: { type: Number, default: 0 },
+    taxRate: { type: Number, default: 0 },
+    commissionRate: { type: Number, default: null },
+    currency: { type: String, default: 'EGP' },
     paymentMethod: {
       enum: payment_method,
       type: String,
@@ -86,7 +92,7 @@ const stripeSchema = new Schema(
     },
     orderDate: {
       type: Date,
-      default: Date.now()
+      default: Date.now
     },
     expectedTime: {
       type: Date,

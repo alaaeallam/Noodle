@@ -4,13 +4,14 @@
   "description": "btb api",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/*.test.js",
     "start": "cross-env NODE_ENV=production node app",
     "dev": "cross-env NODE_ENV=development nodemon app",
     "prod": "cross-env NODE_ENV=production nodemon app",
     "staging": "cross-env NODE_ENV=staging nodemon app",
     "format": "prettier --write '**/*.js'",
-    "lint:fix": "eslint . --ext .js --fix"
+    "lint:fix": "eslint . --ext .js --fix",
+    "erp:setup": "node scripts/setup-erpnext.js"
   },
   "husky": {
     "hooks": {

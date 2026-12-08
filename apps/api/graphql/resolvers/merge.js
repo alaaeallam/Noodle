@@ -158,6 +158,13 @@ const transformOrder = async order => {
       ? dateToString(order._doc.cancelledAt)
       : '',
     assignedAt: order._doc.assignedAt ? dateToString(order._doc.assignedAt) : '',
+    statusHistory: (order._doc.statusHistory || []).map(h => ({
+      status: h.status,
+      actorType: h.actorType,
+      actorId: h.actorId,
+      reason: h.reason,
+      at: dateToString(h.at)
+    })),
     hasUnreadChatForRider: hasUnreadChatForRider(order._doc)
   }
 }

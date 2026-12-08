@@ -1,0 +1,348 @@
+{
+  "name": "Noodle — Chatwoot WhatsApp Support Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chatwoot-noodle-bot",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Chatwoot Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-event",
+              "leftValue": "={{ $json.body.event }}",
+              "rightValue": "message_created",
+              "operator": { "type": "string", "operation": "equals" }
+            },
+            {
+              "id": "cond-type",
+              "leftValue": "={{ $json.body.message_type }}",
+              "rightValue": "incoming",
+              "operator": { "type": "string", "operation": "equals" }
+            },
+            {
+              "id": "cond-private",
+              "leftValue": "={{ Boolean($json.body.private) }}",
+              "rightValue": false,
+              "operator": { "type": "boolean", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-filter-incoming",
+      "name": "Is Incoming Customer Message?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "cond-audio",
+              "leftValue": "={{ ($json.body.attachments && $json.body.attachments[0] && $json.body.attachments[0].file_type) || '' }}",
+              "rightValue": "audio",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-has-audio",
+      "name": "Has Voice Note?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [660, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.VOICE_TRANSCRIBE_WEBHOOK_URL || ($env.NOODLE_API_URL + '/support/noop-transcribe') }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ audioUrl: $json.body.attachments[0].data_url }) }}",
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "node-transcribe-voice",
+      "name": "Transcribe Voice Note (Optional)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [880, 180],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.NOODLE_API_URL + '/support/customers/by-phone' }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "phone",
+              "value": "={{ $('Chatwoot Webhook').item.json.body.sender.phone_number || $('Chatwoot Webhook').item.json.body.conversation.meta.sender.phone_number || '' }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.SUPPORT_API_TOKEN }}"
+            },
+            {
+              "name": "X-Support-Agent",
+              "value": "n8n-whatsapp-bot"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "node-lookup-noodle",
+      "name": "Lookup Customer in Noodle",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1100, 300],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const webhookBody = $('Chatwoot Webhook').first().json.body || {};\nconst lookup = $input.first().json || {};\nconst conversationId = webhookBody.conversation?.id;\nconst rawText = String(webhookBody.content || lookup.text || '').trim();\nconst lowerText = rawText.toLowerCase();\n\nconst handoffKeywords = [\n  'شكوى', 'مشكلة', 'اتأخر', 'متأخر', 'تأخير', 'فلوس', 'استرجاع', 'ارجاع',\n  'موظف', 'خدمة عملاء', 'حد يكلمني', 'ناقص', 'غلط', 'بارد', 'وقع',\n  'complaint', 'refund', 'late', 'missing', 'wrong', 'cold', 'human', 'agent', 'moshkela', 'shakwa'\n];\nconst wantsHandoff = handoffKeywords.some(k => lowerText.includes(k));\n\nconst activeOrders = Array.isArray(lookup.activeOrders) ? lookup.activeOrders : [];\nconst recentOrders = Array.isArray(lookup.recentOrders) ? lookup.recentOrders : [];\nconst primaryOrder = activeOrders[0] || recentOrders[0] || null;\n\nlet handoff = wantsHandoff;\nlet replyText = '';\nlet privateNote = '';\n\nif (!lookup.found && !primaryOrder) {\n  replyText = 'أهلاً بك! من فضلك ابعتلي رقم الطلب (مثال: BTB-104) أو رقم الموبايل المسجل على التطبيق علشان أقدر أتابع معاك.';\n  if (wantsHandoff) {\n    privateNote = `Handoff requested. No customer found for phone. Message: ${rawText}`;\n  }\n} else if (activeOrders.length > 1) {\n  const list = activeOrders\n    .slice(0, 4)\n    .map(o => `• ${o.orderId}: ${o.statusLabelAr} (${o.orderAmount} ${o.currency})`)\n    .join('\\n');\n  replyText = `عندك ${activeOrders.length} طلبات نشطة حالياً:\\n${list}\\n\\nقولي رقم الطلب اللي حابب تتابعه.`;\n  if (wantsHandoff) {\n    privateNote = `Handoff requested. Active orders: ${activeOrders.map(o => o.orderId).join(', ')}. Message: ${rawText}`;\n  }\n} else if (primaryOrder) {\n  if (primaryOrder.isLate) {\n    handoff = true;\n  }\n  const eta = primaryOrder.completionTime\n    ? new Date(primaryOrder.completionTime).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' })\n    : null;\n  const riderPart = primaryOrder.rider?.name ? `\\nالمندوب: ${primaryOrder.rider.name}` : '';\n  const etaPart = eta ? `\\nالوقت المتوقع للوصول: ${eta}` : '';\n  const trackPart = primaryOrder.trackingUrl ? `\\nرابط التتبع: ${primaryOrder.trackingUrl}` : '';\n\n  if (handoff) {\n    replyText = `طلبك رقم ${primaryOrder.orderId} حالته حالياً: ${primaryOrder.statusLabelAr}.${etaPart}\\nحولت محادثتك لأحد ممثلي خدمة العملاء علشان يتابع معاك فوراً.`;\n    privateNote = [\n      `Order: ${primaryOrder.orderId} (${primaryOrder.orderStatus})`,\n      `Amount: ${primaryOrder.orderAmount} ${primaryOrder.currency} (${primaryOrder.paymentMethod} / ${primaryOrder.paymentStatus})`,\n      `Late: ${primaryOrder.isLate ? 'YES' : 'no'}`,\n      `Restaurant: ${primaryOrder.restaurant?.name || 'N/A'}`,\n      `Rider: ${primaryOrder.rider?.name || 'None'} ${primaryOrder.rider?.phone || ''}`,\n      `Customer msg: ${rawText}`\n    ].join('\\n');\n  } else {\n    replyText = `حالة طلبك رقم ${primaryOrder.orderId}: ${primaryOrder.statusLabelAr}.${riderPart}${etaPart}${trackPart}`;\n  }\n}\n\nreturn [{\n  json: {\n    conversationId,\n    replyText,\n    handoff,\n    privateNote\n  }\n}];"
+      },
+      "id": "node-route-intent",
+      "name": "Route Intent & Build Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1320, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "cond-handoff",
+              "leftValue": "={{ Boolean($json.handoff) }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-needs-handoff",
+      "name": "Needs Human Handoff?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1540, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CHATWOOT_URL + '/api/v1/accounts/' + $env.CHATWOOT_ACCOUNT_ID + '/conversations/' + $json.conversationId + '/messages' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "={{ $env.CHATWOOT_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: $json.privateNote || 'Agent handoff triggered', message_type: 'outgoing', private: true }) }}"
+      },
+      "id": "node-private-note",
+      "name": "Post Private Summary Note",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1760, 180]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CHATWOOT_URL + '/api/v1/accounts/' + $env.CHATWOOT_ACCOUNT_ID + '/conversations/' + $('Route Intent & Build Reply').item.json.conversationId + '/toggle_status' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "={{ $env.CHATWOOT_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ status: 'open' }) }}"
+      },
+      "id": "node-toggle-open",
+      "name": "Toggle Status Open for Agent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1980, 180]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CHATWOOT_URL + '/api/v1/accounts/' + $env.CHATWOOT_ACCOUNT_ID + '/conversations/' + $('Route Intent & Build Reply').item.json.conversationId + '/messages' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "={{ $env.CHATWOOT_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: $('Route Intent & Build Reply').item.json.replyText, message_type: 'outgoing', private: false }) }}"
+      },
+      "id": "node-send-reply",
+      "name": "Send Customer Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2200, 300]
+    }
+  ],
+  "connections": {
+    "Chatwoot Webhook": {
+      "main": [
+        [
+          {
+            "node": "Is Incoming Customer Message?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Incoming Customer Message?": {
+      "main": [
+        [
+          {
+            "node": "Has Voice Note?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Has Voice Note?": {
+      "main": [
+        [
+          {
+            "node": "Transcribe Voice Note (Optional)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lookup Customer in Noodle",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe Voice Note (Optional)": {
+      "main": [
+        [
+          {
+            "node": "Lookup Customer in Noodle",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Customer in Noodle": {
+      "main": [
+        [
+          {
+            "node": "Route Intent & Build Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Intent & Build Reply": {
+      "main": [
+        [
+          {
+            "node": "Needs Human Handoff?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Human Handoff?": {
+      "main": [
+        [
+          {
+            "node": "Post Private Summary Note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Customer Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Private Summary Note": {
+      "main": [
+        [
+          {
+            "node": "Toggle Status Open for Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Toggle Status Open for Agent": {
+      "main": [
+        [
+          {
+            "node": "Send Customer Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

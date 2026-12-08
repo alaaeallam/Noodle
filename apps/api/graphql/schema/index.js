@@ -482,6 +482,13 @@ const typeDefs = gql`
     delivered: String
     cancelled: String
   }
+  type OrderStatusHistory {
+    status: String!
+    actorType: String
+    actorId: String
+    reason: String
+    at: String!
+  }
   type Order {
     _id: ID!
     orderId: String!
@@ -494,6 +501,9 @@ const typeDefs = gql`
     customerPhone: String
     paymentMethod: String
     paidAmount: Float
+    itemsSubtotal: Float
+    discountAmount: Float
+    netItemsSubtotal: Float
     orderAmount: Float
     status: Boolean
     paymentStatus: String!
@@ -505,7 +515,11 @@ const typeDefs = gql`
     updatedAt: String!
     deliveryCharges: Float
     tipping: Float!
+    taxRate: Float
     taxationAmount: Float!
+    commissionRate: Float
+    currency: String
+    statusHistory: [OrderStatusHistory!]
     rider: Rider
     review: Review
     zone: Zone

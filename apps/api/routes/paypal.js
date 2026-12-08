@@ -125,6 +125,13 @@ router.get('/paypal-transaction-complete', async(req, res) => {
     if (!zone) {
       throw new Error('Delivery zone not found')
     }
+    const existingOrder = await Order.findOne({ orderId: paypalOrder.orderId })
+    if (existingOrder) {
+      return res.json({
+        error: false,
+        message: 'Order Placed Successfully!'
+      })
+    }
     const order = new Order({
       zone: zone._id,
       restaurant: paypalOrder.restaurant,
@@ -136,19 +143,45 @@ router.get('/paypal-transaction-complete', async(req, res) => {
       paymentMethod: 'PAYPAL',
       paymentStatus: 'PAID',
       paidAmount: Number(paymentRespone.purchase_units[0].amount.value),
+      itemsSubtotal: paypalOrder.itemsSubtotal,
+      discountAmount: paypalOrder.discountAmount,
+      netItemsSubtotal: paypalOrder.netItemsSubtotal,
       orderAmount: paypalOrder.orderAmount,
       deliveryCharges: paypalOrder.isPickedUp ? 0 : paypalOrder.deliveryCharges,
       completionTime: new Date(
         Date.now() + restaurant.deliveryTime * 60 * 1000
       ),
+      taxRate: paypalOrder.taxRate,
       taxationAmount: paypalOrder.taxationAmount,
       tipping: paypalOrder.tipping,
+      commissionRate: paypalOrder.commissionRate,
+      currency: paypalOrder.currency,
       coupon: paypalOrder.coupon,
       orderDate: paypalOrder.orderDate,
       isPickedUp: paypalOrder.isPickedUp,
-      expectedTime: paypalOrder.expectedTime
+      expectedTime: paypalOrder.expectedTime,
+      statusHistory: [
+        {
+          status: 'PENDING',
+          actorType: 'USER',
+          actorId: paypalOrder.user ? String(paypalOrder.user) : null,
+          reason: null,
+          at: new Date()
+        }
+      ]
     })
-    const result = await order.save()
+    let result
+    try {
+      result = await order.save()
+    } catch (err) {
+      if (err && err.code === 11000) {
+        return res.json({
+          error: false,
+          message: 'Order Placed Successfully!'
+        })
+      }
+      throw err
+    }
     await paypalOrder.save()
     await user.save()
     const transformedOrder = await transformOrder(result)
@@ -379,6 +412,11 @@ router.get('/success', async(req, res) => {
     } else {
       console.log('Get Payment Response')
       if (payment.state === 'approved') {
+        const existingOrder = await Order.findOne({ orderId: paypalOrder.orderId })
+        if (existingOrder) {
+          res.render('success')
+          return
+        }
         const restaurant = await Restaurant.findById(paypalOrder.restaurant)
         paypalOrder.paypalPaymentResponse = payment
         const order = new Order({
@@ -393,6 +431,9 @@ router.get('/success', async(req, res) => {
           paymentStatus: 'PAID',
           paidAmount:
             paypalOrder.paypalCreatePayment.transactions[0].amount.total,
+          itemsSubtotal: paypalOrder.itemsSubtotal,
+          discountAmount: paypalOrder.discountAmount,
+          netItemsSubtotal: paypalOrder.netItemsSubtotal,
           orderAmount: paypalOrder.orderAmount,
           deliveryCharges: paypalOrder.isPickedUp
             ? 0
@@ -400,11 +441,35 @@ router.get('/success', async(req, res) => {
           completionTime: new Date(
             Date.now() + restaurant.deliveryTime * 60 * 1000
           ),
+          taxRate: paypalOrder.taxRate,
+          taxationAmount: paypalOrder.taxationAmount,
+          tipping: paypalOrder.tipping,
+          commissionRate: paypalOrder.commissionRate,
+          currency: paypalOrder.currency,
+          coupon: paypalOrder.coupon,
           orderDate: paypalOrder.orderDate,
           isPickedUp: paypalOrder.isPickedUp,
-          expectedTime: paypalOrder.expectedTime
+          expectedTime: paypalOrder.expectedTime,
+          statusHistory: [
+            {
+              status: 'PENDING',
+              actorType: 'USER',
+              actorId: paypalOrder.user ? String(paypalOrder.user) : null,
+              reason: null,
+              at: new Date()
+            }
+          ]
         })
-        const result = await order.save()
+        let result
+        try {
+          result = await order.save()
+        } catch (err) {
+          if (err && err.code === 11000) {
+            res.render('success')
+            return
+          }
+          throw err
+        }
 
         await paypalOrder.save()
         const placeOrder_template = await placeOrderTemplate([

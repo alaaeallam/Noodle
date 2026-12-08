@@ -8,10 +8,6 @@ const {
 const { pointSchema } = require('./point')
 const { couponSchema } = require('./coupon')
 const { messageSchema } = require('./message')
-const Earning = require('./earnings')
-const Rider = require('./rider')
-const Restaurant = require('./restaurant')
-const Transaction = require('./transaction')
 const { v4 } = require('uuid')
 const Schema = mongoose.Schema
 
@@ -27,7 +23,8 @@ const orderSchema = new Schema(
     },
     orderId: {
       type: String,
-      required: true
+      required: true,
+      unique: true
     },
     deliveryAddress: {
       location: {
@@ -36,7 +33,7 @@ const orderSchema = new Schema(
       deliveryAddress: { type: String, required: true },
       details: { type: String },
       label: { type: String, required: true },
-      id: { type: String, default: v4() }
+      id: { type: String, default: () => v4() }
     },
     items: [itemSchema],
     user: {
@@ -68,8 +65,14 @@ const orderSchema = new Schema(
     },
     // TODO: TBD, we should show rider to collect cash and how much before marking order delivered?
     paidAmount: { type: Number },
+    itemsSubtotal: { type: Number, default: 0 },
+    discountAmount: { type: Number, default: 0 },
+    netItemsSubtotal: { type: Number, default: 0 },
     orderAmount: { type: Number, required: true },
     deliveryCharges: { type: Number },
+    taxRate: { type: Number, default: 0 },
+    commissionRate: { type: Number, default: null },
+    currency: { type: String, default: 'EGP' },
     paymentMethod: {
       enum: payment_method,
       type: String,
@@ -111,8 +114,17 @@ const orderSchema = new Schema(
     completionTime: { type: Date },
     orderDate: {
       type: Date,
-      default: Date.now()
+      default: Date.now
     },
+    statusHistory: [
+      {
+        status: { type: String },
+        actorType: { type: String },
+        actorId: { type: String, default: null },
+        reason: { type: String, default: null },
+        at: { type: Date, default: Date.now }
+      }
+    ],
     expectedTime: {
       type: Date,
       default: null
@@ -157,94 +169,13 @@ const orderSchema = new Schema(
     isRiderRinged: {
       type: Boolean,
       default: true
+    },
+    supportAlerts: {
+      pendingWarnedAt: { type: Date, default: null },
+      noRiderAlertedAt: { type: Date, default: null },
+      lateAlertedAt: { type: Date, default: null }
     }
   },
   { timestamps: true }
 )
-orderSchema.pre('save', async function(next) {
-  const isOrderStatusUpdated = this.modifiedPaths().includes('orderStatus')
-  // Earnings are recorded for every order that reaches DELIVERED, regardless
-  // of payment method (COD sales are still real store revenue) or whether a
-  // rider is assigned (pickup/counter orders have none) - riderEarnings is
-  // simply zeroed out and the rider wallet update skipped when there's no
-  // rider on the order.
-  if (isOrderStatusUpdated && this.orderStatus === 'DELIVERED') {
-    const restaurant = await Restaurant.findById(this.restaurant)
-    const commissionRate = restaurant?.commissionRate || 0
-    const orderAmount = this.orderAmount || 0
-    const deliveryFee = this.rider ? (this.deliveryCharges || 0) : 0
-    const tip = this.rider ? (this.tipping || 0) : 0
-    const tax = this.taxationAmount || 0
-
-    const marketplaceCommission = +(orderAmount * (commissionRate / 100)).toFixed(2)
-    const deliveryCommission = 0
-    const platformFee = +(marketplaceCommission + deliveryCommission + tax).toFixed(2)
-    const storeTotalEarnings = +(orderAmount - marketplaceCommission).toFixed(2)
-    // Riders are salaried employees, not paid per delivery: deliveryFee is a
-    // performance metric only (shown on the Earnings screen), it is never
-    // paid out. Only the tip is the rider's own money, so it's the only
-    // part credited to their wallet.
-    const riderTotalEarnings = +deliveryFee.toFixed(2)
-
-    const earning = new Earning({
-      orderId: this.orderId,
-      orderType: this.isPickedUp ? 'PICKUP' : 'DELIVERY',
-      paymentMethod: this.paymentMethod,
-      platformEarnings: {
-        marketplaceCommission,
-        deliveryCommission,
-        tax,
-        platformFee,
-        totalEarnings: platformFee
-      },
-      riderEarnings: {
-        riderId: this.rider || undefined,
-        deliveryFee,
-        tip,
-        totalEarnings: riderTotalEarnings
-      },
-      storeEarnings: {
-        storeId: this.restaurant,
-        orderAmount,
-        totalEarnings: storeTotalEarnings
-      }
-    })
-    earning.save()
-    if (this.rider && tip > 0) {
-      Rider.findOneAndUpdate(
-        { _id: this.rider },
-        {
-          $inc: {
-            currentWalletAmount: tip,
-            totalWalletAmount: tip
-          }
-        }
-      ).catch(err => {
-        console.log('catch while updating rider wallet', err)
-      })
-      new Transaction({
-        transactionId: `TXN-${this.orderId}`,
-        userType: 'RIDER',
-        rider: this.rider,
-        amountTransferred: tip,
-        status: 'PAID'
-      }).save().catch(err => {
-        console.log('catch while saving rider delivery transaction', err)
-      })
-    }
-    if (this.restaurant) {
-      Restaurant.findOneAndUpdate(
-        { _id: this.restaurant },
-        {
-          $inc: {
-            currentWalletAmount: storeTotalEarnings,
-            totalWalletAmount: storeTotalEarnings
-          }
-        }
-      ).catch(err => {
-        console.log('catch while updating store wallet', err)
-      })
-    }
-  }
-})
 module.exports = mongoose.model('Order', orderSchema)

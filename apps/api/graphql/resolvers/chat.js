@@ -15,6 +15,7 @@ const {
   SUBSCRIPTION_MESSAGE,
   publishNewMessage
 } = require('../../helpers/pubsub')
+const { requireOrderAccess, requireRole } = require('../../helpers/guards')
 const MessagingResolver = {
   Subscription: {
     subscriptionNewMessage: {
@@ -31,17 +32,19 @@ const MessagingResolver = {
     chat: async(_, { order: orderID }, { req }) => {
       console.log('chat', orderID)
       try {
-        if (!req.userId) throw new Error('Unauthenticated')
         const order = await Order.findById(orderID)
+        if (!order) throw new Error('Order does not exist')
+        requireOrderAccess(req, order)
         return order.chat.reverse().map(transformMessage)
       } catch (error) {
         console.log('error chat', orderID, error)
+        throw error
       }
     }
   },
   Mutation: {
     markOrderChatReadByRider: async(_, { orderId }, { req }) => {
-      if (!req.userId) throw new Error('Unauthenticated')
+      requireRole(req, ['RIDER'])
       await Order.updateOne(
         { _id: orderId, rider: req.userId },
         { chatLastReadByRider: new Date() }
@@ -51,8 +54,9 @@ const MessagingResolver = {
     sendChatMessage: async(_, { message, orderId }, { req }) => {
       console.log('sendChatMessage', message, orderId)
       try {
-        if (!req.userId) throw new Error('Unauthenticated')
         const order = await Order.findById(orderId)
+        if (!order) throw new Error('Order does not exist')
+        requireOrderAccess(req, order)
         const messageObj = new Message({
           ...message
         })
@@ -61,7 +65,7 @@ const MessagingResolver = {
           { _id: order._id },
           { $push: { chat: messageObj } }
         )
-        if (order.user.toString() === req.userId) {
+        if (order.user && String(order.user) === String(req.userId) && order.rider) {
           // send notification to rider
           sendNotificationToRider(
             order.rider,
@@ -70,7 +74,7 @@ const MessagingResolver = {
             'chat'
           )
         }
-        if (order.rider.toString() === req.userId) {
+        if (order.rider && String(order.rider) === String(req.userId) && order.user) {
           // send notification to user
           sendNotificationToUser(
             order.user,
@@ -79,11 +83,13 @@ const MessagingResolver = {
             'chat'
           )
           const findUser = await User.findById(order.user)
-          sendNotificationToCustomerWeb(
-            findUser.notificationTokenWeb,
-            'New message: ',
-            message.message
-          )
+          if (findUser?.notificationTokenWeb) {
+            sendNotificationToCustomerWeb(
+              findUser.notificationTokenWeb,
+              'New message: ',
+              message.message
+            )
+          }
         }
         // call subscription publish chat
         const transformedMessage = transformMessage(messageObj)

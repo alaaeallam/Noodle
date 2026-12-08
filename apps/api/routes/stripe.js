@@ -49,6 +49,14 @@ router.get('/success', async(req, res) => {
       platform = 'mobile',
       orderId
     } = req.query
+    if (!stripeSessionId) {
+      return res.status(400).render('stripeFailed')
+    }
+    await initializeStripe()
+    const session = await stripe.checkout.sessions.retrieve(stripeSessionId)
+    if (!session || session.payment_status !== 'paid') {
+      return res.status(402).render('stripeFailed')
+    }
     const order = await handleCompletedCheckoutSession(stripeSessionId, orderId)
     if (platform === 'web') {
       // The Next.js customer site (apps/web) shows an order at
@@ -178,56 +186,88 @@ router.get('/create-checkout-session', async(req, res) => {
     const { id: orderId, platform = 'mobile' } = req.query
     const line_items = []
     const stripeOrder = await Stripe.findOne({ orderId })
+    if (!stripeOrder) {
+      return res.status(404).send('Order not found')
+    }
     const restaurant = await Restaurant.findById(stripeOrder.restaurant)
     stripeOrder.items.forEach(item => {
       line_items.push({
         name: `${item.title} ${item.variation.title}`,
         quantity: item.quantity,
-        amount: parseInt(item.variation.price * CURRENCY_MULTIPLIER),
+        amount: Math.round(item.variation.price * CURRENCY_MULTIPLIER),
         currency: CURRENCY
       })
       item.addons.forEach(addon => {
+        const defaultOptions = Array.isArray(addon.defaultOptions)
+          ? addon.defaultOptions.map(String)
+          : []
         addon.options.map(option => {
-          line_items.push({
-            name: option.title,
-            amount: parseInt(option.price * CURRENCY_MULTIPLIER),
-            quantity: 1,
-            currency: CURRENCY
-          })
+          const isDefault =
+            option._id && defaultOptions.includes(String(option._id))
+          if (!isDefault) {
+            line_items.push({
+              name: option.title,
+              amount: Math.round(option.price * CURRENCY_MULTIPLIER),
+              quantity: item.quantity || 1,
+              currency: CURRENCY
+            })
+          }
         })
       })
     })
     line_items.push({
       name: 'Delivery Fee',
-      amount: parseInt(stripeOrder.deliveryCharges * CURRENCY_MULTIPLIER),
+      amount: Math.round(
+        (stripeOrder.isPickedUp ? 0 : stripeOrder.deliveryCharges || 0) *
+          CURRENCY_MULTIPLIER
+      ),
       currency: CURRENCY,
       quantity: 1
     })
 
     line_items.push({
       name: 'Tax',
-      amount: parseInt(stripeOrder.taxationAmount * CURRENCY_MULTIPLIER),
+      amount: Math.round((stripeOrder.taxationAmount || 0) * CURRENCY_MULTIPLIER),
       currency: CURRENCY,
       quantity: 1
     })
 
     line_items.push({
       name: 'Tip',
-      amount: parseInt(stripeOrder.tipping * CURRENCY_MULTIPLIER),
+      amount: Math.round((stripeOrder.tipping || 0) * CURRENCY_MULTIPLIER),
       currency: CURRENCY,
       quantity: 1
     })
 
-    const items_amount =
-      stripeOrder.orderAmount -
-      stripeOrder.deliveryCharges -
-      stripeOrder.taxationAmount -
-      stripeOrder.tipping
+    const hasSnapshotSubtotal =
+      stripeOrder.netItemsSubtotal > 0 || stripeOrder.itemsSubtotal > 0
+    const netItemsSubtotal = hasSnapshotSubtotal
+      ? stripeOrder.netItemsSubtotal
+      : stripeOrder.orderAmount -
+        (stripeOrder.isPickedUp ? 0 : stripeOrder.deliveryCharges || 0) -
+        (stripeOrder.taxationAmount || 0) -
+        (stripeOrder.tipping || 0)
+    const commissionRate =
+      stripeOrder.commissionRate !== undefined &&
+      stripeOrder.commissionRate !== null
+        ? stripeOrder.commissionRate
+        : restaurant.commissionRate || 0
     const application_fee_amount =
-      items_amount * (restaurant.commissionRate / 100) +
-      stripeOrder.deliveryCharges +
-      stripeOrder.taxationAmount +
-      stripeOrder.tipping // save application fee percent in configuration
+      netItemsSubtotal * (commissionRate / 100) +
+      (stripeOrder.isPickedUp ? 0 : stripeOrder.deliveryCharges || 0) +
+      (stripeOrder.taxationAmount || 0) +
+      (stripeOrder.tipping || 0)
+
+    let discounts
+    if (stripeOrder.discountAmount > 0) {
+      const stripeCoupon = await stripe.coupons.create({
+        amount_off: Math.round(stripeOrder.discountAmount * CURRENCY_MULTIPLIER),
+        currency: CURRENCY.toLowerCase(),
+        duration: 'once'
+      })
+      discounts = [{ coupon: stripeCoupon.id }]
+    }
+
     let success_url
     if (platform === 'mobile') {
       success_url = `${config.SERVER_URL}stripe/success?session_id={CHECKOUT_SESSION_ID}&platform=${platform}`
@@ -239,11 +279,11 @@ router.get('/create-checkout-session', async(req, res) => {
     const cancel_url =
       platform === 'web' ? config.WEB_URL : config.SERVER_URL + 'stripe/cancel'
     console.log('Restaurant ID: ' + restaurant.stripeAccountId)
-    const session = await stripe.checkout.sessions.create({
+    const sessionParams = {
       payment_method_types: ['card'],
       line_items,
       payment_intent_data: {
-        application_fee_amount: parseInt(
+        application_fee_amount: Math.round(
           +application_fee_amount * CURRENCY_MULTIPLIER
         ),
         transfer_data: {
@@ -253,7 +293,11 @@ router.get('/create-checkout-session', async(req, res) => {
       mode: 'payment',
       success_url,
       cancel_url
-    })
+    }
+    if (discounts) {
+      sessionParams.discounts = discounts
+    }
+    const session = await stripe.checkout.sessions.create(sessionParams)
     console.log('session', session)
     const result = await Stripe.updateOne(
       { orderId },
@@ -285,35 +329,46 @@ router.post(
     // Verify webhook signature and extract the event.
     // See https://stripe.com/docs/webhooks/signatures for more information.
     try {
+      await initializeStripe()
       event = stripe.webhooks.constructEvent(req.body, sig, endpointSecret)
     } catch (err) {
       return res.status(400).send(`Webhook Error: ${err.message}`)
     }
 
-    if (event.type === 'checkout.session.completed') {
-      const session = event.data.object
-      console.log('webhook checkout.session.completed', session.id)
-      handleCompletedCheckoutSession(session.id)
-    }
-    if (event.type === 'account.updated') {
-      console.log('account.updated', event.data.object)
-      const account = event.data.object
-      if (account.details_submitted) {
-        await Restaurant.updateOne(
-          { _id: account.metadata.restaurantId },
-          { stripeAccountId: account.id, stripeDetailsSubmitted: true }
-        )
+    try {
+      if (event.type === 'checkout.session.completed') {
+        const session = event.data.object
+        console.log('webhook checkout.session.completed', session.id)
+        if (session.payment_status === 'paid') {
+          await handleCompletedCheckoutSession(session.id)
+        }
       }
-      console.log('webhook checkout.session.completed', account.id)
-    }
+      if (event.type === 'account.updated') {
+        console.log('account.updated', event.data.object)
+        const account = event.data.object
+        if (account.details_submitted) {
+          await Restaurant.updateOne(
+            { _id: account.metadata.restaurantId },
+            { stripeAccountId: account.id, stripeDetailsSubmitted: true }
+          )
+        }
+        console.log('webhook checkout.session.completed', account.id)
+      }
 
-    res.json({ received: true })
+      res.json({ received: true })
+    } catch (err) {
+      console.error('Stripe webhook processing error:', err)
+      res.status(500).send('Webhook handler failed')
+    }
   }
 )
 const handleCompletedCheckoutSession = async(stripeSessionId, orderId) => {
   const stripeOrder = await Stripe.findOne({
     stripeSessionId
   })
+  if (!stripeOrder) {
+    throw new Error('Stripe order not found')
+  }
   const existingOrder = await Order.findOne({ orderId: stripeOrder.orderId })
   if (existingOrder) {
     console.log('existing order')
@@ -367,25 +422,54 @@ const handleCompletedCheckoutSession = async(stripeSessionId, orderId) => {
     paymentMethod: 'STRIPE',
     paymentStatus: 'PAID',
     paidAmount: stripeOrder.orderAmount,
+    itemsSubtotal: stripeOrder.itemsSubtotal,
+    discountAmount: stripeOrder.discountAmount,
+    netItemsSubtotal: stripeOrder.netItemsSubtotal,
     orderAmount: stripeOrder.orderAmount,
     deliveryCharges: stripeOrder.isPickedUp ? 0 : stripeOrder.deliveryCharges,
     completionTime: new Date(Date.now() + restaurant.deliveryTime * 60 * 1000),
     tipping: stripeOrder.tipping,
+    taxRate: stripeOrder.taxRate,
     taxationAmount: stripeOrder.taxationAmount,
+    commissionRate: stripeOrder.commissionRate,
+    currency: stripeOrder.currency,
+    coupon: stripeOrder.coupon,
     orderDate: stripeOrder.orderDate,
     isPickedUp: stripeOrder.isPickedUp,
-    expectedTime: stripeOrder.expectedTime
+    expectedTime: stripeOrder.expectedTime,
+    statusHistory: [
+      {
+        status: 'PENDING',
+        actorType: 'USER',
+        actorId: stripeOrder.user ? String(stripeOrder.user) : null,
+        reason: null,
+        at: new Date()
+      }
+    ]
   })
   console.log('before order.save')
-  const result = await order.save()
+  let result
+  try {
+    result = await order.save()
+  } catch (err) {
+    if (err && err.code === 11000) {
+      const dup = await Order.findOne({ orderId: stripeOrder.orderId })
+      if (dup) return dup
+    }
+    throw err
+  }
   await stripeOrder.save()
+  const subtotalDisplay =
+    stripeOrder.netItemsSubtotal > 0 || stripeOrder.itemsSubtotal > 0
+      ? stripeOrder.netItemsSubtotal
+      : price
   const placeOrder_template = await placeOrderTemplate([
     order.orderId,
     itemsFood,
     stripeOrder.isPickedUp
       ? restaurant.address
       : result.deliveryAddress.deliveryAddress,
-    `${CURRENCY_SYMBOL} ${Number(price).toFixed(2)}`,
+    `${CURRENCY_SYMBOL} ${Number(subtotalDisplay).toFixed(2)}`,
     `${CURRENCY_SYMBOL} ${result.tipping.toFixed(2)}`,
     `${CURRENCY_SYMBOL} ${result.taxationAmount.toFixed(2)}`,
     `${CURRENCY_SYMBOL} ${result.deliveryCharges.toFixed(2)}`,
@@ -393,26 +477,38 @@ const handleCompletedCheckoutSession = async(stripeSessionId, orderId) => {
     CURRENCY_SYMBOL
   ])
 
-  const user = await User.findById(stripeOrder.user)
-  sendEmail(user.email, 'Order Placed', '', placeOrder_template)
-  sendNotificationToRestaurant(result.restaurant, result)
-  const transformedOrder = await transformOrder(result)
-  const orderStatusChanged = {
-    userId: user.id,
-    order: transformedOrder,
-    origin: 'new'
+  const user = stripeOrder.user ? await User.findById(stripeOrder.user) : null
+  if (user) {
+    sendEmail(user.email, 'Order Placed', '', placeOrder_template)
+    const transformedOrder = await transformOrder(result)
+    const orderStatusChanged = {
+      userId: user.id,
+      order: transformedOrder,
+      origin: 'new'
+    }
+    pubsub.publish(ORDER_STATUS_CHANGED, {
+      orderStatusChanged: orderStatusChanged
+    })
+    publishToDashboard(result.restaurant.toString(), transformedOrder, 'new')
+    publishToDispatcher(transformedOrder)
+    sendNotification(result.orderId)
+    sendNotificationToCustomerWeb(
+      user.notificationTokenWeb,
+      'Order placed',
+      `Order ID ${result.orderId}`
+    )
+  } else {
+    const transformedOrder = await transformOrder(result)
+    publishToDashboard(result.restaurant.toString(), transformedOrder, 'new')
+    publishToDispatcher(transformedOrder)
+    sendNotification(result.orderId)
   }
-  pubsub.publish(ORDER_STATUS_CHANGED, {
-    orderStatusChanged: orderStatusChanged
-  })
-  publishToDashboard(result.restaurant.toString(), transformedOrder, 'new')
-  publishToDispatcher(transformedOrder)
-  sendNotification(result.orderId)
-  sendNotificationToCustomerWeb(
-    user.notificationTokenWeb,
-    'Order placed',
-    `Order ID ${result.orderId}`
-  )
+  sendNotificationToRestaurant(result.restaurant, result)
   return result
 }
+
+router.handleCompletedCheckoutSession = handleCompletedCheckoutSession
+router.initializeStripe = initializeStripe
+router.getStripe = () => stripe
+
 module.exports = router

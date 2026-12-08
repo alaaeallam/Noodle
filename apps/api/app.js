@@ -9,12 +9,14 @@ const typeDefs = require('./graphql/schema/index')
 const resolvers = require('./graphql/resolvers/index')
 const paypal = require('./routes/paypal')
 const stripe = require('./routes/stripe')
+const support = require('./routes/support')
 const isAuthenticated = require('./middleware/is-auth')
 const Sentry = require('@sentry/node')
 const { WebSocketServer } = require('ws')
 const { useServer } = require('graphql-ws/use/ws')
 const config = require('./config.js')
 const graphqlTools = require('@graphql-tools/schema')
+const { startSupportWatchers } = require('./queue/supportWatchers')
 
 console.log('[boot] JWT_SECRET present?', !!process.env.JWT_SECRET)
 const http = require('http')
@@ -111,7 +113,10 @@ async function startApolloServer() {
       res.setHeader('Vary', 'Origin')
     }
     res.setHeader('Access-Control-Allow-Methods', 'POST,GET,OPTIONS')
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+    res.setHeader(
+      'Access-Control-Allow-Headers',
+      'Content-Type, Authorization, X-Support-Agent'
+    )
     if (req.method === 'OPTIONS') {
       return res.sendStatus(200)
     }
@@ -133,6 +138,7 @@ async function startApolloServer() {
   app.use(express.static('public'))
   app.use('/paypal', paypal)
   app.use('/stripe', stripe)
+  app.use('/support', support)
 
   // Make sure to call listen on httpServer, NOT on app.
 
@@ -156,5 +162,6 @@ async function startApolloServer() {
   populateCountries().catch(err => {
     console.error('[populateCountries] failed:', err)
   })
+  startSupportWatchers()
 }
 startApolloServer()

@@ -13,6 +13,14 @@ const Paypal = require('../../models/paypal')
 const Stripe = require('../../models/stripe')
 const { transformOrder } = require('./merge')
 const { requireRole, requireRestaurantAccess, requireOrderAccess, ADMIN_ROLES } = require('../../helpers/guards')
+const { recordAuditLog } = require('../../helpers/auditLog')
+const { computeDeliveryCharges, computeOrderFinancials } = require('../../helpers/orderPricing')
+const {
+  assertValidStatusTransition,
+  appendStatusHistory,
+  generateNextOrderId,
+  settleDeliveredOrder
+} = require('../../helpers/orderState')
 const {
   payment_status,
   order_status,
@@ -42,7 +50,6 @@ const {
   sendNotificationToCustomerWeb
 } = require('../../helpers/firebase-web-notifications')
 
-var DELIVERY_CHARGES = 0.0
 module.exports = {
   Subscription: {
     subscribePlaceOrder: {
@@ -144,6 +151,7 @@ module.exports = {
 
     getOrdersByDateRange: async(_, args, context) => {
       try {
+        await requireRestaurantAccess(context.req, args.restaurant, Restaurant)
         const orders = await Order.find({
           restaurant: args.restaurant,
           createdAt: {
@@ -376,7 +384,13 @@ module.exports = {
         throw new Error('Unauthenticated!')
       }
       try {
+        if (!args.orderInput || args.orderInput.length === 0) {
+          throw new Error('Cart is empty')
+        }
         const restaurant = await Restaurant.findById(args.restaurant)
+        if (!restaurant) {
+          throw new Error('Restaurant not found')
+        }
         const location = new Point({
           type: 'Point',
           coordinates: [+args.address.longitude, +args.address.latitude]
@@ -405,20 +419,32 @@ module.exports = {
           const food = foods.find(
             element => element._id.toString() === item.food
           )
+          if (!food) {
+            throw new Error(`Food item not found: ${item.food}`)
+          }
           const variation = food.variations.find(
             v => v._id.toString() === item.variation
           )
+          if (!variation) {
+            throw new Error(`Variation not found for item: ${food.title}`)
+          }
           const addonList = []
-          item.addons.forEach((data, index) => {
-            const selectedOptions = []
-            data.options.forEach((option, inx) => {
-              selectedOptions.push(
-                availableOptions.find(op => op._id.toString() === option)
-              )
-            })
+          ;(item.addons || []).forEach(data => {
             const adds = availableAddons.find(
               addon => addon._id.toString() === data._id.toString()
             )
+            if (!adds) {
+              throw new Error(`Addon not found: ${data._id}`)
+            }
+            const selectedOptions = (data.options || []).map(option => {
+              const opt = availableOptions.find(
+                op => op._id.toString() === option
+              )
+              if (!opt) {
+                throw new Error(`Option not found: ${option}`)
+              }
+              return opt
+            })
 
             addonList.push({
               ...adds._doc,
@@ -442,17 +468,12 @@ module.exports = {
         if (!user) {
           throw new Error('invalid request')
         }
-        // get previous orderid from db
         let configuration = await Configuration.findOne()
         if (!configuration) {
           configuration = new Configuration()
           await configuration.save()
         }
 
-        const orderid =
-          restaurant.orderPrefix + '-' + (Number(restaurant.orderId) + 1)
-        restaurant.orderId = Number(restaurant.orderId) + 1
-        await restaurant.save()
         const latOrigin = +restaurant.location.coordinates[1]
         const lonOrigin = +restaurant.location.coordinates[0]
         const latDest = +args.address.latitude
@@ -463,30 +484,12 @@ module.exports = {
           latDest,
           longDest
         )
-        DELIVERY_CHARGES = Math.ceil(distance) * configuration.deliveryRate
-        let price = 0.0
-
-        ItemsData.forEach(async item => {
-          let itemPrice = item.variation.price
-          if (item.addons && item.addons.length > 0) {
-            const addonDetails = []
-            item.addons.forEach(({ options, defaultOptions }) => {
-              options.forEach(option => {
-                const isDefault = defaultOptions?.includes(option._id.toString())
-                if (!isDefault) {
-                  itemPrice = itemPrice + option.price
-                }
-                addonDetails.push(
-                  `${option.title}	${configuration.currencySymbol} ${isDefault ? 0 : option.price}`
-                )
-              })
-            })
-          }
-          price += itemPrice * item.quantity
-          return `${item.quantity} x ${item.title}${
-            item.variation.title ? `(${item.variation.title})` : ''
-          }	${configuration.currencySymbol} ${item.variation.price}`
+        const deliveryCharges = computeDeliveryCharges({
+          isPickedUp: args.isPickedUp,
+          distanceKm: distance,
+          configuration
         })
+
         let coupon = null
         if (args.couponCode) {
           coupon = await Coupon.findOne({
@@ -501,10 +504,20 @@ module.exports = {
               restaurant: null
             })
           }
-          if (coupon) {
-            price = price - (coupon.discount / 100) * price
-          }
         }
+
+        const financials = computeOrderFinancials({
+          itemsData: ItemsData,
+          coupon,
+          isPickedUp: args.isPickedUp,
+          deliveryCharges,
+          taxRate: restaurant.tax || 0,
+          tipping: args.tipping,
+          commissionRate: restaurant.commissionRate || 0,
+          currency: configuration.currency || 'EGP'
+        })
+
+        const orderid = await generateNextOrderId(Restaurant, args.restaurant)
         const orderObj = {
           zone: zone._id,
           restaurant: args.restaurant,
@@ -517,23 +530,34 @@ module.exports = {
           orderId: orderid,
           paidAmount: 0,
           orderStatus: 'PENDING',
+          paymentMethod: args.paymentMethod,
           instructions: args.instructions,
-          deliveryCharges: args.isPickedUp ? 0 : DELIVERY_CHARGES,
-          tipping: args.tipping,
-          taxationAmount: args.taxationAmount,
-          orderDate: args.orderDate,
+          deliveryCharges: financials.deliveryCharges,
+          tipping: financials.tipping,
+          taxRate: financials.taxRate,
+          taxationAmount: financials.taxationAmount,
+          itemsSubtotal: financials.itemsSubtotal,
+          discountAmount: financials.discountAmount,
+          netItemsSubtotal: financials.netItemsSubtotal,
+          commissionRate: financials.commissionRate,
+          currency: financials.currency,
+          orderDate: new Date(),
           isPickedUp: args.isPickedUp,
-          orderAmount: (
-            price +
-            (args.isPickedUp ? 0 : DELIVERY_CHARGES) +
-            args.taxationAmount +
-            args.tipping
-          ).toFixed(2),
+          orderAmount: financials.orderAmount,
           paymentStatus: payment_status[0],
           coupon: coupon,
           completionTime: new Date(
             Date.now() + restaurant.deliveryTime * 60 * 1000
-          )
+          ),
+          statusHistory: [
+            {
+              status: 'PENDING',
+              actorType: 'USER',
+              actorId: String(req.userId),
+              reason: null,
+              at: new Date()
+            }
+          ]
         }
 
         let result = null
@@ -547,7 +571,7 @@ module.exports = {
             args.isPickedUp
               ? restaurant.address
               : result.deliveryAddress.deliveryAddress,
-            `${configuration.currencySymbol} ${Number(price).toFixed(2)}`,
+            `${configuration.currencySymbol} ${financials.netItemsSubtotal.toFixed(2)}`,
             `${configuration.currencySymbol} ${order.tipping.toFixed(2)}`,
             `${configuration.currencySymbol} ${order.taxationAmount.toFixed(
               2
@@ -689,32 +713,17 @@ module.exports = {
           await configuration.save()
         }
 
-        const orderid =
-          restaurant.orderPrefix + '-' + (Number(restaurant.orderId) + 1)
-        restaurant.orderId = Number(restaurant.orderId) + 1
-        await restaurant.save()
-
-        let price = 0.0
-        ItemsData.forEach(item => {
-          let itemPrice = item.variation.price
-          if (item.addons && item.addons.length > 0) {
-            item.addons.forEach(({ options, defaultOptions }) => {
-              options.forEach(option => {
-                const isDefault = defaultOptions?.includes(
-                  option._id.toString()
-                )
-                if (!isDefault) {
-                  itemPrice = itemPrice + option.price
-                }
-              })
-            })
-          }
-          price += itemPrice * item.quantity
+        const financials = computeOrderFinancials({
+          itemsData: ItemsData,
+          coupon: null,
+          isPickedUp: true,
+          deliveryCharges: 0,
+          taxRate: restaurant.tax || 0,
+          tipping: 0,
+          commissionRate: restaurant.commissionRate || 0,
+          currency: configuration.currency || 'EGP'
         })
-
-        const taxRate = restaurant.tax || 0
-        const taxationAmount = +((price * taxRate) / 100).toFixed(2)
-        const orderAmount = +(price + taxationAmount).toFixed(2)
+        const orderid = await generateNextOrderId(Restaurant, restaurantId)
 
         const orderObj = {
           zone: zone._id,
@@ -732,17 +741,32 @@ module.exports = {
           paidAmount: 0,
           orderStatus: 'PENDING',
           instructions,
-          deliveryCharges: 0,
-          tipping: 0,
-          taxationAmount,
+          deliveryCharges: financials.deliveryCharges,
+          tipping: financials.tipping,
+          taxRate: financials.taxRate,
+          taxationAmount: financials.taxationAmount,
+          itemsSubtotal: financials.itemsSubtotal,
+          discountAmount: financials.discountAmount,
+          netItemsSubtotal: financials.netItemsSubtotal,
+          commissionRate: financials.commissionRate,
+          currency: financials.currency,
           orderDate: new Date(),
           isPickedUp: true,
           paymentMethod: 'COD',
-          orderAmount,
+          orderAmount: financials.orderAmount,
           paymentStatus: payment_status[0],
           completionTime: new Date(
             Date.now() + restaurant.deliveryTime * 60 * 1000
-          )
+          ),
+          statusHistory: [
+            {
+              status: 'PENDING',
+              actorType: req.userType || 'RESTAURANT',
+              actorId: String(req.userId || req.restaurantId || ''),
+              reason: null,
+              at: new Date()
+            }
+          ]
         }
 
         const order = new Order(orderObj)
@@ -768,6 +792,13 @@ module.exports = {
         throw new Error('Unauthenticated!')
       }
       try {
+        const order = await Order.findOne({ _id: args._id, user: req.userId })
+        if (!order) {
+          throw new Error('order does not exist')
+        }
+        if (order.orderStatus !== ORDER_STATUS.PENDING) {
+          throw new Error('Order can no longer be edited')
+        }
         const items = args.orderInput.map(async function(item) {
           const newItem = new Item({
             ...item
@@ -776,10 +807,6 @@ module.exports = {
           return result._id
         })
         const completed = await Promise.all(items)
-        const order = await Order.findOne({ _id: args._id, user: req.userId })
-        if (!order) {
-          throw new Error('order does not exist')
-        }
         order.items = completed
         const result = await order.save()
         return transformOrder(result)
@@ -790,28 +817,69 @@ module.exports = {
     updateOrderStatus: async(_, args, context) => {
       console.log('updateOrderStatus')
       try {
+        requireRole(context.req, ADMIN_ROLES)
         const order = await Order.findById(args.id)
+        if (!order) throw new Error('Order does not exist')
+        const oldStatus = order.orderStatus
+        assertValidStatusTransition(oldStatus, args.status, {
+          isPickedUp: order.isPickedUp,
+          allowAdminSkip: true
+        })
         const restaurant = await Restaurant.findById(order.restaurant)
-        if (args.status === 'ACCEPTED') {
+        if (args.status === ORDER_STATUS.ACCEPTED && restaurant) {
           order.completionTime = new Date(
             Date.now() + restaurant.deliveryTime * 60 * 1000
           )
+          order.acceptedAt = new Date()
+        } else if (args.status === ORDER_STATUS.PICKED) {
+          order.completionTime = new Date(Date.now() + 15 * 60 * 1000)
+          order.pickedAt = new Date()
+        } else if (args.status === ORDER_STATUS.DELIVERED) {
+          order.deliveredAt = new Date()
+        } else if (args.status === ORDER_STATUS.CANCELLED) {
+          order.cancelledAt = new Date()
         }
         order.orderStatus = args.status
-        order.reason = args.reason
+        if (args.reason !== undefined) {
+          order.reason = args.reason
+        }
+        appendStatusHistory(order, {
+          status: args.status,
+          actorType: context.req.userType,
+          actorId: context.req.userId,
+          reason: args.reason
+        })
         const result = await order.save()
+        if (args.status === ORDER_STATUS.DELIVERED) {
+          await settleDeliveredOrder({ order: result })
+        }
 
         const transformedOrder = await transformOrder(result)
-        const user = await User.findById(order.user)
-        publishToUser(result.user.toString(), transformedOrder, 'update')
+        if (result.user) {
+          const user = await User.findById(result.user)
+          publishToUser(result.user.toString(), transformedOrder, 'update')
+          sendNotificationToUser(result.user, result)
+          if (user?.notificationTokenWeb) {
+            sendNotificationToCustomerWeb(
+              user.notificationTokenWeb,
+              `Order status: ${result.orderStatus}`,
+              `Order ID ${result.orderId}`
+            )
+          }
+        }
         publishOrder(transformedOrder)
-        sendNotificationToUser(result.user, result)
-        sendNotificationToCustomerWeb(
-          user.notificationTokenWeb,
-          `Order status: ${result.orderStatus}`,
-          `Order ID ${result.orderId}`
-        )
-        return transformOrder(result)
+        await recordAuditLog({
+          req: context.req,
+          action: 'UPDATE_ORDER_STATUS',
+          targetType: 'Order',
+          targetId: order._id,
+          changes: {
+            oldStatus,
+            newStatus: args.status,
+            reason: args.reason
+          }
+        })
+        return transformedOrder
       } catch (err) {
         throw err
       }
@@ -819,11 +887,27 @@ module.exports = {
     updatePaymentStatus: async(_, args, context) => {
       console.log('updatePaymentStatus', args.id, args.status)
       try {
+        requireRole(context.req, ADMIN_ROLES)
+        if (!payment_status.includes(args.status)) {
+          throw new Error(`Invalid payment status: ${args.status}`)
+        }
         const order = await Order.findById(args.id)
         if (!order) throw new Error('Order does not exist')
+        const oldPaymentStatus = order.paymentStatus
         order.paymentStatus = args.status
         order.paidAmount = args.status === 'PAID' ? order.orderAmount : 0.0
         const result = await order.save()
+        await recordAuditLog({
+          req: context.req,
+          action: 'UPDATE_PAYMENT_STATUS',
+          targetType: 'Order',
+          targetId: order._id,
+          changes: {
+            oldPaymentStatus,
+            newPaymentStatus: args.status,
+            paidAmount: order.paidAmount
+          }
+        })
         return transformOrder(result)
       } catch (error) {
         throw error
@@ -833,6 +917,7 @@ module.exports = {
       try {
         const order = await Order.findOne({ orderId: args.orderId })
         if (!order) throw new Error('Order does not exist')
+        await requireRestaurantAccess(req, order.restaurant, Restaurant)
         order.isRinged = false
         await order.save()
         return true
@@ -852,7 +937,16 @@ module.exports = {
       if (order.orderStatus !== ORDER_STATUS.PENDING) {
         throw new Error('Order can no longer be cancelled')
       }
+      assertValidStatusTransition(order.orderStatus, ORDER_STATUS.CANCELLED, {
+        isPickedUp: order.isPickedUp
+      })
       order.orderStatus = ORDER_STATUS.CANCELLED
+      order.cancelledAt = new Date()
+      appendStatusHistory(order, {
+        status: ORDER_STATUS.CANCELLED,
+        actorType: 'USER',
+        actorId: req.userId
+      })
       const result = await order.save()
 
       const transformedOrder = await transformOrder(result)

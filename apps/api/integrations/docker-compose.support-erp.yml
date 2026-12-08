@@ -1,0 +1,100 @@
+# Local Prototyping Stack for Noodle Support (Chatwoot + n8n)
+#
+# Quick start:
+#   1. Copy or export env vars (see comments below)
+#   2. Run: docker compose -f apps/api/integrations/docker-compose.support-erp.yml up -d
+#   3. Prepare Chatwoot DB once:
+#        docker compose -f apps/api/integrations/docker-compose.support-erp.yml exec chatwoot-web bundle exec rails db:chatwoot_prepare
+#   4. Open Chatwoot at http://localhost:3005 and n8n at http://localhost:5678
+#   5. Import apps/api/integrations/n8n-chatwoot-whatsapp-bot.json into n8n
+#   6. Register Noodle Admin Sidebar (http://localhost:3001/support/sidebar) as a Chatwoot Dashboard App
+#
+# Note: For ERPNext locally, use Frappe's official frappe_docker pwd.yml alongside this stack
+# and point apps/api/.env ERPNEXT_URL=http://localhost:8080 (then run `npm run erp:setup -- --apply`).
+
+services:
+  chatwoot-postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: chatwoot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${CHATWOOT_PG_PASSWORD:-chatwoot_local_pass}
+    volumes:
+      - chatwoot_pg:/var/lib/postgresql/data
+
+  chatwoot-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - chatwoot_redis:/data
+
+  chatwoot-web:
+    image: chatwoot/chatwoot:latest
+    restart: unless-stopped
+    depends_on:
+      - chatwoot-postgres
+      - chatwoot-redis
+    ports:
+      - "3005:3000"
+    environment:
+      RAILS_ENV: production
+      SECRET_KEY_BASE: ${CHATWOOT_SECRET_KEY_BASE:-replace_with_long_random_hex_secret}
+      FRONTEND_URL: http://localhost:3005
+      POSTGRES_HOST: chatwoot-postgres
+      POSTGRES_USERNAME: postgres
+      POSTGRES_PASSWORD: ${CHATWOOT_PG_PASSWORD:-chatwoot_local_pass}
+      POSTGRES_DATABASE: chatwoot
+      REDIS_URL: redis://chatwoot-redis:6379
+      ENABLE_ACCOUNT_SIGNUP: "true"
+    command: bundle exec rails s -p 3000 -b 0.0.0.0
+    volumes:
+      - chatwoot_storage:/app/storage
+
+  chatwoot-worker:
+    image: chatwoot/chatwoot:latest
+    restart: unless-stopped
+    depends_on:
+      - chatwoot-postgres
+      - chatwoot-redis
+    environment:
+      RAILS_ENV: production
+      SECRET_KEY_BASE: ${CHATWOOT_SECRET_KEY_BASE:-replace_with_long_random_hex_secret}
+      FRONTEND_URL: http://localhost:3005
+      POSTGRES_HOST: chatwoot-postgres
+      POSTGRES_USERNAME: postgres
+      POSTGRES_PASSWORD: ${CHATWOOT_PG_PASSWORD:-chatwoot_local_pass}
+      POSTGRES_DATABASE: chatwoot
+      REDIS_URL: redis://chatwoot-redis:6379
+    command: bundle exec sidekiq -C config/sidekiq.yml
+    volumes:
+      - chatwoot_storage:/app/storage
+
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      GENERIC_TIMEZONE: Africa/Cairo
+      TZ: Africa/Cairo
+      # Point n8n to Noodle API running on your host machine:
+      NOODLE_API_URL: ${NOODLE_API_URL:-http://host.docker.internal:8001}
+      SUPPORT_API_TOKEN: ${SUPPORT_API_TOKEN:-change_me_support_token}
+      CHATWOOT_URL: http://chatwoot-web:3000
+      CHATWOOT_ACCOUNT_ID: ${CHATWOOT_ACCOUNT_ID:-1}
+      CHATWOOT_API_TOKEN: ${CHATWOOT_API_TOKEN:-paste_chatwoot_bot_token}
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  chatwoot_pg:
+  chatwoot_redis:
+  chatwoot_storage:
+  n8n_data:

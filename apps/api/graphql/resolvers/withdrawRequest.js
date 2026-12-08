@@ -6,6 +6,7 @@ const Transaction = require('../../models/transaction')
 const { transformWithDrawRequest, transformRider, transformRestaurant } = require('./merge')
 const { requireRole, requireWalletAccess, ADMIN_ROLES } = require('../../helpers/guards')
 const { recordAuditLog } = require('../../helpers/auditLog')
+const { recordIntegrationEvent } = require('../../queue/erpSync')
 
 module.exports = {
   Query: {
@@ -224,6 +225,25 @@ module.exports = {
               accountCode: bussinessDetails.accountCode
             }
           }).save()
+
+          try {
+            await recordIntegrationEvent({
+              idempotencyKey: `payout_transferred:${resultWithdrawRequest.id}`,
+              eventType: 'PAYOUT_TRANSFERRED',
+              entityType: 'WithdrawRequest',
+              entityId: String(resultWithdrawRequest.id),
+              payload: {
+                requestId: withdrawRequest.requestId,
+                userType: withdrawRequest.userType,
+                partyId: String(resultAccount._id),
+                partyName: resultAccount.name || resultAccount.username,
+                amount: withdrawRequest.requestAmount,
+                transferredAt: new Date()
+              }
+            })
+          } catch (err) {
+            console.error('[erpSync] Failed to record PAYOUT_TRANSFERRED event:', err)
+          }
         }
 
         await recordAuditLog({
