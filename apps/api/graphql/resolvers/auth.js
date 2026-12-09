@@ -5,6 +5,7 @@ const path = require('path');
 const User = require('../../models/user');
 const Owner = require('../../models/owner');
 const Reset = require('../../models/reset');
+const Otp = require('../../models/otp');
 const Rider = require('../../models/rider');
 const Configuration = require('../../models/configuration');
 const { requireAuth, ADMIN_ROLES } = require('../../helpers/guards');
@@ -28,19 +29,43 @@ const safeHexEqual = (a, b) => {
   return crypto.timingSafeEqual(Buffer.from(a, 'utf8'), Buffer.from(b, 'utf8'));
 };
 
-const verifyGoogleIdToken = async (idToken, expectedEmail) => {
-  const res = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`);
-  if (!res.ok) throw new Error('Invalid Google identity token');
-  const info = await res.json();
+const verifyGoogleIdToken = async (token, expectedEmail) => {
+  const isJwt = String(token || '').split('.').length === 3;
+  const cfg = await Configuration.findOne();
+  const allowedClientIds = [cfg?.webClientID, cfg?.androidClientID, cfg?.iOSClientID, cfg?.expoClientID].filter(Boolean);
+
+  if (isJwt) {
+    const res = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(token)}`);
+    if (!res.ok) throw new Error('Invalid Google identity token');
+    const info = await res.json();
+    const emailVerified = info.email_verified === true || info.email_verified === 'true';
+    if (!emailVerified || !info.email) throw new Error('Google email not verified');
+    if (expectedEmail && String(info.email).toLowerCase() !== String(expectedEmail).toLowerCase()) {
+      throw new Error('Google token email mismatch');
+    }
+    if (allowedClientIds.length > 0 && !allowedClientIds.includes(info.aud)) {
+      throw new Error('Google token audience mismatch');
+    }
+    return;
+  }
+
+  const userInfoRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!userInfoRes.ok) throw new Error('Invalid Google access token');
+  const info = await userInfoRes.json();
   const emailVerified = info.email_verified === true || info.email_verified === 'true';
   if (!emailVerified || !info.email) throw new Error('Google email not verified');
   if (expectedEmail && String(info.email).toLowerCase() !== String(expectedEmail).toLowerCase()) {
     throw new Error('Google token email mismatch');
   }
-  const cfg = await Configuration.findOne();
-  const allowedClientIds = [cfg?.webClientID, cfg?.androidClientID, cfg?.iOSClientID, cfg?.expoClientID].filter(Boolean);
-  if (allowedClientIds.length > 0 && !allowedClientIds.includes(info.aud)) {
-    throw new Error('Google token audience mismatch');
+  if (allowedClientIds.length > 0) {
+    const tiRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?access_token=${encodeURIComponent(token)}`);
+    if (!tiRes.ok) throw new Error('Invalid Google token metadata');
+    const ti = await tiRes.json();
+    if (!allowedClientIds.includes(ti.aud || ti.azp)) {
+      throw new Error('Google token audience mismatch');
+    }
   }
 };
 
@@ -329,23 +354,40 @@ adminLogin: async (_, { email, password }, { req }) => {
         throw new Error('Password must be at least 6 characters');
       }
 
-      const user = await User.findOne({ email });
+      const normalizedEmail = String(email).toLowerCase().trim();
+      const user =
+        (await User.findOne({ email })) ||
+        (await User.findOne({ email: normalizedEmail }));
       if (!user) {
         throw new Error('Invalid or expired reset OTP');
       }
 
-      const reset = await Reset.findOne({
+      const otpHash = hashOtp(otp.trim());
+      let matchedDoc = await Reset.findOne({
         user: user._id,
         used: { $ne: true },
         expiresAt: { $gt: new Date() },
       }).sort({ createdAt: -1 });
 
-      if (!reset || !reset.otpHash || !safeHexEqual(reset.otpHash, hashOtp(otp.trim()))) {
+      if (!matchedDoc || !matchedDoc.otpHash || !safeHexEqual(matchedDoc.otpHash, otpHash)) {
+        const otpDoc = await Otp.findOne({
+          email: normalizedEmail,
+          used: { $ne: true },
+          expiresAt: { $gt: new Date() },
+        }).sort({ createdAt: -1 });
+        if (otpDoc && otpDoc.otpHash && safeHexEqual(otpDoc.otpHash, otpHash)) {
+          matchedDoc = otpDoc;
+        } else {
+          matchedDoc = null;
+        }
+      }
+
+      if (!matchedDoc) {
         throw new Error('Invalid or expired reset OTP');
       }
 
-      reset.used = true;
-      await reset.save();
+      matchedDoc.used = true;
+      await matchedDoc.save();
 
       const hashedPassword = await bcrypt.hash(password, 12);
       user.password = hashedPassword;

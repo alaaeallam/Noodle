@@ -116,7 +116,7 @@ const VerificationEmailForChangePassword = ({
           },
         });
 
-        if (otp.join("").length !== 6 || !otpResponse?.data?.verifyOtp) {
+        if (otp.join("").length !== 6 || !otpResponse?.data?.verifyOtp?.result) {
           return showToast({
             type: "error",
             title:t("toast_error"),

@@ -23,6 +23,7 @@ require.cache[emailPath] = {
 
 const configResolver = require('../graphql/resolvers/configuration')
 const authResolver = require('../graphql/resolvers/auth')
+const userResolver = require('../graphql/resolvers/user')
 const taxationResolver = require('../graphql/resolvers/taxation')
 const offerResolver = require('../graphql/resolvers/offer')
 const sectionResolver = require('../graphql/resolvers/section')
@@ -30,6 +31,7 @@ const Configuration = require('../models/configuration')
 const User = require('../models/user')
 const Owner = require('../models/owner')
 const Reset = require('../models/reset')
+const Otp = require('../models/otp')
 const { getClientIp } = require('../helpers/rateLimit')
 const { createDepthLimitRule } = require('../helpers/graphqlDepthLimit')
 
@@ -86,12 +88,14 @@ test('auth.resetPassword & forgotPassword: requires valid server-issued OTP and 
   const origResetUpdateMany = Reset.updateMany
   const origResetFindOne = Reset.findOne
   const origResetSave = Reset.prototype.save
+  const origOtpFindOne = Otp.findOne
   t.after(() => {
     User.findOne = origUserFindOne
     User.prototype.save = origUserSave
     Reset.updateMany = origResetUpdateMany
     Reset.findOne = origResetFindOne
     Reset.prototype.save = origResetSave
+    Otp.findOne = origOtpFindOne
   })
 
   sentEmails.length = 0
@@ -112,6 +116,9 @@ test('auth.resetPassword & forgotPassword: requires valid server-issued OTP and 
   }
   Reset.findOne = () => ({
     sort: async() => (storedReset && !storedReset.used && storedReset.expiresAt > new Date() ? storedReset : null)
+  })
+  Otp.findOne = () => ({
+    sort: async() => null
   })
 
   const req = { headers: { 'x-real-ip': '198.51.100.10' } }
@@ -304,4 +311,141 @@ test('graphqlDepthLimit: permits shallow queries and rejects overly deep nested 
   const errors = validate(schema, deepDoc, [createDepthLimitRule(4)])
   assert.equal(errors.length, 1)
   assert.match(errors[0].message, /exceeds maximum allowed depth of 4/)
+})
+
+test('user.sendOtpToEmail + verifyOtp + auth.resetPassword: full server-side web password-recovery OTP flow', async t => {
+  const origUserFindOne = User.findOne
+  const origOtpUpdateMany = Otp.updateMany
+  const origOtpFindOne = Otp.findOne
+  const origOtpSave = Otp.prototype.save
+  const origResetFindOne = Reset.findOne
+  t.after(() => {
+    User.findOne = origUserFindOne
+    Otp.updateMany = origOtpUpdateMany
+    Otp.findOne = origOtpFindOne
+    Otp.prototype.save = origOtpSave
+    Reset.findOne = origResetFindOne
+  })
+
+  sentEmails.length = 0
+  let storedOtp = null
+  const webUser = {
+    _id: 'u-web-reset-1',
+    id: 'u-web-reset-1',
+    email: 'webuser@example.com',
+    password: 'old-password',
+    save: async function() { return this }
+  }
+
+  User.findOne = async({ email }) => (email === 'webuser@example.com' ? webUser : null)
+  Otp.updateMany = async() => ({ modifiedCount: 0 })
+  Otp.prototype.save = async function() {
+    storedOtp = this
+    return this
+  }
+  Otp.findOne = () => ({
+    sort: async() => (storedOtp && !storedOtp.used && storedOtp.expiresAt > new Date() ? storedOtp : null)
+  })
+  Reset.findOne = () => ({
+    sort: async() => null
+  })
+
+  const req = { headers: { 'x-real-ip': '198.51.100.30' } }
+  const sendRes = await userResolver.Mutation.sendOtpToEmail(
+    null,
+    { email: 'webuser@example.com' },
+    { req, res: {} }
+  )
+  assert.equal(sendRes.result, true)
+  const match = (sentEmails[0].html || '').match(/\b(\d{6})\b/)
+  assert.ok(match, 'server-generated OTP emailed')
+  const serverOtp = match[1]
+
+  const wrongVerify = await userResolver.Mutation.verifyOtp(
+    null,
+    { otp: '000000', email: 'webuser@example.com' },
+    { req }
+  )
+  assert.equal(wrongVerify.result, false)
+
+  const okVerify = await userResolver.Mutation.verifyOtp(
+    null,
+    { otp: serverOtp, email: 'webuser@example.com' },
+    { req }
+  )
+  assert.equal(okVerify.result, true)
+  assert.ok(storedOtp.verifiedAt)
+
+  const resetRes = await authResolver.Mutation.resetPassword(
+    null,
+    { email: 'webuser@example.com', password: 'WebNewPassword1!', otp: serverOtp },
+    { req }
+  )
+  assert.equal(resetRes.result, true)
+  assert.equal(storedOtp.used, true)
+  assert.equal(await bcrypt.compare('WebNewPassword1!', webUser.password), true)
+
+  await assert.rejects(
+    () => authResolver.Mutation.resetPassword(
+      null,
+      { email: 'webuser@example.com', password: 'AnotherPassword1!', otp: serverOtp },
+      { req }
+    ),
+    /Invalid or expired reset OTP/
+  )
+})
+
+test('auth.login: verifies Google access_token via userinfo and rejects mismatched email', async t => {
+  const origFetch = global.fetch
+  const origConfigFindOne = Configuration.findOne
+  const origUserFindOne = User.findOne
+  t.after(() => {
+    global.fetch = origFetch
+    Configuration.findOne = origConfigFindOne
+    User.findOne = origUserFindOne
+  })
+
+  const googleUser = {
+    id: 'u-google-1',
+    _id: 'u-google-1',
+    email: 'guser@example.com',
+    isActive: true,
+    _doc: { _id: 'u-google-1', email: 'guser@example.com', name: 'Google User' },
+    save: async function() { return this }
+  }
+  Configuration.findOne = async() => ({ webClientID: 'client-id-1' })
+  User.findOne = async({ email }) => (email === 'guser@example.com' ? googleUser : null)
+  global.fetch = async url => {
+    if (String(url).includes('/oauth2/v3/userinfo')) {
+      return {
+        ok: true,
+        json: async() => ({ email: 'guser@example.com', email_verified: true })
+      }
+    }
+    if (String(url).includes('/tokeninfo?access_token=')) {
+      return {
+        ok: true,
+        json: async() => ({ aud: 'client-id-1' })
+      }
+    }
+    return { ok: false, json: async() => ({}) }
+  }
+
+  const req = { headers: { 'x-real-ip': '198.51.100.40' } }
+
+  await assert.rejects(
+    () => authResolver.Mutation.login(
+      null,
+      { email: 'attacker@example.com', type: 'google', idToken: 'ya29.fake-access-token' },
+      { req }
+    ),
+    /Google token email mismatch/
+  )
+
+  const ok = await authResolver.Mutation.login(
+    null,
+    { email: 'guser@example.com', type: 'google', idToken: 'ya29.valid-access-token' },
+    { req }
+  )
+  assert.ok(ok.token)
 })

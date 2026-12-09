@@ -12,7 +12,7 @@ You are continuing engineering work on the Noodle (BTB) delivery platform at:
 
 Before making any edits:
 1. Read /Users/alaaeallam/dev/enatega/Noodle/notes/AI-HANDOFF-GUIDELINE.md completely.
-2. Run `cd /Users/alaaeallam/dev/enatega/Noodle/apps/api && npm test` to confirm all existing Phase 0 + Phase 1 + Phase 2 + Phase 3 tests pass (27/27).
+2. Run `cd /Users/alaaeallam/dev/enatega/Noodle/apps/api && npm test` to confirm all existing Phase 0 + Phase 1 + Phase 2 + Phase 3 + security tests pass (36/36).
 3. Summarize what is already completed (Phases 0, 1, 2 & 3), confirm our target task, and list any files you plan to inspect or modify.
 
 Hard rules:
@@ -125,7 +125,7 @@ All Phase 3 code is implemented and verified in `apps/api`:
 - `models/reconciliationReport.js` & `helpers/erpReconciliation.js` — Daily `ReconciliationReport` collection, `backfillMissingDeliveredEvents`, and `reconcileDate` (detects `MISSING_OUTBOX_EVENT`, `UNSYNCED_EVENT`, `MISSING_IN_ERPNEXT`, `AMOUNT_MISMATCH`, and emits `ERP_RECONCILIATION_MISMATCH` alert).
 - `queue/erpSync.js` — Registers `NIGHTLY_RECONCILIATION` (`0 2 * * *` cron) inside lazy `getErpSyncQueue()`.
 - `routes/support.js` — Added `GET /support/erp/reconciliation`, `POST /support/erp/reconciliation/run`, and `POST /support/erp/check-setup`.
-- `test/phase3.test.js` — 5 Phase 3 test suites pass offline (27/27 total across Phases 0–3).
+- `test/phase3.test.js` — 5 Phase 3 test suites pass offline (`test/security.test.js` adds 9 security regression tests; 36/36 total pass across `npm test`).
 
 ### Support REST API Reference (`/support/*`)
 Auth: `Authorization: Bearer <SUPPORT_API_TOKEN>` (for n8n/Chatwoot bot) OR `Authorization: Bearer <ADMIN_JWT>`.
@@ -169,7 +169,7 @@ Auth: `Authorization: Bearer <SUPPORT_API_TOKEN>` (for n8n/Chatwoot bot) OR `Aut
 
 ## 4D. Live Production Deployment & VPS Infrastructure (187.77.77.228)
 
-- **Deploy Status:** Phases 0–3 deployed to `main` at `82402cb` (API + Admin) and `6b6b0db` (Admin sidebar auto-fetch & SSO hydration fix) via GitHub Actions (`Deploy API (VPS)` and `Deploy Admin (VPS)` green). Production MongoDB verified `0` duplicate and `0` null `orderId` records across `220` `orders` and `188` `earnings` prior to index rollout.
+- **Deploy Status:** Phases 0–3 deployed to `main` at `82402cb` (API + Admin), `6b6b0db` (Admin sidebar auto-fetch & SSO hydration fix), and `b69d180` + server-side OTP/Google token auth hardening (`Query.configuration` secret masking, server-side `Otp` model & `verifyOtp`, verified Google `id_token`/`access_token` auth across `apps/api`/`apps/web`/`apps/app`, `ADMIN_ROLES` guards on `taxation`/`offer`/`section`, `uploadToken` guard, GraphQL depth limit `12`, `X-Real-IP` rate limiting, and API/Admin security headers). Production MongoDB verified `0` duplicate and `0` null `orderId` records across `220` `orders` and `188` `earnings` prior to index rollout.
 - **VPS Specs & Headroom (`187.77.77.228`):** 1 vCPU, 3.8 GiB RAM (`~1.0 GiB` available with Noodle + Chatwoot + n8n running), 6 GiB swap, 50 GiB disk (`~19 GiB` free).
 
 | Service | URL & Host Location | Notes & Configuration |
@@ -230,7 +230,7 @@ Auth: `Authorization: Bearer <SUPPORT_API_TOKEN>` (for n8n/Chatwoot bot) OR `Aut
 
 ## 7. Hard Rules & Pitfalls for Any AI Model
 
-1. **Test first & after edits:** Run `cd /Users/alaaeallam/dev/enatega/Noodle/apps/api && npm test` (must pass 27/27 offline; `test/phase1.test.js` and `test/phase3.test.js` isolate `ERPNEXT_URL` and `ERPNEXT_ACCOUNT_*` from local `.env`) and `npx eslint` on edited/new files.
+1. **Test first & after edits:** Run `cd /Users/alaaeallam/dev/enatega/Noodle/apps/api && npm test` (must pass 36/36 offline; `test/phase1.test.js` and `test/phase3.test.js` isolate `ERPNEXT_URL` and `ERPNEXT_ACCOUNT_*` from local `.env`) and `npx eslint` on edited/new files.
 2. **Code style:** `apps/api` is CommonJS (`require`/`module.exports`), `standard` ESLint (`space-before-function-paren: ["error", "never"]`, 2 spaces, single quotes, no semicolons).
 3. **Never connect to Redis/Mongo at import time:** Follow `queue/erpSync.js` (lazy initialization gated by feature flags) so tests and CLI checks never hang on sockets.
 4. **Preserve GraphQL client compatibility:** Keep existing mutation/query arguments; compute financial numbers on the server.

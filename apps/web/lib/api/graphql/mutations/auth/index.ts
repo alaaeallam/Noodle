@@ -8,6 +8,7 @@ export const LOGIN = gql`
     $name: String
     $notificationToken: String
     $isActive: Boolean
+    $idToken: String
   ) {
     login(
       type: $type
@@ -16,6 +17,7 @@ export const LOGIN = gql`
       name: $name
       notificationToken: $notificationToken
       isActive: $isActive
+      idToken: $idToken
     ) {
       userId
       token
@@ -70,8 +72,8 @@ export const SENT_OTP_TO_PHONE = gql`
   }
 `;
 export const RESET_PASSWORD = gql`
-  mutation ResetPassword($password: String!, $email: String!) {
-    resetPassword(password: $password, email: $email) {
+  mutation ResetPassword($password: String!, $email: String!, $otp: String) {
+    resetPassword(password: $password, email: $email, otp: $otp) {
       result
     }
   }

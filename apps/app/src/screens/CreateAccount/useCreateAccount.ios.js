@@ -62,7 +62,7 @@ export const useCreateAccount = () => {
   useEffect(() => {
     if (response?.type === 'success') {
       const { authentication } = response;
-      fetchUserInfo(authentication.accessToken);
+      fetchUserInfo(authentication.accessToken, authentication.idToken);
     } else if (response?.type === 'error') {
       console.error('Authentication error:', response.error);
       FlashMessage({ message: `Google sign-in failed: ${response.error.message || 'Unknown error'}` });
@@ -76,7 +76,7 @@ export const useCreateAccount = () => {
   }, [response]);
 
   // Fetches user information from Google API after successful token acquisition
-  const fetchUserInfo = async (accessToken) => {
+  const fetchUserInfo = async (accessToken, idToken) => {
     try {
       const response = await fetch('https://www.googleapis.com/userinfo/v2/me', {
         headers: { Authorization: `Bearer ${accessToken}` },
@@ -89,7 +89,8 @@ export const useCreateAccount = () => {
         password: '',
         name: user.name,
         picture: user.photo || '',
-        type: 'google'
+        type: 'google',
+        idToken: idToken || accessToken
       };
 
  

@@ -14,6 +14,7 @@ export default function ChangePassword({
   handleFormChange,
   setFormData,
   formData,
+  emailOtp,
 }: IEnterPasswordProps) {
   // Hooks
   const t = useTranslations();
@@ -34,7 +35,8 @@ export default function ChangePassword({
       await handlePasswordReset(
         formData?.password || '',
         formData?.email || '',
-        setFormData
+        setFormData,
+        emailOtp
       );
     } catch (error) {
       showToast({

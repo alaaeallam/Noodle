@@ -58,6 +58,7 @@ export interface IUserLoginArguments {
   name?: string;
   notificationToken?: string;
   isActive?: boolean;
+  idToken?: string;
 }
 
 export interface IAuthContextProps {
@@ -87,7 +88,7 @@ export interface IAuthContextProps {
   setIsLoading: Dispatch<SetStateAction<boolean>>;
   refetchProfileData: boolean;
   setRefetchProfileData: Dispatch<SetStateAction<boolean>>;
-  handlePasswordReset: (password: string, email: string, setFormData: Dispatch<SetStateAction<IAuthFormData>>) => Promise<void>;
+  handlePasswordReset: (password: string, email: string, setFormData: Dispatch<SetStateAction<IAuthFormData>>, otp?: string) => Promise<void>;
 }
 export interface ILoginProfile {
   userId?: string;
@@ -163,6 +164,7 @@ export interface IEnterPasswordProps {
   handleFormChange: (name: string, value: string) => void;
   setFormData: Dispatch<SetStateAction<IAuthFormData>>;
   formData: IAuthFormData;
+  emailOtp?: string;
 }
 
 export interface IUserAddressComponentProps {

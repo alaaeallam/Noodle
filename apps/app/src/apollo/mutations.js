@@ -108,8 +108,8 @@ export const forgotPassword = `mutation ForgotPassword($email:String!){
     }
   }`
 
-export const resetPassword = `mutation ResetPassword($password:String!,$email:String!){
-    resetPassword(password:$password,email:$email){
+export const resetPassword = `mutation ResetPassword($password:String!,$email:String!,$otp:String){
+    resetPassword(password:$password,email:$email,otp:$otp){
       result
     }
   }`
@@ -333,8 +333,8 @@ export const Deactivate = `
   }
   `
 export const login = `
-  mutation Login($email:String,$password:String,$type:String!,$appleId:String,$name:String,$notificationToken:String){
-    login(email:$email,password:$password,type:$type,appleId:$appleId,name:$name,notificationToken:$notificationToken){
+  mutation Login($email:String,$password:String,$type:String!,$appleId:String,$name:String,$notificationToken:String,$idToken:String){
+    login(email:$email,password:$password,type:$type,appleId:$appleId,name:$name,notificationToken:$notificationToken,idToken:$idToken){
      userId
      token
      tokenExpiration

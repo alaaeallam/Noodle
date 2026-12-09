@@ -1762,8 +1762,9 @@ const typeDefs = gql`
       userId: String
     ): WithdrawRequest!
     updateWithdrawReqStatus(id: ID!, status: String!): UpdateWithdrawResponse!
-    sendOtpToEmail(email: String!, otp: String!): Otp!
-    sendOtpToPhoneNumber(phone: String!, otp: String!): Otp!
+    sendOtpToEmail(email: String!, otp: String): Otp!
+    sendOtpToPhoneNumber(phone: String!, otp: String): Otp!
+    verifyOtp(otp: String!, email: String, phone: String): Otp!
     emailExist(email: String!): User!
     phoneExist(phone: String!): User!
     Deactivate(isActive: Boolean!, email: String!): User!

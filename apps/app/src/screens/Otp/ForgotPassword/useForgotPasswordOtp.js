@@ -57,8 +57,8 @@ export const useForgotPasswordOtp = () => {
         email: email ?? ''
       }
     })
-    if (data?.verifyOtp) {
-      navigation.navigate('SetYourPassword', { email })
+    if (data?.verifyOtp?.result) {
+      navigation.navigate('SetYourPassword', { email, otp: code })
     } else {
       setOtpError(true)
     }

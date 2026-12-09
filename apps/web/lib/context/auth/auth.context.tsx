@@ -100,7 +100,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   >(CREATE_USER);
   const [mutateResetPassword] = useMutation<
     { resetPassword: { result: boolean } },
-    undefined | { password: string; email: string }
+    undefined | { password: string; email: string; otp?: string }
   >(RESET_PASSWORD);
 
   // Checkers
@@ -162,12 +162,13 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   const handlePasswordReset = async (
     password: string,
     email: string,
-    setFormData: Dispatch<SetStateAction<IAuthFormData>>
+    setFormData: Dispatch<SetStateAction<IAuthFormData>>,
+    otp?: string
   ) => {
     try {
       setIsLoading(true);
       const resetPasswordResponse = await mutateResetPassword({
-        variables: { password, email },
+        variables: { password, email, otp },
       });
       if (resetPasswordResponse?.data?.resetPassword?.result === true) {
         showToast({

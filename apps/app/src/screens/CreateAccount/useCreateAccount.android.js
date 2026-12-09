@@ -84,7 +84,8 @@ export const useCreateAccount = () => {
         password: '',
         name: userInfo.user.name,
         picture: userInfo.user.photo || '',
-        type: 'google'
+        type: 'google',
+        idToken: userInfo.idToken || userInfo.data?.idToken || ''
       };
 
       setGoogleUser(userInfo.user.name);

@@ -21,6 +21,7 @@ export const useResetYourPassword = () => {
   const [passwordError, setPasswordError] = useState(null)
   const [confirmPasswordError, setConfirmPasswordError] = useState(null)
   const [email] = useState(route?.params.email)
+  const [otp] = useState(route?.params?.otp || '')
 
   const [mutate, { loading }] = useMutation(RESET_PASSWORD, {
     onCompleted,
@@ -72,7 +73,7 @@ export const useResetYourPassword = () => {
   function resetYourPassword() {
     if (validateCredentials()) {
       if (password === confirmPassword) {
-        mutate({ variables: { password, email: email.toLowerCase().trim() } })
+        mutate({ variables: { password, email: email.toLowerCase().trim(), otp } })
       } else {
         setConfirmPasswordError(t('passwordMustMatch'))
       }

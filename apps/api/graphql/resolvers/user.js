@@ -1,3 +1,4 @@
+const crypto = require('crypto')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 const path = require('path')
@@ -5,7 +6,16 @@ const { sign, TOKEN_EXP_SECONDS } = require('../../helpers/jwt')
 const { rateLimitByIp } = require('../../helpers/rateLimit')
 const User = require('../../models/user')
 const Restaurant = require('../../models/restaurant')
-const Owner = require('../../models/owner');
+const Owner = require('../../models/owner')
+const Otp = require('../../models/otp')
+const Reset = require('../../models/reset')
+
+const hashOtp = otp => crypto.createHash('sha256').update(String(otp)).digest('hex')
+
+const safeHexEqual = (a, b) => {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false
+  return crypto.timingSafeEqual(Buffer.from(a, 'utf8'), Buffer.from(b, 'utf8'))
+}
 const { sendEmail, sendTextEmail } = require('../../helpers/email')
 const {
   signupTemplate,
@@ -396,14 +406,27 @@ module.exports = {
       try {
         rateLimitByIp('sendOtpToEmail', req, { max: 5, windowMs: 15 * 60 * 1000 })
         if (!args.email) throw new Error('Email is required')
-        if (!args.otp) throw new Error('Otp is required')
-        const resetPasswordTemp = await resetPasswordTemplate(args.otp)
+        const email = String(args.email).toLowerCase().trim()
+        await Otp.updateMany(
+          { email, used: { $ne: true } },
+          { $set: { used: true } }
+        )
+        const serverOtp = String(crypto.randomInt(100000, 1000000))
+        const otpDoc = new Otp({
+          email,
+          otpHash: hashOtp(serverOtp),
+          purpose: 'email',
+          expiresAt: new Date(Date.now() + 15 * 60 * 1000),
+          used: false
+        })
+        await otpDoc.save()
+        const resetPasswordTemp = await resetPasswordTemplate(serverOtp)
         const attachment = path.join(
           __dirname,
           '../../public/assets/tempImages/btb.png'
         )
         sendEmail(
-          args.email,
+          email,
           'OTP to confirm email',
           'OTP to confirm email address',
           resetPasswordTemp,
@@ -421,17 +444,72 @@ module.exports = {
       try {
         rateLimitByIp('sendOtpToPhoneNumber', req, { max: 5, windowMs: 15 * 60 * 1000 })
         if (!args.phone) throw new Error('Phone is required')
-        if (!args.otp) throw new Error('Otp is required')
+        const phone = String(args.phone).trim()
+        await Otp.updateMany(
+          { phone, used: { $ne: true } },
+          { $set: { used: true } }
+        )
+        const serverOtp = String(crypto.randomInt(100000, 1000000))
+        const otpDoc = new Otp({
+          phone,
+          otpHash: hashOtp(serverOtp),
+          purpose: 'phone',
+          expiresAt: new Date(Date.now() + 15 * 60 * 1000),
+          used: false
+        })
+        await otpDoc.save()
         const configuration = await Configuration.findOne()
-        if (!configuration.skipMobileVerification) {
+        if (!configuration?.skipMobileVerification) {
           sendOtpToPhone(
-            args.phone,
-            `Your BTB phone verfication code is: ${args.otp}`
+            phone,
+            `Your BTB phone verfication code is: ${serverOtp}`
           )
         }
         return {
           result: true
         }
+      } catch (err) {
+        console.log(err)
+        throw err
+      }
+    },
+    verifyOtp: async(_, { otp, email, phone }, { req }) => {
+      try {
+        rateLimitByIp('verifyOtp', req, { max: 10, windowMs: 15 * 60 * 1000 })
+        if (!otp || (!email && !phone)) {
+          return { result: false }
+        }
+        const targetHash = hashOtp(String(otp).trim())
+        const query = {
+          used: { $ne: true },
+          expiresAt: { $gt: new Date() },
+          ...(email
+            ? { email: String(email).toLowerCase().trim() }
+            : { phone: String(phone).trim() })
+        }
+        const otpDoc = await Otp.findOne(query).sort({ createdAt: -1 })
+        if (otpDoc && otpDoc.otpHash && safeHexEqual(otpDoc.otpHash, targetHash)) {
+          otpDoc.verifiedAt = new Date()
+          await otpDoc.save()
+          return { result: true }
+        }
+        if (email) {
+          const normalizedEmail = String(email).toLowerCase().trim()
+          const user =
+            (await User.findOne({ email: normalizedEmail })) ||
+            (await User.findOne({ email: String(email).trim() }))
+          if (user) {
+            const reset = await Reset.findOne({
+              user: user._id,
+              used: { $ne: true },
+              expiresAt: { $gt: new Date() }
+            }).sort({ createdAt: -1 })
+            if (reset && reset.otpHash && safeHexEqual(reset.otpHash, targetHash)) {
+              return { result: true }
+            }
+          }
+        }
+        return { result: false }
       } catch (err) {
         console.log(err)
         throw err
