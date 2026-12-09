@@ -35,7 +35,7 @@ const nextConfig = {
         headers: [
           {
             key: 'Content-Security-Policy',
-            value: 'upgrade-insecure-requests; media-src \'self\' https://res.cloudinary.com https://*.amazonaws.com https://*.s3.amazonaws.com data: blob:'
+            value: 'upgrade-insecure-requests; media-src \'self\' https://support.alaaeallam.com https://res.cloudinary.com https://*.amazonaws.com https://*.s3.amazonaws.com data: blob:'
           },
           // Optional: Add other security headers
           {

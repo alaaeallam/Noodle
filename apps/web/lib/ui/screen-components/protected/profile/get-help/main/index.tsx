@@ -7,10 +7,12 @@ import TextComponent from "@/lib/ui/useable-components/text-field";
 import { Accordion, AccordionTab } from "primereact/accordion";
 import { useQuery } from "@apollo/client";
 import { GET_USER_PROFILE } from "@/lib/api/graphql";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function GetHelpMain() {
   const t = useTranslations();
+  const locale = useLocale();
+  const isAr = locale.startsWith("ar");
 
   const { data: profileData } = useQuery(GET_USER_PROFILE, {
     fetchPolicy: "cache-and-network",
@@ -86,6 +88,30 @@ export default function GetHelpMain() {
             </AccordionTab>
           ))}
         </Accordion>
+
+        <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-4">
+          <div>
+            <p className="text-base font-semibold text-gray-900 dark:text-gray-100">
+              {isAr ? "تحتاج مساعدة فورية في طلبك؟" : "Need live help with an order?"}
+            </p>
+            <p className="text-sm text-gray-600 dark:text-gray-300">
+              {isAr
+                ? "افتح المحادثة المباشرة للتواصل فوراً مع المساعد الذكي أو فريق خدمة العملاء."
+                : "Open live support chat to reach our assistant or support team right away."}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              if (typeof window !== "undefined") {
+                window.$chatwoot?.toggle("open");
+              }
+            }}
+            className="shrink-0 rounded-lg bg-[#FF1D02] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#e01902]"
+          >
+            {isAr ? "تحدث مع خدمة العملاء مباشرة" : "Chat with Live Support"}
+          </button>
+        </div>
       </div>
     </div>
   );
