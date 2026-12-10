@@ -1,4 +1,5 @@
 import { useContext, useEffect, useLayoutEffect, useState } from "react";
+import { flipInRTL } from "@/lib/utils/rtl";
 
 import { Ionicons } from "@expo/vector-icons";
 
@@ -34,6 +35,7 @@ const useOrderDetail = () => {
         <Ionicons
           onPress={() => router.replace("/(tabs)/home/orders")}
           name="chevron-back"
+          style={flipInRTL}
           size={24}
           color={appTheme.fontMainColor}
         />

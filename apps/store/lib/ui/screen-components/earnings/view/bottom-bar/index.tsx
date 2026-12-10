@@ -1,5 +1,6 @@
 // Contexts
 import { useUserContext } from "@/lib/context/global/user.context";
+import { flipInRTL } from "@/lib/utils/rtl";
 import { useApptheme } from "@/lib/context/theme.context";
 
 // Interfaces
@@ -139,6 +140,7 @@ export default function EarningBottomBar({
             </Text>
             <Ionicons
               name="arrow-forward"
+              style={flipInRTL}
               size={23}
               color={appTheme.linkColor}
             />
