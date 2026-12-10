@@ -20,6 +20,7 @@ import {
   View,
 } from "react-native";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function PosMenuScreen() {
   const { appTheme } = useApptheme();
@@ -101,18 +102,16 @@ export default function PosMenuScreen() {
                     onPress={() => setSelectedCategoryId(category._id)}
                     className="h-[38px] px-3.5 items-center justify-center"
                     style={{
-                      borderWidth: 2,
+                      borderWidth: 1, borderRadius: 10,
                       backgroundColor: isActive ? appTheme.black : appTheme.white,
                       borderColor: isActive ? appTheme.black : appTheme.horizontalLine,
                     }}
                   >
                     <Text
                       style={{
-                        color: isActive ? appTheme.white : "#6B6B6B",
-                        fontFamily: "Archivo900",
+                        color: isActive ? appTheme.white : "#6B655C",
+                        fontFamily: font("hero"),
                         fontSize: 12,
-                        letterSpacing: 0.8,
-                        textTransform: "uppercase",
                       }}
                     >
                       {category.title}
@@ -152,10 +151,8 @@ export default function PosMenuScreen() {
           <Text
             style={{
               color: appTheme.white,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 17,
-              textTransform: "uppercase",
-              letterSpacing: 0.3,
             }}
           >
             {t("View Cart")} · {cartCount}
@@ -163,7 +160,7 @@ export default function PosMenuScreen() {
           <Text
             style={{
               color: appTheme.white,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 17,
             }}
           >

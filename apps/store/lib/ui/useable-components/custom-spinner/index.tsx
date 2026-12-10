@@ -20,7 +20,7 @@ export default function CustomSpinner() {
 
   return (
     <Animated.View
-      className=" w-8 h-8 rounded-full m-auto self-center"
+      className="w-8 h-8 rounded-full m-auto self-center"
       style={{
         borderLeftColor: appTheme.fontMainColor,
         borderLeftWidth: 2,

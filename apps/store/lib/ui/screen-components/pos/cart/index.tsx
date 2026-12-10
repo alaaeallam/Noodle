@@ -16,6 +16,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FlatList, SafeAreaView, Text, TextInput, View } from "react-native";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function PosCartScreen() {
   const { appTheme } = useApptheme();
@@ -132,10 +133,8 @@ export default function PosCartScreen() {
             <Text
               style={{
                 color: appTheme.fontMainColor,
-                fontFamily: "Archivo800",
+                fontFamily: font("button"),
                 fontSize: 12,
-                letterSpacing: 1.4,
-                textTransform: "uppercase",
               }}
             >
               {t("Order Notes")}
@@ -144,12 +143,12 @@ export default function PosCartScreen() {
               value={instructions}
               onChangeText={setInstructions}
               placeholder={t("Optional note for the kitchen") ?? ""}
-              placeholderTextColor="#A6A6A6"
+              placeholderTextColor="#A39C8F"
               multiline
               className="p-3.5"
               style={{
                 color: appTheme.fontMainColor,
-                borderWidth: 2,
+                borderWidth: 1, borderRadius: 10,
                 borderColor: appTheme.horizontalLine,
                 backgroundColor: appTheme.white,
                 minHeight: 60,
@@ -170,16 +169,16 @@ export default function PosCartScreen() {
         }}
       >
         <View className="flex-row justify-between mb-2">
-          <Text style={{ color: "#6B6B6B", fontSize: 15 }}>{t("Subtotal")}</Text>
-          <Text style={{ color: appTheme.fontMainColor, fontFamily: "Archivo800", fontSize: 15 }}>
+          <Text style={{ color: "#6B655C", fontSize: 15 }}>{t("Subtotal")}</Text>
+          <Text style={{ color: appTheme.fontMainColor, fontFamily: font("button"), fontSize: 15 }}>
             {currency} {subtotal.toFixed(2)}
           </Text>
         </View>
         <View className="flex-row justify-between mb-2">
-          <Text style={{ color: "#6B6B6B", fontSize: 15 }}>
+          <Text style={{ color: "#6B655C", fontSize: 15 }}>
             {t("Tax")} ({taxRate}%)
           </Text>
-          <Text style={{ color: appTheme.fontMainColor, fontFamily: "Archivo800", fontSize: 15 }}>
+          <Text style={{ color: appTheme.fontMainColor, fontFamily: font("button"), fontSize: 15 }}>
             {currency} {estimatedTax.toFixed(2)}
           </Text>
         </View>
@@ -190,14 +189,13 @@ export default function PosCartScreen() {
           <Text
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 20,
-              textTransform: "uppercase",
             }}
           >
             {t("Total")}
           </Text>
-          <Text style={{ color: appTheme.primary, fontFamily: "Anton", fontSize: 26 }}>
+          <Text style={{ color: appTheme.primary, fontFamily: font("title"), fontSize: 26 }}>
             {currency} {estimatedTotal.toFixed(2)}
           </Text>
         </View>

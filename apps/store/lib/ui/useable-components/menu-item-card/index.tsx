@@ -2,6 +2,7 @@ import { useApptheme } from "@/lib/context/theme.context";
 import { useTranslation } from "react-i18next";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 interface IMenuItemVariation {
   _id: string;
@@ -61,8 +62,7 @@ export default function MenuItemCard({
           style={{
             color: appTheme.fontMainColor,
             fontSize: 16,
-            fontFamily: "Archivo900",
-            textTransform: "uppercase",
+            fontFamily: font("hero"),
           }}
         >
           {title}
@@ -70,13 +70,13 @@ export default function MenuItemCard({
         {description ? (
           <Text
             numberOfLines={2}
-            style={{ color: "#6B6B6B", fontSize: 13, lineHeight: 18 }}
+            style={{ color: "#6B655C", fontSize: 13, lineHeight: 18 }}
           >
             {description}
           </Text>
         ) : null}
         <Text
-          style={{ color: appTheme.fontMainColor, fontFamily: "Anton", fontSize: 18 }}
+          style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 18 }}
         >
           {currency} {startingPrice.toFixed(2)}
         </Text>
@@ -88,10 +88,10 @@ export default function MenuItemCard({
         </Text>
       ) : (
         <View
-          className="w-[52px] h-[52px] items-center justify-center"
+          className="w-[48px] h-[48px] items-center justify-center rounded-md"
           style={{ backgroundColor: appTheme.primary }}
         >
-          <Text style={{ color: appTheme.white, fontFamily: "Anton", fontSize: 26, lineHeight: 28 }}>
+          <Text style={{ color: appTheme.white, fontFamily: font("title"), fontSize: 26, lineHeight: 28 }}>
             +
           </Text>
         </View>

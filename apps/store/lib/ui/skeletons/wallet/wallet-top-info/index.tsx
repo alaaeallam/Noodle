@@ -12,7 +12,7 @@ export default function WalletTopInfoSkeleton() {
       transition={{
         type: "timing",
       }}
-      className="w-full  items-center justify-center gap-4 p-12"
+      className="w-full items-center justify-center gap-4 p-12"
       animate={{ backgroundColor: appTheme.themeBackground }}
     >
       <Skeleton colorMode={currentTheme ?? "light"} width={170} />

@@ -24,6 +24,7 @@ import Order from "@/lib/ui/useable-components/order";
 import { WalletIcon } from "@/lib/ui/useable-components/svg";
 import { ORDER_TYPE } from "@/lib/utils/types";
 import { useTranslation } from "react-i18next";
+import { font } from "@/lib/utils/constants/typography";
 
 const { height } = Dimensions.get("window");
 
@@ -153,7 +154,7 @@ function HomeDeliveredOrdersMain(props: IOrderTabsComponentProps) {
                       color: appTheme.fontSecondColor,
                       fontSize: 18,
                       fontWeight: "500",
-                      fontFamily: "Inter",
+                      fontFamily: font("body"),
                     }}
                   >
                     {t(NO_ORDER_PROMPT[route.key])}
@@ -183,7 +184,7 @@ function HomeDeliveredOrdersMain(props: IOrderTabsComponentProps) {
                 color: appTheme.fontSecondColor,
                 fontSize: 18,
                 fontWeight: "500",
-                fontFamily: "Inter",
+                fontFamily: font("body"),
               }}
             >
               {t(NO_ORDER_PROMPT[route.key])}

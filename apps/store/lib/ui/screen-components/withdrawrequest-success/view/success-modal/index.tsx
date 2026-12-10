@@ -16,6 +16,7 @@ import { IWalletSuccessModalProps } from "@/lib/utils/interfaces/withdraw.interf
 // Hooks
 import { useApptheme } from "@/lib/context/theme.context";
 import { useTranslation } from "react-i18next";
+import { font } from "@/lib/utils/constants/typography";
 const SuccessModal = ({ message }: IWalletSuccessModalProps) => {
   // Hooks
   const { appTheme } = useApptheme();
@@ -23,7 +24,7 @@ const SuccessModal = ({ message }: IWalletSuccessModalProps) => {
   return (
     <View
       style={{
-        borderWidth: 2,
+        borderWidth: 1, borderRadius: 10,
         borderColor: appTheme.horizontalLine,
         backgroundColor: appTheme.white,
         justifyContent: "center",
@@ -55,15 +56,14 @@ const SuccessModal = ({ message }: IWalletSuccessModalProps) => {
           className="text-center"
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 20,
-            textTransform: "uppercase",
             lineHeight: 22,
           }}
         >
           {message}
         </Text>
-        <Text style={{ color: "#6B6B6B", textAlign: "center" }}>
+        <Text style={{ color: "#6B655C", textAlign: "center" }}>
           {t("Usually it takes 1-2 business days")}
         </Text>
       </View>

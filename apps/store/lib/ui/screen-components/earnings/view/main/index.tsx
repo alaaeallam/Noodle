@@ -35,6 +35,7 @@ import { FlatList, GestureHandlerRootView } from "react-native-gesture-handler";
 import EarningsBarChart from "../../bar-chart";
 import EarningStack from "../earnings-stack";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function EarningsMain() {
   // Set dates for the query
@@ -173,9 +174,8 @@ export default function EarningsMain() {
       <View className="flex flex-row justify-between items-baseline w-full px-4 py-4">
         <Text
           style={{
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 20,
-            textTransform: "uppercase",
             color: appTheme.fontMainColor,
           }}
         >
@@ -199,10 +199,8 @@ export default function EarningsMain() {
         >
           <Text
             style={{
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 12,
-              letterSpacing: 0.6,
-              textTransform: "uppercase",
               color: appTheme.primary,
             }}
           >
@@ -222,9 +220,8 @@ export default function EarningsMain() {
               className="block mx-auto text-center w-full my-12"
               style={{
                 color: appTheme.fontMainColor,
-                fontFamily: "Anton",
+                fontFamily: font("title"),
                 fontSize: 16,
-                textTransform: "uppercase",
               }}
             >
               {t("No record found")}

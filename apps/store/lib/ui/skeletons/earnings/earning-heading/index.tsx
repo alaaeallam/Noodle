@@ -11,7 +11,7 @@ export default function EarningHeadingSkeleton() {
   const { t } = useTranslation();
   return (
     <MotiView
-      className="p-3  flex flex-row w-full justify-between px-5"
+      className="p-3 flex flex-row w-full justify-between px-5"
       style={{ backgroundColor: appTheme.themeBackground }}
     >
       <Text className="font-bold text-lgpb-5 mt-0">{t("Recent Activity")}</Text>

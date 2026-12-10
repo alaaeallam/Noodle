@@ -83,7 +83,7 @@ export default function WithdrawModal({
             {currency} {currentTotal?.toFixed(2)}
           </Text>
         </View>
-        <View className=" flex flex-col gap-3 w-full">
+        <View className="flex flex-col gap-3 w-full">
           <Text
             className="font-bold text-lg"
             style={{ color: appTheme.fontMainColor }}
@@ -100,7 +100,7 @@ export default function WithdrawModal({
             keyboardType="number-pad"
             returnKeyType="done"
             style={{ color: appTheme.fontMainColor }}
-            className={`${amountErrMsg ? "border-red-600" : "border-gray-300"} border w-full h-12 rounded p-3  placeholder:text-gray-500`}
+            className={`${amountErrMsg ?"border-red-600" : "border-gray-300"} border w-full h-12 rounded p-3  placeholder:text-gray-500`}
           />
           {amountErrMsg && (
             <Text className="text-red-500 text-sm">{amountErrMsg}</Text>

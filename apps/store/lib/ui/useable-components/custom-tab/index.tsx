@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 import { useApptheme } from "@/lib/context/theme.context";
 import { ICustomTabProps } from "@/lib/utils/interfaces";
 import { useTranslation } from "react-i18next";
+import { font } from "@/lib/utils/constants/typography";
 
 const CustomTab = ({
   options,
@@ -33,17 +34,15 @@ const CustomTab = ({
               style={{
                 position: "relative",
                 backgroundColor: isActive ? appTheme.primary : appTheme.white,
-                borderWidth: 2,
+                borderWidth: 1, borderRadius: 10,
                 borderColor: isActive ? appTheme.primary : appTheme.horizontalLine,
               }}
             >
               <Text
                 style={{
-                  color: isActive ? appTheme.white : "#8A8A8A",
-                  fontFamily: "Anton",
+                  color: isActive ? appTheme.white : "#6B655C",
+                  fontFamily: font("title"),
                   fontSize: 15,
-                  letterSpacing: 0.6,
-                  textTransform: "uppercase",
                 }}
               >
                 {t(option)}
@@ -55,7 +54,8 @@ const CustomTab = ({
                   left: -9,
                   width: 24,
                   height: 24,
-                  backgroundColor: appTheme.black,
+                  backgroundColor: appTheme.carnelian,
+                  borderRadius: 12,
                   alignItems: "center",
                   justifyContent: "center",
                 }}
@@ -63,7 +63,7 @@ const CustomTab = ({
                 <Text
                   style={{
                     color: appTheme.white,
-                    fontFamily: "Archivo800",
+                    fontFamily: font("button"),
                     fontSize: 12,
                   }}
                 >

@@ -13,6 +13,7 @@ import { DrawerActions } from "@react-navigation/native";
 import { Drawer } from "expo-router/drawer";
 import { useTranslation } from "react-i18next";
 import { Text, TouchableOpacity } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function DrawerMain() {
   // Hooks
@@ -34,9 +35,10 @@ export default function DrawerMain() {
               }}
               style={{
                 marginLeft: 16,
-                width: 38,
-                height: 38,
-                backgroundColor: appTheme.primary,
+                width: 40,
+                height: 40,
+                borderRadius: 10,
+                backgroundColor: "rgba(255,255,255,0.14)",
                 alignItems: "center",
                 justifyContent: "center",
               }}
@@ -46,10 +48,9 @@ export default function DrawerMain() {
           );
         },
         headerTitleStyle: {
-          fontFamily: "Anton",
+          fontFamily: font("title"),
           fontSize: 22,
           color: appTheme.white,
-          textTransform: "uppercase",
         },
         drawerHideStatusBarOnOpen: true,
         drawerActiveBackgroundColor: Colors.light.lowOpacityPrimaryColor,
@@ -57,11 +58,11 @@ export default function DrawerMain() {
         headerShadowVisible: false,
         headerTitleAlign: "left",
         headerStyle: {
-          backgroundColor: appTheme.black,
+          backgroundColor: appTheme.headerBackground,
         },
         drawerStatusBarAnimation: "slide",
         drawerItemStyle: {
-          borderRadius: 0,
+          borderRadius: 10,
           marginTop: 4,
         },
         drawerStyle: {

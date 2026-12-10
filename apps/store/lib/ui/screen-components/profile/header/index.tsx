@@ -7,6 +7,8 @@ import { useTranslation } from "react-i18next";
 // Core
 import { useApptheme } from "@/lib/context/theme.context";
 import { Image, ImageBackground, Text, View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
+import { BrandLogo } from "@/lib/ui/useable-components/brand";
 
 export default function ProfileHeader() {
   // Hooks
@@ -24,8 +26,8 @@ export default function ProfileHeader() {
     >
       <View className="flex-row h-[130px] w-full items-center gap-x-3.5 p-4">
         <View
-          className="w-[60px] h-[60px] items-center justify-center overflow-hidden"
-          style={{ backgroundColor: appTheme.black }}
+          className="w-[60px] h-[60px] items-center justify-center overflow-hidden rounded-md"
+          style={{ backgroundColor: appTheme.deepTurquoise }}
         >
           {dataProfile?.logo ? (
             <Image
@@ -35,9 +37,7 @@ export default function ProfileHeader() {
               resizeMode="cover"
             />
           ) : (
-            <Text style={{ color: appTheme.white, fontFamily: "Anton", fontSize: 20 }}>
-              BTB
-            </Text>
+            <BrandLogo variant="light" symbol size={40} />
           )}
         </View>
         <View className="flex-1 pr-4 gap-y-1">
@@ -45,9 +45,8 @@ export default function ProfileHeader() {
             numberOfLines={1}
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 22,
-              textTransform: "uppercase",
             }}
           >
             {dataProfile?.name ?? t("store name")}
@@ -56,9 +55,8 @@ export default function ProfileHeader() {
             numberOfLines={1}
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 12,
-              letterSpacing: 1,
             }}
           >
             {dataProfile?._id

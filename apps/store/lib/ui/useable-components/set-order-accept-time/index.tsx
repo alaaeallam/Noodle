@@ -20,6 +20,7 @@ import { useApptheme } from "@/lib/context/theme.context";
 import { useTranslation } from "react-i18next";
 import CustomContinueButton from "../custom-continue-button";
 import { CircleCrossIcon } from "../svg";
+import { font } from "@/lib/utils/constants/typography";
 
 const SetTimeScreenAndAcceptOrder = ({
   id,
@@ -59,16 +60,15 @@ const SetTimeScreenAndAcceptOrder = ({
           style={{
             flex: 1,
             color: appTheme.fontMainColor,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 22,
-            textTransform: "uppercase",
           }}
         >
           {t("Set Preparation Time")}
         </Text>
         <TouchableOpacity
           onPress={handleDismissModal}
-          className="w-9 h-9 items-center justify-center"
+          className="w-10 h-10 items-center justify-center rounded-md"
           style={{ backgroundColor: appTheme.black }}
         >
           <CircleCrossIcon width={16} height={16} color={appTheme.white} />
@@ -85,7 +85,7 @@ const SetTimeScreenAndAcceptOrder = ({
                 onPress={() => setSelectedTime(time)}
                 className="justify-center items-center px-4 py-3.5"
                 style={{
-                  borderWidth: 2,
+                  borderWidth: 1, borderRadius: 10,
                   borderColor: on ? appTheme.primary : appTheme.horizontalLine,
                   backgroundColor: on ? appTheme.primary : appTheme.white,
                   minWidth: "30%",
@@ -94,7 +94,7 @@ const SetTimeScreenAndAcceptOrder = ({
                 <Text
                   style={{
                     color: on ? appTheme.white : appTheme.fontMainColor,
-                    fontFamily: "Archivo800",
+                    fontFamily: font("button"),
                     fontSize: 14,
                   }}
                 >

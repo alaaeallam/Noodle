@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useApptheme } from "@/lib/context/theme.context";
 import { Text, TouchableOpacity, View } from "react-native";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function EarningStack({
   date,
@@ -40,7 +41,7 @@ export default function EarningStack({
 
   return (
     <View
-      className="flex flex-row justify-between items-center p-4 w-[95%] mx-auto my-3  border-b-2"
+      className="flex flex-row justify-between items-center p-4 w-[95%] mx-auto my-3 border-b-2"
       style={{
         borderBottomColor: appTheme.borderLineColor,
         backgroundColor: appTheme.themeBackground,
@@ -48,13 +49,12 @@ export default function EarningStack({
       }}
     >
       <View className="flex flex-row gap-2 items-center flex-2">
-        <Text style={{ color: "#6B6B6B", fontSize: 13 }}>{date}</Text>
+        <Text style={{ color: "#6B655C", fontSize: 13 }}>{date}</Text>
         <Text
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 13,
-            textTransform: "uppercase",
           }}
         >
           {t("Total Earnings")}
@@ -64,7 +64,7 @@ export default function EarningStack({
         className="flex flex-row gap-2 items-center flex-2"
         onPress={handleForwardPress}
       >
-        <Text style={{ color: appTheme.primary, fontFamily: "Anton", fontSize: 17 }}>
+        <Text style={{ color: appTheme.primary, fontFamily: font("title"), fontSize: 17 }}>
           {currency} {Number(earning ?? 0).toFixed(2)}
         </Text>
         <RightArrowIcon color={appTheme.primary} />

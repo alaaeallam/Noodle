@@ -31,7 +31,7 @@ export default function ChatMain() {
   const renderChatEmpty = () => {
     return (
       <View className="flex-1 justify-center items-center">
-        <Text className="font-[Inter] text-2xl text-gray-900 mt-[300px]">
+        <Text className="font-body text-2xl text-gray-900 mt-[300px]">
           {t("No New Chats")}
         </Text>
       </View>

@@ -21,6 +21,7 @@ import { useTranslation } from "react-i18next";
 // Core
 import { AuthContext } from "@/lib/context/global/auth.context";
 import { Image, Text, View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function LanguageMain() {
   const [isChangingLang, setIsChangingLang] = useState(false);
@@ -49,7 +50,7 @@ export default function LanguageMain() {
 
   return (
     <View
-      className="h-[85%] w-[90%] items-center justify-between mx-auto  p-4"
+      className="h-[85%] w-[90%] items-center justify-between mx-auto p-4"
       style={{ backgroundColor: appTheme.screenBackground }}
     >
       {LANGUAGES.map((lng, index) => {
@@ -75,7 +76,7 @@ export default function LanguageMain() {
               <Text
                 style={{
                   color: appTheme.fontMainColor,
-                  fontFamily: "Archivo800",
+                  fontFamily: font("button"),
                   fontSize: 15,
                 }}
               >

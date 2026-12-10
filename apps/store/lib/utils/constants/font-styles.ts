@@ -1,11 +1,18 @@
-// BTB brand fonts — Anton for headline/display text, Archivo for body/labels.
-// See apps/app/src/utils/fontStyles.js for the customer-app equivalent.
+import { font } from "./typography";
+
+// Role-based brand font names (getters → Montserrat or Cairo for the active
+// language). Legacy Anton/Archivo keys alias onto brand roles.
 export const fontStyles = {
-  Anton: "Anton",
-  Archivo400: "Archivo400",
-  Archivo500: "Archivo500",
-  Archivo600: "Archivo600",
-  Archivo700: "Archivo700",
-  Archivo800: "Archivo800",
-  Archivo900: "Archivo900",
+  get hero() { return font("hero"); },
+  get title() { return font("title"); },
+  get button() { return font("button"); },
+  get body() { return font("body"); },
+  get label() { return font("label"); },
+  get Anton() { return font("title"); },
+  get Archivo400() { return font("body"); },
+  get Archivo500() { return font("label"); },
+  get Archivo600() { return font("button"); },
+  get Archivo700() { return font("title"); },
+  get Archivo800() { return font("button"); },
+  get Archivo900() { return font("hero"); },
 };

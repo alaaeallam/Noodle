@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 // Core
 import { Text, View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function OrderStack({
   orderId,
@@ -24,16 +25,15 @@ export default function OrderStack({
       }}
     >
       <View className="flex flex-col gap-2 p-1 justify-center float-start">
-        <Text style={{ color: "#6B6B6B", fontSize: 13 }}>
+        <Text style={{ color: "#6B655C", fontSize: 13 }}>
           {t("Order ID")}{" "}
           {orderId.substring(0, orderId.length - (orderId.length - 8))}
         </Text>
         <Text
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 13,
-            textTransform: "uppercase",
           }}
         >
           {t("Payment")}
@@ -48,15 +48,14 @@ export default function OrderStack({
           <Text
             style={{
               color: appTheme.primary,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 11,
-              textTransform: "uppercase",
             }}
           >
             {t("Completed")}
           </Text>
         </View>
-        <Text style={{ color: appTheme.fontMainColor, fontFamily: "Anton", fontSize: 16 }}>
+        <Text style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 16 }}>
           ${amount}
         </Text>
       </View>

@@ -11,6 +11,7 @@ import { app_theme } from "@/lib/utils/types/theme";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { Switch } from "react-native-switch";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function DocumentsSection() {
   // Hooks
@@ -27,10 +28,8 @@ export default function DocumentsSection() {
           <Text
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 12,
-              letterSpacing: 1.2,
-              textTransform: "uppercase",
             }}
           >
             {t("Bank Details")}
@@ -51,8 +50,8 @@ export default function DocumentsSection() {
           style={{
             backgroundColor: dataProfile?.bussinessDetails?.accountNumber
               ? appTheme.themeBackground
-              : "#FFF3F1",
-            borderWidth: 2,
+              : "#DDEEEA",
+            borderWidth: 1, borderRadius: 10,
             borderColor: dataProfile?.bussinessDetails?.accountNumber
               ? appTheme.black
               : appTheme.primary,
@@ -63,10 +62,8 @@ export default function DocumentsSection() {
               color: dataProfile?.bussinessDetails?.accountNumber
                 ? appTheme.black
                 : appTheme.primary,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 12,
-              textTransform: "uppercase",
-              letterSpacing: 0.6,
             }}
           >
             {dataProfile?.bussinessDetails?.accountNumber
@@ -80,10 +77,8 @@ export default function DocumentsSection() {
           className="m-3"
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 12,
-            letterSpacing: 1.2,
-            textTransform: "uppercase",
           }}
         >
           {t("Other Details")}
@@ -175,7 +170,7 @@ export default function DocumentsSection() {
           {dataProfile?.password ? (
             <Text
               className="flex-1 text-right ml-3"
-              style={{ color: appTheme.fontSecondColor, letterSpacing: 2 }}
+              style={{ color: appTheme.fontSecondColor }}
             >
               ••••••••
             </Text>
@@ -211,14 +206,13 @@ export default function DocumentsSection() {
         <Text
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 18,
-            textTransform: "uppercase",
           }}
         >
           {t("Theme")}
         </Text>
-        <View className="flex flex-row  items-center justify-center">
+        <View className="flex flex-row items-center justify-center">
           <Switch
             containerStyle={{ width: "20%" }}
             switchWidthMultiplier={3}

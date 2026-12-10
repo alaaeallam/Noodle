@@ -23,6 +23,7 @@ import { showMessage } from "react-native-flash-message";
 import UpdateTimeBtn from "../../update-time-btn";
 import UpdateScheduleBtn from "../../updates-schedule-btn";
 import WorkScheduleStack from "../work-schedule";
+import { font } from "@/lib/utils/constants/typography";
 
 const { width } = Dimensions.get("window");
 
@@ -424,7 +425,7 @@ export default function WorkScheduleMain() {
               left: 5,
               right: 5,
               backgroundColor: appTheme.white,
-              borderWidth: 2,
+              borderWidth: 1, borderRadius: 10,
               borderColor: appTheme.horizontalLine,
               shadowColor: "#000",
               shadowOpacity: 0.2,
@@ -448,9 +449,8 @@ export default function WorkScheduleMain() {
               className="mb-2"
               style={{
                 color: appTheme.fontMainColor,
-                fontFamily: "Anton",
+                fontFamily: font("title"),
                 fontSize: 17,
-                textTransform: "uppercase",
               }}
             >
               {t("Select Time Slot")}

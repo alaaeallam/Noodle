@@ -13,6 +13,7 @@ import {
   View,
 } from "react-native";
 import HelpAccordian from "../../accordian";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function HelpMain() {
   // Hooks
@@ -105,10 +106,8 @@ export default function HelpMain() {
           <Text
             style={{
               color: "#FFF",
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 16,
-              textTransform: "uppercase",
-              letterSpacing: 0.3,
             }}
           >
             {t("whatsAppText")}

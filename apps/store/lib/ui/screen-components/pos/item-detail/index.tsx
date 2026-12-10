@@ -21,6 +21,7 @@ import {
   View,
 } from "react-native";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function PosItemDetailScreen() {
   const { appTheme } = useApptheme();
@@ -165,16 +166,15 @@ export default function PosItemDetailScreen() {
           <Text
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 26,
-              textTransform: "uppercase",
               lineHeight: 28,
             }}
           >
             {food.title}
           </Text>
           {food.description ? (
-            <Text style={{ color: "#6B6B6B", fontSize: 14 }}>{food.description}</Text>
+            <Text style={{ color: "#6B655C", fontSize: 14 }}>{food.description}</Text>
           ) : null}
         </View>
 
@@ -184,10 +184,8 @@ export default function PosItemDetailScreen() {
               <Text
                 style={{
                   color: appTheme.fontMainColor,
-                  fontFamily: "Archivo800",
+                  fontFamily: font("button"),
                   fontSize: 12,
-                  letterSpacing: 1.4,
-                  textTransform: "uppercase",
                 }}
               >
                 {t("Variation")}
@@ -195,10 +193,8 @@ export default function PosItemDetailScreen() {
               <Text
                 style={{
                   color: appTheme.primary,
-                  fontFamily: "Archivo800",
+                  fontFamily: font("button"),
                   fontSize: 12,
-                  letterSpacing: 0.6,
-                  textTransform: "uppercase",
                 }}
               >
                 {t("Pick one")}
@@ -212,7 +208,7 @@ export default function PosItemDetailScreen() {
                   onPress={() => setVariationId(v._id)}
                   className="flex-row items-center gap-x-3 h-[52px] px-3.5"
                   style={{
-                    borderWidth: 2,
+                    borderWidth: 1, borderRadius: 10,
                     borderColor: on ? appTheme.primary : appTheme.horizontalLine,
                     backgroundColor: on ? "#FFF6F4" : appTheme.white,
                   }}
@@ -221,7 +217,7 @@ export default function PosItemDetailScreen() {
                     style={{
                       flex: 1,
                       color: appTheme.fontMainColor,
-                      fontFamily: "Archivo800",
+                      fontFamily: font("button"),
                       fontSize: 15,
                     }}
                   >
@@ -230,7 +226,7 @@ export default function PosItemDetailScreen() {
                   <Text
                     style={{
                       color: appTheme.fontMainColor,
-                      fontFamily: "Archivo800",
+                      fontFamily: font("button"),
                       fontSize: 15,
                     }}
                   >
@@ -239,7 +235,7 @@ export default function PosItemDetailScreen() {
                   <View
                     className="w-5 h-5 rounded-full"
                     style={{
-                      borderWidth: 2,
+                      borderWidth: 1, borderRadius: 10,
                       borderColor: on ? appTheme.primary : "#C9C5C0",
                       backgroundColor: on ? appTheme.primary : appTheme.white,
                     }}
@@ -256,15 +252,13 @@ export default function PosItemDetailScreen() {
               <Text
                 style={{
                   color: appTheme.fontMainColor,
-                  fontFamily: "Archivo800",
+                  fontFamily: font("button"),
                   fontSize: 12,
-                  letterSpacing: 1.4,
-                  textTransform: "uppercase",
                 }}
               >
                 {addon.title}
               </Text>
-              <Text style={{ color: "#8A8A8A", fontSize: 12, fontFamily: "Archivo700", textTransform: "uppercase", letterSpacing: 0.6 }}>
+              <Text style={{ color: "#6B655C", fontSize: 12, fontFamily: font("title") }}>
                 {addon.quantityMinimum > 0 ? t("Required") : t("Optional")}{" "}
                 · {addon.quantityMinimum}-{addon.quantityMaximum}
               </Text>
@@ -281,7 +275,7 @@ export default function PosItemDetailScreen() {
                     onPress={() => toggleOption(addon._id, option._id, addon.quantityMaximum)}
                     className="flex-row items-center gap-x-3 h-[48px] px-3.5"
                     style={{
-                      borderWidth: 2,
+                      borderWidth: 1, borderRadius: 10,
                       borderColor: isSelected ? appTheme.black : appTheme.horizontalLine,
                       backgroundColor: appTheme.white,
                     }}
@@ -289,7 +283,7 @@ export default function PosItemDetailScreen() {
                     <View
                       className="w-5 h-5 items-center justify-center"
                       style={{
-                        borderWidth: 2,
+                        borderWidth: 1,
                         borderColor: isSelected ? appTheme.primary : "#C9C5C0",
                         backgroundColor: isSelected ? appTheme.primary : appTheme.white,
                         borderRadius: addon.quantityMaximum === 1 ? 10 : 0,
@@ -304,15 +298,15 @@ export default function PosItemDetailScreen() {
                     <Text
                       style={{
                         flex: 1,
-                        color: isSelected ? appTheme.fontMainColor : "#8A8A8A",
-                        fontFamily: "Archivo700",
+                        color: isSelected ? appTheme.fontMainColor : "#6B655C",
+                        fontFamily: font("title"),
                         fontSize: 15,
                       }}
                     >
                       {option.title}
                     </Text>
                     {!isDefaultOption && option.price > 0 && (
-                      <Text style={{ color: "#6B6B6B", fontSize: 13, fontFamily: "Archivo700" }}>
+                      <Text style={{ color: "#6B655C", fontSize: 13, fontFamily: font("title") }}>
                         +{currency} {option.price.toFixed(2)}
                       </Text>
                     )}
@@ -326,10 +320,8 @@ export default function PosItemDetailScreen() {
           <Text
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 12,
-              letterSpacing: 1.4,
-              textTransform: "uppercase",
             }}
           >
             {t("Special Instructions")}
@@ -338,12 +330,12 @@ export default function PosItemDetailScreen() {
             value={specialInstructions}
             onChangeText={setSpecialInstructions}
             placeholder={t("e.g. no onions, cut in half") ?? ""}
-            placeholderTextColor="#A6A6A6"
+            placeholderTextColor="#A39C8F"
             multiline
             className="p-3.5"
             style={{
               color: appTheme.fontMainColor,
-              borderWidth: 2,
+              borderWidth: 1, borderRadius: 10,
               borderColor: appTheme.horizontalLine,
               minHeight: 64,
               fontSize: 14,
@@ -355,10 +347,8 @@ export default function PosItemDetailScreen() {
           <Text
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 12,
-              letterSpacing: 1.4,
-              textTransform: "uppercase",
             }}
           >
             {t("Quantity")}

@@ -16,6 +16,7 @@ import { useApptheme } from "@/lib/context/theme.context";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function EarningDetailsHeader() {
   // States
@@ -73,9 +74,8 @@ export default function EarningDetailsHeader() {
         className="left-5"
         style={{
           color: appTheme.fontMainColor,
-          fontFamily: "Anton",
+          fontFamily: font("title"),
           fontSize: 18,
-          textTransform: "uppercase",
         }}
       >
         {t("Summary")}
@@ -84,11 +84,9 @@ export default function EarningDetailsHeader() {
         <View className="flex gap-2 items-center">
           <Text
             style={{
-              color: "#6B6B6B",
-              fontFamily: "Archivo800",
+              color: "#6B655C",
+              fontFamily: font("button"),
               fontSize: 11,
-              letterSpacing: 1.2,
-              textTransform: "uppercase",
             }}
           >
             {t("Total Earnings")}
@@ -97,7 +95,7 @@ export default function EarningDetailsHeader() {
             className="text-start self-start"
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 22,
             }}
           >
@@ -113,11 +111,9 @@ export default function EarningDetailsHeader() {
         >
           <Text
             style={{
-              color: "#6B6B6B",
-              fontFamily: "Archivo800",
+              color: "#6B655C",
+              fontFamily: font("button"),
               fontSize: 11,
-              letterSpacing: 1.2,
-              textTransform: "uppercase",
             }}
           >
             {t("Total Deliveries")}
@@ -126,7 +122,7 @@ export default function EarningDetailsHeader() {
             className="text-start self-start"
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 22,
             }}
           >

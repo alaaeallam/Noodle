@@ -2,6 +2,7 @@ import { useApptheme } from "@/lib/context/theme.context";
 import { Tabs } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Platform, Pressable, Text, View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function Layout() {
   // Hooks
@@ -22,18 +23,16 @@ export default function Layout() {
             className="w-full"
             style={{
               alignItems: "center",
-              borderBottomWidth: focused ? 4 : 4,
+              borderBottomWidth: 3,
               borderBottomColor: focused ? appTheme.primary : "transparent",
               paddingBottom: 11,
             }}
           >
             <Text
               style={{
-                color: focused ? appTheme.fontMainColor : "#9A9A9A",
-                fontFamily: focused ? "Archivo900" : "Archivo800",
+                color: focused ? appTheme.primary : appTheme.mutedText,
+                fontFamily: focused ? font("title") : font("label"),
                 fontSize: 13,
-                letterSpacing: 0.6,
-                textTransform: "uppercase",
               }}
             >
               {children}

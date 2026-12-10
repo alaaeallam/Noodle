@@ -18,6 +18,7 @@ import useCancelOrder from "@/lib/hooks/useCancelOrder";
 import useOrderPickedUp from "@/lib/hooks/useOrderPickedUp";
 import useMarkOrderReady from "@/lib/hooks/useMarkOrderReady";
 import { useTranslation } from "react-i18next";
+import { font } from "@/lib/utils/constants/typography";
 
 interface IOrderProps {
   order: IOrder;
@@ -27,7 +28,7 @@ interface IOrderProps {
   onToggleDetails: (itemId: string) => void;
 }
 
-// Small uppercase Anton pill used for the Status badge (Pending / Accepted /
+// Small pill used for the Status badge (Pending / Accepted /
 // Delivered) — colors follow the BTB mockup: outlined black for pending,
 // solid red for in-progress, solid black once handed over.
 function StatusBadge({
@@ -51,17 +52,15 @@ function StatusBadge({
         paddingVertical: 6,
         paddingHorizontal: 12,
         backgroundColor: styles.bg,
-        borderWidth: 2,
+        borderWidth: 1, borderRadius: 10,
         borderColor: styles.bd,
       }}
     >
       <Text
         style={{
           color: styles.fg,
-          fontFamily: "Anton",
+          fontFamily: font("title"),
           fontSize: 13,
-          letterSpacing: 0.6,
-          textTransform: "uppercase",
         }}
       >
         {label}
@@ -172,7 +171,7 @@ const Order = ({
         className="flex-1 gap-y-3 mx-4 my-3"
         style={{
           backgroundColor: appTheme.white,
-          borderWidth: 2,
+          borderWidth: 1, borderRadius: 10,
           borderColor: appTheme.horizontalLine,
         }}
       >
@@ -181,11 +180,9 @@ const Order = ({
           <View className="flex-1 flex-row justify-between items-center">
             <Text
               style={{
-                color: "#8A8A8A",
+                color: "#6B655C",
                 fontSize: 12,
-                fontFamily: "Archivo800",
-                letterSpacing: 1.4,
-                textTransform: "uppercase",
+                fontFamily: font("button"),
               }}
             >
               {t("Status")}
@@ -201,11 +198,9 @@ const Order = ({
           <View className="flex-1 flex-row justify-between items-baseline">
             <Text
               style={{
-                color: "#8A8A8A",
+                color: "#6B655C",
                 fontSize: 12,
-                fontFamily: "Archivo800",
-                letterSpacing: 1.4,
-                textTransform: "uppercase",
+                fontFamily: font("button"),
               }}
             >
               {t("Order ID")}
@@ -213,9 +208,8 @@ const Order = ({
             <Text
               style={{
                 color: appTheme.fontMainColor,
-                fontFamily: "Anton",
+                fontFamily: font("title"),
                 fontSize: 20,
-                letterSpacing: 0.4,
               }}
             >
               #{order?.orderId}
@@ -232,9 +226,7 @@ const Order = ({
             style={{
               color: appTheme.white,
               fontSize: 11,
-              fontFamily: "Archivo800",
-              letterSpacing: 1.4,
-              textTransform: "uppercase",
+              fontFamily: font("button"),
             }}
           >
             {t("Order")}
@@ -243,9 +235,7 @@ const Order = ({
             style={{
               color: appTheme.white,
               fontSize: 11,
-              fontFamily: "Archivo800",
-              letterSpacing: 1.4,
-              textTransform: "uppercase",
+              fontFamily: font("button"),
             }}
           >
             {t("Price")}
@@ -286,15 +276,14 @@ const Order = ({
                         style={{
                           color: appTheme.fontMainColor,
                           fontSize: 15,
-                          fontFamily: "Archivo900",
-                          textTransform: "uppercase",
+                          fontFamily: font("hero"),
                         }}
                       >
                         {`${item?.quantity}x ${item?.title}`}
                       </Text>
                       <Text
                         style={{
-                          color: "#6B6B6B",
+                          color: "#6B655C",
                           fontSize: 13,
                           lineHeight: 18,
                         }}
@@ -304,7 +293,7 @@ const Order = ({
                       {item?.specialInstructions ? (
                         <Text
                           style={{
-                            color: "#6B6B6B",
+                            color: "#6B655C",
                             fontSize: 13,
                           }}
                         >
@@ -324,9 +313,7 @@ const Order = ({
                             style={{
                               color: appTheme.primary,
                               fontSize: 12,
-                              fontFamily: "Archivo800",
-                              letterSpacing: 0.6,
-                              textTransform: "uppercase",
+                              fontFamily: font("button"),
                             }}
                           >
                             {showDetails[item._id] ? t("Hide Details") : t("Show Details")}
@@ -341,7 +328,7 @@ const Order = ({
                               <View className="flex-row items-center">
                                 <Text
                                   style={{
-                                    color: "#6B6B6B",
+                                    color: "#6B655C",
                                     fontSize: 12,
                                     fontWeight: "500",
                                   }}
@@ -368,7 +355,7 @@ const Order = ({
                                 <View key={option._id} className="flex-row items-center">
                                   <Text
                                     style={{
-                                      color: "#6B6B6B",
+                                      color: "#6B655C",
                                       fontSize: 12,
                                     }}
                                   >
@@ -398,7 +385,7 @@ const Order = ({
                   <Text
                     style={{
                       color: appTheme.fontMainColor,
-                      fontFamily: "Archivo900",
+                      fontFamily: font("hero"),
                       fontSize: 15,
                     }}
                   >
@@ -419,14 +406,14 @@ const Order = ({
         <View className="px-4 gap-y-2">
           {/* Sub Total */}
           <View className="flex-row justify-between">
-            <Text style={{ color: "#6B6B6B", fontSize: 15 }}>
+            <Text style={{ color: "#6B655C", fontSize: 15 }}>
               {t("Sub Total")}
             </Text>
             <Text
               style={{
                 color: appTheme.fontMainColor,
                 fontSize: 15,
-                fontFamily: "Archivo800",
+                fontFamily: font("button"),
               }}
             >
               {configuration?.currencySymbol}{' '}
@@ -437,12 +424,12 @@ const Order = ({
           {/* Tip */}
           {!!order?.tipping && (
             <View className="flex-row justify-between">
-              <Text style={{ color: "#6B6B6B", fontSize: 15 }}>{t("Tip")}</Text>
+              <Text style={{ color: "#6B655C", fontSize: 15 }}>{t("Tip")}</Text>
               <Text
                 style={{
                   color: appTheme.fontMainColor,
                   fontSize: 15,
-                  fontFamily: "Archivo800",
+                  fontFamily: font("button"),
                 }}
               >
                 {configuration?.currencySymbol}{' '}
@@ -453,12 +440,12 @@ const Order = ({
 
           {/* Tax */}
           <View className="flex-row justify-between">
-            <Text style={{ color: "#6B6B6B", fontSize: 15 }}>{t("Tax")}</Text>
+            <Text style={{ color: "#6B655C", fontSize: 15 }}>{t("Tax")}</Text>
             <Text
               style={{
                 color: appTheme.fontMainColor,
                 fontSize: 15,
-                fontFamily: "Archivo800",
+                fontFamily: font("button"),
               }}
             >
               {configuration?.currencySymbol}{' '}
@@ -469,14 +456,14 @@ const Order = ({
           {/* Delivery */}
           {!order?.isPickedUp && (
             <View className="flex-row justify-between">
-              <Text style={{ color: "#6B6B6B", fontSize: 15 }}>
+              <Text style={{ color: "#6B655C", fontSize: 15 }}>
                 {t("Delivery Charges")}
               </Text>
               <Text
                 style={{
                   color: appTheme.fontMainColor,
                   fontSize: 15,
-                  fontFamily: "Archivo800",
+                  fontFamily: font("button"),
                 }}
               >
                 {configuration?.currencySymbol}{' '}
@@ -496,9 +483,8 @@ const Order = ({
             <Text
               style={{
                 color: appTheme.fontMainColor,
-                fontFamily: "Anton",
+                fontFamily: font("title"),
                 fontSize: 20,
-                textTransform: "uppercase",
               }}
             >
               {t("Total")}
@@ -506,7 +492,7 @@ const Order = ({
             <Text
               style={{
                 color: appTheme.primary,
-                fontFamily: "Anton",
+                fontFamily: font("title"),
                 fontSize: 24,
               }}
             >
@@ -523,11 +509,9 @@ const Order = ({
             >
               <Text
                 style={{
-                  color: "#8A8A8A",
+                  color: "#6B655C",
                   fontSize: 11,
-                  fontFamily: "Archivo800",
-                  letterSpacing: 1.2,
-                  textTransform: "uppercase",
+                  fontFamily: font("button"),
                 }}
               >
                 {t("Comment")}
@@ -552,7 +536,7 @@ const Order = ({
               {/* Decline */}
               <TouchableOpacity
                 className="flex-1 h-[54px] items-center justify-center"
-                style={{ borderWidth: 2, borderColor: appTheme.black }}
+                style={{ borderWidth: 1, borderRadius: 10, borderColor: appTheme.black }}
                 onPress={() => onCancelOrderHandler()}
               >
                 {loadingCancelOrder ? (
@@ -561,10 +545,8 @@ const Order = ({
                   <Text
                     style={{
                       color: appTheme.black,
-                      fontFamily: "Anton",
+                      fontFamily: font("title"),
                       fontSize: 17,
-                      textTransform: "uppercase",
-                      letterSpacing: 0.4,
                     }}
                   >
                     {t("Decline")}
@@ -575,17 +557,15 @@ const Order = ({
               {/* Accept */}
               {handlePresentModalPress && (
                 <TouchableOpacity
-                  className="flex-[1.4] h-[54px] items-center justify-center"
+                  className="flex-[1.4] h-[52px] items-center justify-center rounded-md"
                   style={{ backgroundColor: appTheme.primary }}
                   onPress={() => handlePresentModalPress(order)}
                 >
                   <Text
                     style={{
                       color: appTheme.white,
-                      fontFamily: "Anton",
+                      fontFamily: font("title"),
                       fontSize: 19,
-                      textTransform: "uppercase",
-                      letterSpacing: 0.4,
                     }}
                   >
                     {t("Accept")}
@@ -606,11 +586,9 @@ const Order = ({
               <View>
                 <Text
                   style={{
-                    color: "#8A8A8A",
+                    color: "#6B655C",
                     fontSize: 11,
-                    fontFamily: "Archivo800",
-                    letterSpacing: 1.2,
-                    textTransform: "uppercase",
+                    fontFamily: font("button"),
                   }}
                 >
                   {t("Time Left")}
@@ -639,10 +617,8 @@ const Order = ({
                     <Text
                       style={{
                         color: appTheme.white,
-                        fontFamily: "Anton",
+                        fontFamily: font("title"),
                         fontSize: 18,
-                        textTransform: "uppercase",
-                        letterSpacing: 0.3,
                       }}
                     >
                       {order.isReadyToPickUp
@@ -657,7 +633,7 @@ const Order = ({
               <View className="px-4 pb-4">
                 {/* Hand Order to Rider */}
                 <TouchableOpacity
-                  className="w-full h-[58px] items-center justify-center"
+                  className="w-full h-[52px] items-center justify-center rounded-md"
                   style={{ backgroundColor: appTheme.primary }}
                   onPress={() => onPickupOrder()}
                 >
@@ -667,10 +643,8 @@ const Order = ({
                     <Text
                       style={{
                         color: appTheme.white,
-                        fontFamily: "Anton",
+                        fontFamily: font("title"),
                         fontSize: 19,
-                        textTransform: "uppercase",
-                        letterSpacing: 0.3,
                       }}
                     >
                       {t("Deliver Order to Customer")}

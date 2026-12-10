@@ -39,7 +39,7 @@ export default function ChatHeader() {
       ></View>
       <View className="flex-row gap-x-2 items-center mt-4 mb-4">
         <Text
-          className="font-[Inter] font-[12px]"
+          className="font-body font-[12px]"
           style={{ color: appTheme.fontMainColor }}
         >
           {t("Order number")}:

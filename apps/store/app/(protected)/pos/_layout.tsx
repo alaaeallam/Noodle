@@ -2,6 +2,7 @@ import CartProvider from "@/lib/context/global/cart.context";
 import { useApptheme } from "@/lib/context/theme.context";
 import { Stack } from "expo-router";
 import { useTranslation } from "react-i18next";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function PosLayout() {
   const { appTheme } = useApptheme();
@@ -16,10 +17,10 @@ export default function PosLayout() {
           headerTintColor: appTheme.white,
           headerTitleStyle: {
             color: appTheme.white,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 20,
           },
-          headerStyle: { backgroundColor: appTheme.black },
+          headerStyle: { backgroundColor: appTheme.headerBackground },
           headerShown: true,
         }}
       >

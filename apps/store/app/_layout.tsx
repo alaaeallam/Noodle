@@ -25,6 +25,7 @@ import "../global.css";
 // Hooks
 import { UserProvider } from "@/lib/context/global/user.context";
 import { useFonts } from "expo-font";
+import { FONT_FILES } from "@/lib/utils/constants/typography";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import FlashMessage from "react-native-flash-message";
@@ -55,16 +56,10 @@ function RootLayout() {
   // Hooks
   const { currentTheme, appTheme } = useApptheme();
   console.log("DIAG: useApptheme done");
+  // Brand fonts: Montserrat (Latin) + Cairo (Arabic) — lib/utils/constants/typography.ts
   const [loaded, fontError] = useFonts({
     SpaceMono: require("../lib/assets/fonts/SpaceMono-Regular.ttf"),
-    Inter: require("../lib/assets/fonts/Inter.ttf"),
-    Anton: require("../lib/assets/fonts/Anton/Anton-Regular.ttf"),
-    Archivo400: require("../lib/assets/fonts/Archivo/Archivo-Regular.ttf"),
-    Archivo500: require("../lib/assets/fonts/Archivo/Archivo-Medium.ttf"),
-    Archivo600: require("../lib/assets/fonts/Archivo/Archivo-SemiBold.ttf"),
-    Archivo700: require("../lib/assets/fonts/Archivo/Archivo-Bold.ttf"),
-    Archivo800: require("../lib/assets/fonts/Archivo/Archivo-ExtraBold.ttf"),
-    Archivo900: require("../lib/assets/fonts/Archivo/Archivo-Black.ttf"),
+    ...FONT_FILES,
   });
   console.log("DIAG: useFonts done", { loaded, fontError });
 

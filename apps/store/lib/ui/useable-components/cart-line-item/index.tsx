@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Text, TouchableOpacity, View } from "react-native";
 import QuantityStepper from "../quantity-stepper";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 interface ICartLineItemProps {
   title: string;
@@ -40,19 +41,18 @@ export default function CartLineItem({
           style={{
             color: appTheme.fontMainColor,
             fontSize: 16,
-            fontFamily: "Archivo900",
-            textTransform: "uppercase",
+            fontFamily: font("hero"),
             flex: 1,
           }}
         >
           {title}
         </Text>
-        <Text style={{ color: appTheme.fontMainColor, fontFamily: "Anton", fontSize: 19 }}>
+        <Text style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 19 }}>
           {currency} {lineTotal.toFixed(2)}
         </Text>
       </View>
       {(variationTitle || addonSummary) ? (
-        <Text style={{ color: "#6B6B6B", fontSize: 13, lineHeight: 18 }}>
+        <Text style={{ color: "#6B655C", fontSize: 13, lineHeight: 18 }}>
           {[variationTitle, addonSummary].filter(Boolean).join(" · ")}
         </Text>
       ) : null}
@@ -62,10 +62,8 @@ export default function CartLineItem({
           <Text
             style={{
               color: appTheme.primary,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 13,
-              letterSpacing: 0.6,
-              textTransform: "uppercase",
             }}
           >
             {t("Remove")}
