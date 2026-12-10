@@ -3,34 +3,27 @@ export interface AppLogoProps {
   variant?: 'dark' | 'light';
 }
 
-// BTB (Between The Buns) brand mark — same Anton "BTB" square as the store
-// app's BrandMark (apps/store/lib/ui/screens/login/index.tsx).
+// B Burgers mark for the admin: the approved B symbol SVG (served unchanged
+// from /public/brand, copied from apps/app/assets/brand) plus an "Admin" label.
+/* eslint-disable @next/next/no-img-element */
 export function AppLogo({ variant = 'dark' }: AppLogoProps) {
   const isLight = variant === 'light';
-  const squareColor = isLight ? '#FF1D02' : '#0A0A0A';
-  const labelColor = isLight ? '#FFFFFF' : '#0A0A0A';
-
   return (
     <div
       className="relative flex items-center justify-center gap-2 p-2"
       dir="ltr"
       role="img"
-      aria-label="BTB Admin"
+      aria-label="B Burgers Admin"
     >
-      <div
-        className="flex h-10 w-10 items-center justify-center"
-        style={{ backgroundColor: squareColor }}
-      >
-        <span
-          className="font-brand text-[15px] leading-none tracking-wide"
-          style={{ color: '#FFFFFF' }}
-        >
-          BTB
-        </span>
-      </div>
+      <img
+        src={isLight ? '/brand/logo-symbol-white.svg' : '/brand/logo-symbol-primary.svg'}
+        alt=""
+        className="h-9 w-auto"
+        draggable={false}
+      />
       <span
-        className="font-brand text-[18px] uppercase leading-none tracking-wider"
-        style={{ color: labelColor }}
+        className="font-brand text-[18px] font-bold leading-none"
+        style={{ color: isLight ? '#FFFFFF' : '#1D1B19' }}
       >
         Admin
       </span>

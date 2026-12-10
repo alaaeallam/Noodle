@@ -44,7 +44,7 @@ const TransactionDetailModal: React.FC<ITransactionDetailModalProps> = ({
               <p className="text-gray-600">{t('Status')}</p>
               <span
                 className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-medium ${
-                  transaction.status === 'COMPLETED'
+ transaction.status === 'COMPLETED'
                     ? 'bg-green-100 text-green-800'
                     : transaction.status === 'PENDING'
                       ? 'bg-yellow-100 text-yellow-800'
@@ -187,8 +187,8 @@ const TransactionDetailModal: React.FC<ITransactionDetailModalProps> = ({
                 <div className="space-x-2">
                   <span
                     className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                      transaction?.store?.isActive
-                        ? 'bg-green-100 text-green-800'
+ transaction?.store?.isActive
+ ? 'bg-green-100 text-green-800'
                         : 'bg-red-100 text-red-800'
                     }`}
                   >
@@ -196,8 +196,8 @@ const TransactionDetailModal: React.FC<ITransactionDetailModalProps> = ({
                   </span>
                   <span
                     className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                      transaction?.store?.isAvailable
-                        ? 'bg-green-100 text-green-800'
+ transaction?.store?.isAvailable
+ ? 'bg-green-100 text-green-800'
                         : 'bg-red-100 text-red-800'
                     }`}
                   >

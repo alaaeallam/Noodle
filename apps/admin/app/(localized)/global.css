@@ -21,27 +21,37 @@
      Overriding both the property and the theme's own --font-family variable
      means nothing anywhere references "Inter var" any more, so the browser
      has no reason to fetch it at all. */
-  font-family: var(--font-body), sans-serif;
-  --font-family: var(--font-body), sans-serif;
+  /* Brand faces: Montserrat leads for Latin, Cairo for Arabic ([dir="rtl"]). */
+  --font-body: var(--font-montserrat), var(--font-cairo), sans-serif;
+  --font-display: var(--font-montserrat), var(--font-cairo), sans-serif;
+  --font-brand: var(--font-montserrat), var(--font-cairo), sans-serif;
+  font-family: var(--font-body);
+  --font-family: var(--font-body);
   /* These mirror tailwind.config.ts's theme.extend.colors — the two
      mechanisms aren't auto-synced, keep them identical when changing either. */
-  --primary-color: #ff1d02;
-  --secondary-color: #ff1d02;
-  --nile: #ff1d02;
-  --nile-deep: #0a0a0a;
-  --nile-tint: #ffe8e5;
-  --mango: #ff1d02;
-  --chili: #e4572e;
-  --mint: #2e9e6b;
-  --amber: #d98e04;
-  --canvas: #f4f2ef;
+  --primary-color: #006b64;
+  --secondary-color: #006b64;
+  --nile: #006b64;
+  --nile-deep: #1d1b19;
+  --nile-tint: #ddeeea;
+  --mango: #006b64;
+  --chili: #b5482e;
+  --mint: #1f6a4f;
+  --amber: #c29a45;
+  --canvas: #f9f5e8;
   --paper: #ffffff;
-  --ink: #0a0a0a;
-  --smoke: #6b6b6b;
-  --line: #e4e1dd;
-  --foreground-rgb: 10, 10, 10;
-  --background-start-rgb: 244, 242, 239;
-  --background-end-rgb: 244, 242, 239;
+  --ink: #1d1b19;
+  --smoke: #6b655c;
+  --line: #d8d0be;
+  --foreground-rgb: 29, 27, 25;
+  --background-start-rgb: 249, 245, 232;
+  --background-end-rgb: 249, 245, 232;
+}
+
+[dir="rtl"] {
+  --font-body: var(--font-cairo), var(--font-montserrat), sans-serif;
+  --font-display: var(--font-cairo), var(--font-montserrat), sans-serif;
+  --font-brand: var(--font-cairo), var(--font-montserrat), sans-serif;
 }
 
 body {

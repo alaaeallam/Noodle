@@ -17,7 +17,7 @@ import AppVersionAddForm from '../../add-form/app-versions';
 
 const ConfigMain = () => {
   return (
-    <div className="space-y-6 flex  flex-col  p-3">
+    <div className="space-y-6 flex flex-col p-3">
       <NodeMailerAddForm />
       <StripeAddForm />
       <PayPalAddForm />

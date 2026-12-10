@@ -985,7 +985,7 @@ return (
             </div>
           </div>
           <CustomButton
-            className="h-10 w-fit border-gray-300 bg-mango px-6 text-ink"
+            className="h-10 w-fit border-gray-300 bg-mango px-6 text-white"
             label={t('Save')}
             type="button"
             loading={isSubmitting}

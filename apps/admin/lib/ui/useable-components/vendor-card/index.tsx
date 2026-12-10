@@ -190,7 +190,7 @@ export default function VendorCard({
             <FontAwesomeIcon
               icon={faEllipsisVertical}
               className={`p-1 ${
-                isPopupOpen ? 'text-gray-400' : 'text-white'
+ isPopupOpen ? 'text-gray-400' : 'text-white'
               } cursor-pointer hover:scale-105`}
               onClick={(e) => {
                 e.stopPropagation();

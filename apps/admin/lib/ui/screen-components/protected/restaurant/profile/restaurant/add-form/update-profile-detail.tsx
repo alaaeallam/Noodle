@@ -502,7 +502,7 @@ export default function UpdateRestaurantDetails({
                         <small className="p-error me-4">{errors.address}</small>
                       )}
                       <CustomButton
-                        className="w-fit h-10 bg-mango text-ink border-gray-300 px-8"
+                        className="w-fit h-10 bg-mango text-white border-gray-300 px-8"
                         label={t('Update')}
                         type="submit"
                         loading={isSubmitting}

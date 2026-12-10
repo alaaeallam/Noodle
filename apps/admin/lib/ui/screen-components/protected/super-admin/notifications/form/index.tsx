@@ -100,8 +100,8 @@ export default function NotificationForm({
                   placeholder={t('Title')}
                   type="text"
                   className={`${
-                    onErrorMessageMatcher(
-                      'title',
+ onErrorMessageMatcher(
+ 'title',
                       errors.title,
                       NotificationErrors
                     )
@@ -119,8 +119,8 @@ export default function NotificationForm({
                   name="body"
                   placeholder={t('Add description here')}
                   className={`${
-                    onErrorMessageMatcher(
-                      'body',
+ onErrorMessageMatcher(
+ 'body',
                       errors.body,
                       NotificationErrors
                     )
@@ -132,7 +132,7 @@ export default function NotificationForm({
 
                 <div className="mt-4 flex justify-end">
                   <CustomButton
-                    className="h-10 w-fit border-gray-300 bg-mango px-8 text-ink"
+                    className="h-10 w-fit border-gray-300 bg-mango px-8 text-white"
                     label={t('Send')}
                     type="submit"
                     loading={isSubmitting}

@@ -19,7 +19,7 @@ export default function CustomerSupportMobilesTabs({
     <div className="flex border-b bg-gray-100 sm:hidden">
       <button
         className={`flex-1 px-4 py-2 text-center ${
-          activeTab === 'tickets'
+ activeTab === 'tickets'
             ? 'border-b-2 border-black bg-white font-bold'
             : ''
         }`}
@@ -29,7 +29,7 @@ export default function CustomerSupportMobilesTabs({
       </button>
       <button
         className={`flex-1 px-4 py-2 text-center ${
-          activeTab === 'chats'
+ activeTab === 'chats'
             ? 'border-b-2 border-black bg-white font-bold'
             : ''
         }`}

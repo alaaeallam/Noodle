@@ -83,12 +83,12 @@ export default function OrdersDashboardDateFilter({
           </div>
           <div className="flex flex-col w-4rem">
             {isLoading ? (
-              <div className="flex justify-center items-center  mt-8">
+              <div className="flex justify-center items-center mt-8">
                 <CustomLoader />
               </div>
             ) : (
               <button
-                className="bg-mango text-ink font-semibold py-2 px-6 rounded-full w-full mt-8"
+                className="bg-mango text-white font-semibold py-2 px-6 rounded-full w-full mt-8"
                 onClick={onApply}
               >
                 APPLY

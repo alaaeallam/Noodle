@@ -277,7 +277,7 @@ export default function TicketChatModal({
               ) : (
                 <span
                   className={`text-xs ${
-                    ticket?.status === 'open'
+ ticket?.status === 'open'
                       ? 'text-blue-300'
                       : ticket?.status === 'inProgress'
                         ? 'text-yellow-300'
@@ -344,8 +344,8 @@ export default function TicketChatModal({
                   <div
                     key={msg._id}
                     className={`rounded-lg p-3 max-w-[80%] ${
-                      isAdminMessage
-                        ? 'bg-green-500 text-white ms-auto'
+ isAdminMessage
+ ? 'bg-green-500 text-white ms-auto'
                         : 'bg-gray-100 text-gray-800 me-auto'
                     }`}
                   >
@@ -388,8 +388,8 @@ export default function TicketChatModal({
                 onClick={handleSendMessage}
                 disabled={!message.trim() || isSending}
                 className={`bg-green-500 rounded-e-md p-2 text-white flex items-center justify-center ${
-                  !message.trim() || isSending
-                    ? 'opacity-50 cursor-not-allowed'
+ !message.trim() || isSending
+ ? 'opacity-50 cursor-not-allowed'
                     : 'hover:bg-green-600'
                 }`}
               >

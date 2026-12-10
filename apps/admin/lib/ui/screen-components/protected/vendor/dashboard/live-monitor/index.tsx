@@ -68,7 +68,7 @@ export default function VendorLiveMonitor() {
         </div>
 
         <div className="flex items-center rounded-lg border p-2 lg:p-4">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-black bg-mango text-ink lg:h-10 lg:w-10">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-black bg-mango text-white lg:h-10 lg:w-10">
             <span className="text-base font-semibold lg:text-lg">0</span>
           </div>
           <div className="ms-2 lg:ms-4">

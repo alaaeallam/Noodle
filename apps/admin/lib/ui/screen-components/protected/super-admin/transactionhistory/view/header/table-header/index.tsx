@@ -92,7 +92,7 @@ export default function TransactionHistoryTableHeader({
         </div>
         <div className="mx-8">
           <Dropdown
-            className="w-[14rem] h-10 border-[1px] border-gray-300 rounded-[0.3rem]  text-black"
+            className="w-[14rem] h-10 border-[1px] border-gray-300 rounded-[0.3rem] text-black"
             options={userTypes}
             value={dateFilters.userType || null}
             onChange={(e) =>

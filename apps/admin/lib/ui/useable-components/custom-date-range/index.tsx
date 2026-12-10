@@ -75,7 +75,7 @@ export default function CustomDateRange({
               </div>
             ) : (
               <button
-                className="mt-8 w-full rounded-full bg-mango px-6 py-2 font-semibold text-ink"
+                className="mt-8 w-full rounded-full bg-mango px-6 py-2 font-semibold text-white"
                 onClick={onApply}
               >
                 {t("APPLY")}

@@ -155,10 +155,10 @@ const UserDetailScreen: React.FC<UserDetailScreenProps> = ({ userId }) => {
         return (
             <a
                 className={`
-          p-tabview-nav-link
-          flex-1 text-center
-          ${selected
-                        ? 'border-b-2 border-primary-color text-primary-color'
+ p-tabview-nav-link
+ flex-1 text-center
+ ${selected
+ ? 'border-b-2 border-primary-color text-primary-color'
                         : 'text-gray-600 hover:text-primary-color'
                     }
           p-4 font-semibold cursor-pointer transition-colors duration-200
