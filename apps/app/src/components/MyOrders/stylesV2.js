@@ -14,7 +14,7 @@ const styles = (props = null) =>
         width: 0,
         height: verticalScale(1)
       },
-      shadowOpacity: 0.5,
+      shadowOpacity: 0.1,
       shadowRadius: verticalScale(1),
       flexDirection: 'row',
       justifyContent: 'space-between',

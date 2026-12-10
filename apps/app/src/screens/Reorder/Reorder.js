@@ -19,6 +19,7 @@ import {  AntDesign } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
 import { useRestaurant } from '../../ui/hooks'
 import ReorderItem from '../../components/ReorderItem/ReorderItem'
+import { fontStyles } from '../../utils/fontStyles'
 
 function Reorder(props) {
   const analytics = Analytics()
@@ -58,7 +59,7 @@ function Reorder(props) {
       ),
       headerRight: null,
       headerTitleAlign: 'center',
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         ...textStyles.H4,
         ...textStyles.Bolder

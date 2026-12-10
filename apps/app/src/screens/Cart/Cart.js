@@ -33,6 +33,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-na
 
 import useNetworkStatus from '../../utils/useNetworkStatus'
 import ErrorView from '../../components/ErrorView/ErrorView'
+import { fontStyles } from '../../utils/fontStyles'
 
 // Constants
 const TIPPING = gql`
@@ -134,7 +135,7 @@ function Cart(props) {
       title: t('titleCart'),
       headerRight: null,
       headerTitleAlign: 'center',
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         ...textStyles.H4,
         ...textStyles.Bolder
@@ -271,7 +272,7 @@ function Cart(props) {
             })
           }
         >
-          <TextDefault textColor={currentTheme.buttonText} bolder B700 center uppercase>
+          <TextDefault textColor={currentTheme.buttonText} bolder B700 center>
             {t('emptyCartBtn')}
           </TextDefault>
         </TouchableOpacity>

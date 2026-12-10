@@ -43,16 +43,16 @@ function ResumeCart({ currentTheme }) {
     <TouchableOpacity activeOpacity={0.8} style={styles(currentTheme).card} onPress={() => navigation.navigate('Cart')}>
       {firstImage ? <Image resizeMode='cover' source={{ uri: firstImage }} style={styles().image} /> : <View style={[styles().image, { backgroundColor: currentTheme.themeBackground }]} />}
       <View style={styles(currentTheme).details}>
-        <TextDefault uppercase bolder small textColor={currentTheme.fontSecondColor} style={{ letterSpacing: 1 }}>
+        <TextDefault bolder small textColor={currentTheme.fontSecondColor}>
           {t('stillInYourBag')}
         </TextDefault>
-        <TextDefault uppercase bolder numberOfLines={1} textColor={currentTheme.black}>
+        <TextDefault bolder numberOfLines={1} textColor={currentTheme.black}>
           {cartCount} {cartCount === 1 ? t('item') : t('items')} · {configuration?.currencySymbol}{' '}
           {subtotal.toFixed(0)}
         </TextDefault>
       </View>
       <TouchableOpacity activeOpacity={0.7} style={styles(currentTheme).resumeBtn} onPress={() => navigation.navigate('Cart')}>
-        <TextDefault uppercase bolder textColor={currentTheme.white} small style={{ fontFamily: fontStyles.Anton }}>
+        <TextDefault bolder textColor={currentTheme.white} small style={{ fontFamily: fontStyles.Anton }}>
           {t('resume')}
         </TextDefault>
       </TouchableOpacity>

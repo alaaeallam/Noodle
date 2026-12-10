@@ -83,8 +83,6 @@ const styles = (props = null) =>
     outOfStockText: {
       color: '#FFFFFF',
       fontWeight: 'bold',
-      textTransform: 'uppercase',
-      letterSpacing: 0.5,
       fontSize: scale(10)
     },
     quantityContainer: {

@@ -197,7 +197,6 @@ const Item = ({
               >
                 <TextDefault
                   textColor='black'
-                  uppercase
                   bolder
                   numberOfLines={2}
                   style={[styles(currentTheme).restaurantName]}
@@ -228,7 +227,6 @@ const Item = ({
                 <View style={styles().subContainerLeft}>
                   <TextDefault
                     textColor={currentTheme.fontMainColor}
-                    uppercase
                     numberOfLines={2}
                     style={{ fontFamily: fontStyles.Anton, fontSize: scale(16) }}
                     isRTL
@@ -250,12 +248,10 @@ const Item = ({
               <View style={{ marginTop: 'auto' }}>
                 <TextDefault
                   numberOfLines={1}
-                  uppercase
                   small
                   bolder
                   style={{
                     ...alignment.MTxSmall,
-                    letterSpacing: 0.5
                   }}
                   textColor={currentTheme.fontSecondColor}
                   isRTL
@@ -282,7 +278,7 @@ const Item = ({
               style={styles(currentTheme).subContainerButton}
               onPress={() => navigation.navigate('Reorder', { item })}
             >
-              <TextDefault textColor={currentTheme.white} uppercase center style={{ fontFamily: fontStyles.Anton, fontSize: scale(15), letterSpacing: 0.3 }}>
+              <TextDefault textColor={currentTheme.white} center style={{ fontFamily: fontStyles.Anton, fontSize: scale(15) }}>
                 {t('reOrder')}
               </TextDefault>
             </TouchableOpacity>
@@ -296,9 +292,8 @@ const Item = ({
                 <TextDefault
                   small
                   bolder
-                  uppercase
                   textColor={currentTheme.newFontcolor}
-                  style={{ letterSpacing: 0.5 }}
+                 
                   isRTL
                 >
                   {t('tapToRate')}

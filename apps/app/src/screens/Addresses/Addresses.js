@@ -30,6 +30,7 @@ import DeleteEditModal from '../../components/DeleteEditModal/DeleteEditModal'
 
 import useNetworkStatus from '../../utils/useNetworkStatus'
 import ErrorView from '../../components/ErrorView/ErrorView'
+import { fontStyles } from '../../utils/fontStyles'
 
 const DELETE_ADDRESS = gql`
   ${deleteAddress}
@@ -82,7 +83,7 @@ function Addresses() {
     navigation.setOptions({
       title: t('savedAddresses'),
       headerTitleAlign: 'center',
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         fontWeight: 'bold'
       },

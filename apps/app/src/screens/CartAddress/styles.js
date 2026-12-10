@@ -18,14 +18,13 @@ const styles = (props = null) =>
       gap: scale(10)
     },
     eyebrow: {
-      letterSpacing: scale(1.2)
     },
     subtext: {
       marginTop: scale(2)
     },
     currentLocationBtn: {
       height: scale(54),
-      backgroundColor: props !== null ? props.main : '#FF1D02',
+      backgroundColor: props !== null ? props.main : '#006B64',
       alignItems: 'center',
       justifyContent: 'center',
       flexDirection: props?.isRTL ? 'row-reverse' : 'row',
@@ -33,7 +32,6 @@ const styles = (props = null) =>
     },
     savedLabel: {
       marginTop: scale(6),
-      letterSpacing: scale(1)
     },
     width100: {
       width: '100%'
@@ -45,7 +43,7 @@ const styles = (props = null) =>
     addressIconBox: {
       width: scale(42),
       height: scale(42),
-      backgroundColor: props !== null ? props.themeBackground : '#F4F2EF',
+      backgroundColor: props !== null ? props.themeBackground : '#F9F5E8',
       alignItems: 'center',
       justifyContent: 'center'
     },
@@ -60,11 +58,11 @@ const styles = (props = null) =>
       gap: scale(14),
       padding: scale(14),
       borderWidth: scale(2),
-      borderColor: theme !== null ? theme.borderColor : '#E4E1DD'
+      borderColor: theme !== null ? theme.borderColor : '#D8D0BE'
     }),
     containerSpaceSelected: theme => ({
-      backgroundColor: theme !== null ? theme.newButtonBackground : '#FFF3F1',
-      borderColor: theme !== null ? theme.main : '#FF1D02'
+      backgroundColor: theme !== null ? theme.newButtonBackground : '#DDEEEA',
+      borderColor: theme !== null ? theme.main : '#006B64'
     }),
     editBtn: {
       padding: scale(4)
@@ -80,7 +78,7 @@ const styles = (props = null) =>
     addButton: {
       backgroundColor: props !== null ? props.white : 'transparent',
       borderWidth: scale(2),
-      borderColor: props !== null ? props.black : '#0A0A0A',
+      borderColor: props !== null ? props.black : '#1D1B19',
       width: '100%',
       height: scale(50),
       justifyContent: 'center',
@@ -88,7 +86,7 @@ const styles = (props = null) =>
       alignSelf: 'center'
     },
     continueButton: {
-      backgroundColor: props !== null ? props.black : '#0A0A0A',
+      backgroundColor: props !== null ? props.black : '#1D1B19',
       width: '100%',
       height: scale(56),
       justifyContent: 'center',

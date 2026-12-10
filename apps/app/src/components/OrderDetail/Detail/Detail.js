@@ -77,7 +77,7 @@ const ItemRow = ({ theme, quantity, title, variationTitle, options = ['raita', '
         ></Image>
       </View>
       <View style={{ flex: 1, justifyContent: 'center', marginHorizontal: scale(10) }}>
-        <TextDefault uppercase left numberOfLines={1} textColor={theme.gray900} H5 bolder style={{ ...alignment.MBxSmall }} isRTL>
+        <TextDefault left numberOfLines={1} textColor={theme.gray900} H5 bolder style={{ ...alignment.MBxSmall }} isRTL>
           {title}
         </TextDefault>
         <TextDefault left numberOfLines={1} textColor={theme.gray900} style={{ ...alignment.MBxSmall }} isRTL>

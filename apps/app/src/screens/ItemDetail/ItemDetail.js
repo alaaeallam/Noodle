@@ -31,6 +31,7 @@ import { scale } from '../../utils/scaling'
 
 // Utils
 import { truncateText } from '../../utils/customFunctions'
+import { fontStyles } from '../../utils/fontStyles'
 
 const { height } = Dimensions.get('window')
 const TOP_BAR_HEIGHT = Math.round(height * 0.08)
@@ -147,7 +148,7 @@ function ItemDetail(props) {
       headerStyle: {
         backgroundColor: currentTheme.newheaderBG
       },
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor
       },
       headerShadowVisible: false,

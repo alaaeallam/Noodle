@@ -14,7 +14,7 @@ export const TrackingHero = ({ theme, orderStatus, remainingTimeState, t }) => {
   if (orderStatus === ORDER_STATUS_ENUM.PENDING) {
     return (
       <View style={[styles.hero, styles.heroWaiting]}>
-        <TextDefault uppercase bolder small textColor={theme.white} style={styles.eyebrow}>
+        <TextDefault bolder small textColor={theme.white} style={styles.eyebrow}>
           {t('orderReceived')}
         </TextDefault>
         <TextDefault H1 bolder textColor={theme.white}>
@@ -30,7 +30,7 @@ export const TrackingHero = ({ theme, orderStatus, remainingTimeState, t }) => {
   if (ACTIVE_STATUSES.includes(orderStatus)) {
     return (
       <View style={[styles.hero, styles.heroActive]}>
-        <TextDefault uppercase bolder small textColor={theme.white} style={styles.eyebrow}>
+        <TextDefault bolder small textColor={theme.white} style={styles.eyebrow}>
           {t('arriving')}
         </TextDefault>
         <TextDefault H1 bolder textColor={theme.white}>
@@ -46,7 +46,7 @@ export const TrackingHero = ({ theme, orderStatus, remainingTimeState, t }) => {
   if (DONE_STATUSES.includes(orderStatus)) {
     return (
       <View style={[styles.hero, styles.heroWaiting]}>
-        <TextDefault uppercase bolder small textColor={theme.white} style={styles.eyebrow}>
+        <TextDefault bolder small textColor={theme.white} style={styles.eyebrow}>
           {t('DELIVERED')}
         </TextDefault>
         <TextDefault H1 bolder textColor={theme.white}>
@@ -58,7 +58,7 @@ export const TrackingHero = ({ theme, orderStatus, remainingTimeState, t }) => {
 
   return (
     <View style={[styles.hero, styles.heroCancelled]}>
-      <TextDefault uppercase bolder small textColor={theme.white} style={styles.eyebrow}>
+      <TextDefault bolder small textColor={theme.white} style={styles.eyebrow}>
         {t('CANCELLED')}
       </TextDefault>
       <TextDefault textColor={theme.white} style={styles.subtext}>

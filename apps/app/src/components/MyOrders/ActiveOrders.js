@@ -114,7 +114,7 @@ const Item = ({ item, navigation, currentTheme, configuration }) => {
       <View style={{ flex: 1 }}>
         <View style={styles(currentTheme).subContainer}>
           <View style={styles().orderDescriptionContainer}>
-            <TextDefault H5 bolder uppercase textColor={currentTheme.gray500} isRTL>
+            <TextDefault H5 bolder textColor={currentTheme.gray500} isRTL>
               {t('estimatedDeliveryTime')}
             </TextDefault>
           </View>
@@ -171,7 +171,6 @@ const Item = ({ item, navigation, currentTheme, configuration }) => {
               <View style={styles().subContainerLeft}>
                 <TextDefault
                   textColor={currentTheme.fontMainColor}
-                  uppercase
                   numberOfLines={2}
                   style={[styles(currentTheme).orderInfo, { fontFamily: fontStyles.Anton, fontSize: scale(16) }]}
                   isRTL

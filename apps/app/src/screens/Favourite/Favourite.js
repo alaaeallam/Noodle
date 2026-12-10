@@ -33,6 +33,7 @@ import NewRestaurantCard from '../../components/Main/RestaurantCard/NewRestauran
 import { isOpen, sortRestaurantsByOpenStatus } from '../../utils/customFunctions'
 
 import useNetworkStatus from '../../utils/useNetworkStatus'
+import { fontStyles } from '../../utils/fontStyles'
 
 
 const RESTAURANTS = gql`
@@ -90,7 +91,7 @@ function Favourite() {
       title: t('titleFavourite'),
       headerTitleAlign: 'center',
       headerRight: null,
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color:currentTheme.newFontcolor,
         fontWeight: 'bold'
       },

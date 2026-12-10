@@ -45,7 +45,7 @@ export const Timeline = ({ theme, orderStatus, restaurantName, acceptedAt, assig
               {!isLast && <View style={[styles.line, (done || isCurrent) && styles.lineDone]} />}
             </View>
             <View style={styles.rowContent}>
-              <TextDefault uppercase bolder H5 textColor={done || isCurrent ? theme.black : theme.gray500}>
+              <TextDefault bolder H5 textColor={done || isCurrent ? theme.black : theme.gray500}>
                 {t(step.labelKey)}
               </TextDefault>
               {!!time && (
@@ -62,7 +62,7 @@ export const Timeline = ({ theme, orderStatus, restaurantName, acceptedAt, assig
                     </TextDefault>
                   </View>
                   <View style={styles.courierInfo}>
-                    <TextDefault uppercase bolder H5 textColor={theme.black}>
+                    <TextDefault bolder H5 textColor={theme.black}>
                       {rider?.name}
                     </TextDefault>
                     <TextDefault small textColor={theme.gray500}>

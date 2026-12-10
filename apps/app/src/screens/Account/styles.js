@@ -67,12 +67,12 @@ const styles = (props = null) =>
       borderColor: props !== null ? props.black : 'black'
     },
     btnDelete: {
-      backgroundColor: props !== null ? props.red600 : '#DC2626'
+      backgroundColor: props !== null ? props.red600 : '#B5482E'
     },
     modalInput: {
       height: scale(40),
       borderWidth: 1,
-      borderColor: props != null ? props.verticalLine : '#B8B8B8',
+      borderColor: props != null ? props.verticalLine : '#A39C8F',
       padding: 5,
       borderRadius: 6,
       color: props !== null ? props.newFontcolor : '#f9f9f9'
@@ -94,7 +94,7 @@ const styles = (props = null) =>
     shadow: {
       shadowOffset: { width: 0, height: scale(2) },
       shadowColor: theme.Pink.black,
-      shadowOpacity: 0.3,
+      shadowOpacity: 0.1,
       shadowRadius: scale(1),
       elevation: 5,
       borderWidth: 0.4,
@@ -118,12 +118,12 @@ const styles = (props = null) =>
       // borderWidth: 1,
       flexDirection: props?.isRTL ? 'row-reverse' : 'row',
       alignSelf: 'center',
-      // borderColor: props !== null ? props.gray200 : '#E5E7EB',
+      // borderColor: props !== null ? props.gray200 : '#D8D0BE',
       // ...alignment.PRmedium,
       ...alignment.PTmedium,
       ...alignment.PBmedium,
       borderBottomWidth: 0.2,
-      borderBottomColor: props !== null ? props.color6 : '#9B9A9A'
+      borderBottomColor: props !== null ? props.color6 : '#A39C8F'
       // ...alignment.PLmedium
     },
     changeLanguage: {
@@ -187,7 +187,7 @@ const styles = (props = null) =>
       backgroundColor: props !== null ? props.themeBackground : '#FFF',
       borderRadius: verticalScale(4),
       ...alignment.Plarge,
-      borderColor: props !== null ? props.gray200 : '#E5E7EB',
+      borderColor: props !== null ? props.gray200 : '#D8D0BE',
       borderWidth:scale(1),
       borderRadius:scale(10)
 
@@ -231,7 +231,7 @@ const styles = (props = null) =>
     addButton: {
       backgroundColor: props !== null ? props.color3 : 'transparent',
       borderWidth: 2,
-      borderColor: props !== null ? props.red600 : '#DC2626',
+      borderColor: props !== null ? props.red600 : '#B5482E',
       width: '100%',
       height: scale(40),
       borderRadius: 50,

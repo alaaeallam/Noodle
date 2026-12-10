@@ -12,7 +12,7 @@ const styles = (props = null) =>
     sectionCard: {
       backgroundColor: props != null ? props?.white : '#FFF',
       borderWidth: scale(2),
-      borderColor: props != null ? props?.borderColor : '#E4E1DD',
+      borderColor: props != null ? props?.borderColor : '#D8D0BE',
       marginHorizontal: scale(16),
       marginTop: scale(10),
       padding: scale(14)
@@ -52,7 +52,7 @@ const styles = (props = null) =>
       ...alignment.MTxSmall
     },
     totalOrder: {
-      color: props != null ? props?.fontNewColor : '#6B7280',
+      color: props != null ? props?.fontNewColor : '#6B655C',
       marginBottom: scale(12)
     },
     termsContainer: {
@@ -77,8 +77,8 @@ const styles = (props = null) =>
     priceContainer: {
       backgroundColor: props != null ? props?.white : '#FFF',
       borderWidth: scale(2),
-      borderColor: props != null ? props?.borderColor : '#E4E1DD',
-      borderRadius: 0,
+      borderColor: props != null ? props?.borderColor : '#D8D0BE',
+      borderRadius: 10,
       marginHorizontal: scale(16),
       marginTop: scale(10),
       padding: scale(14)
@@ -95,7 +95,7 @@ const styles = (props = null) =>
       borderTopWidth: 1,
       borderLeftWidth: 1,
       borderRightWidth: 1,
-      borderColor: props !== null ? props?.customBorder : '#717171',
+      borderColor: props !== null ? props?.customBorder : '#6B655C',
       justifyContent: 'space-between'
     },
     overlay: {
@@ -103,7 +103,7 @@ const styles = (props = null) =>
     },
     handle: {
       width: 150,
-      backgroundColor: props !== null ? props?.hex : '#b0afbc'
+      backgroundColor: props !== null ? props?.hex : '#A39C8F'
     },
     floatView: {
       width: '100%',
@@ -127,7 +127,7 @@ const styles = (props = null) =>
     },
     horizontalLine2Thin: {
       height: scale(2),
-      backgroundColor: props != null ? props?.gray100 : '#F4F2EF',
+      backgroundColor: props != null ? props?.gray100 : '#F9F5E8',
       marginVertical: scale(10)
     },
     deliveryTime: {
@@ -151,17 +151,17 @@ const styles = (props = null) =>
     },
     suggestItemContainer: {
       borderWidth: 1,
-      borderColor: '#D1D5DB',
-      borderRadius: 0,
+      borderColor: '#D8D0BE',
+      borderRadius: 16,
       padding: scale(8),
       width: scale(120),
       marginTop: scale(14)
     },
     suggestItemImgContainer: {
-      backgroundColor: '#F3F4F6',
+      backgroundColor: '#F1EBDA',
       borderWidth: 1,
-      borderColor: '#E5E7EB',
-      borderRadius: 0,
+      borderColor: '#D8D0BE',
+      borderRadius: 10,
       padding: scale(4)
     },
     suggestItemName: {
@@ -173,7 +173,7 @@ const styles = (props = null) =>
     addToCart: {
       width: scale(25),
       height: scale(25),
-      borderRadius: 0,
+      borderRadius: 10,
       backgroundColor: '#000',
       justifyContent: 'center',
       alignItems: 'center'
@@ -190,7 +190,7 @@ const styles = (props = null) =>
       alignItems: 'center',
       width: scale(80),
       height: scale(30),
-      borderRadius: 0
+      borderRadius: 10
     },
     changeBtnInner: {
       display: 'flex',
@@ -204,7 +204,7 @@ const styles = (props = null) =>
       alignItems: 'center',
       flexDirection: props?.isRTL ? 'row-reverse' : 'row',
       height: scale(50),
-      borderRadius: 0
+      borderRadius: 10
     },
     buttonDisabled: {
       backgroundColor: props !== null ? props?.white : 'white',
@@ -255,20 +255,20 @@ const styles = (props = null) =>
       backgroundColor: props !== null ? props?.newheaderColor : 'transparent',
       width: '70%',
       height: scale(40),
-      borderRadius: 0,
+      borderRadius: 10,
       justifyContent: 'center',
       alignItems: 'center',
       alignSelf: 'center'
     },
     placeHolderContainer: {
-      backgroundColor: props != null ? props?.cartContainer : '#B8B8B8',
-      borderRadius: 0,
+      backgroundColor: props != null ? props?.cartContainer : '#A39C8F',
+      borderRadius: 16,
       elevation: 3,
       marginBottom: 12,
       padding: 12
     },
     placeHolderFadeColor: {
-      backgroundColor: props != null ? props?.gray : '#B8B8B8'
+      backgroundColor: props != null ? props?.gray : '#A39C8F'
     },
     height100: {
       height: 100
@@ -298,23 +298,23 @@ const styles = (props = null) =>
       // gap:scale(8),
     },
     labelButton: {
-      borderRadius: 0,
+      borderRadius: 10,
       width: '23%',
       borderWidth: scale(2),
-      borderColor: props !== null ? props?.borderColor : '#E4E1DD',
+      borderColor: props !== null ? props?.borderColor : '#D8D0BE',
       backgroundColor: props !== null ? props?.white : '#FFF',
       justifyContent: 'center',
       alignItems: 'center',
       height: scale(42)
     },
     activeLabel: {
-      borderRadius: 0,
-      backgroundColor: props !== null ? props?.black : '#0A0A0A',
+      borderRadius: 10,
+      backgroundColor: props !== null ? props?.black : '#1D1B19',
       width: '23%',
       justifyContent: 'center',
       alignItems: 'center',
       borderWidth: scale(2),
-      borderColor: props !== null ? props?.black : '#0A0A0A',
+      borderColor: props !== null ? props?.black : '#1D1B19',
       height: scale(42)
     },
     customTipRow: {
@@ -335,7 +335,7 @@ const styles = (props = null) =>
       backgroundColor: props !== null ? props?.main : 'transparent'
     },
     headerContainer: {
-      backgroundColor: props !== null ? props?.themeBackground : '#6FCF97'
+      backgroundColor: props !== null ? props?.themeBackground : '#2B9E96'
     },
     mapView: {
       height: scale(119)
@@ -381,9 +381,9 @@ const styles = (props = null) =>
     cartInnerContainer: {
       marginTop: 4,
       padding: 6,
-      backgroundColor: props != null ? props?.black : '#B8B8B8',
+      backgroundColor: props != null ? props?.black : '#A39C8F',
       width: '50%',
-      borderRadius: 0
+      borderRadius: 10
     },
     couponContainer: {
       flexDirection: props?.isRTL ? 'row-reverse' : 'row',
@@ -405,8 +405,8 @@ const styles = (props = null) =>
       alignItems: 'center'
     },
     changeAddressBtn: {
-      borderRadius: 0,
-      backgroundColor: props != null ? props?.main : '#B8B8B8',
+      borderRadius: 10,
+      backgroundColor: props != null ? props?.main : '#A39C8F',
       width: '40%',
       justifyContent: 'center',
       alignItems: 'center',
@@ -445,9 +445,9 @@ const styles = (props = null) =>
     modalInput: {
       height: scale(40),
       borderWidth: 1,
-      borderColor: props != null ? props?.verticalLine : '#B8B8B8',
+      borderColor: props != null ? props?.verticalLine : '#A39C8F',
       padding: 10,
-      borderRadius: 0,
+      borderRadius: 10,
       color: props !== null ? props?.newFontcolor : '#f9f9f9',
       textAlign: props?.isRTL ? 'right' : 'left'
     },
@@ -459,10 +459,10 @@ const styles = (props = null) =>
       padding: scale(2)
     },
     icon: {
-      backgroundColor: props != null ? props?.iconBackground : '#E5E7EB',
+      backgroundColor: props != null ? props?.iconBackground : '#D8D0BE',
       width: scale(24),
       height: scale(24),
-      borderRadius: 0,
+      borderRadius: 10,
       justifyContent: 'center',
       alignItems: 'center',
     },
@@ -472,9 +472,9 @@ const styles = (props = null) =>
       alignItems: 'center',
       flexDirection: props?.isRTL ? 'row-reverse' : 'row',
       height: scale(40),
-      borderRadius: 0,
+      borderRadius: 10,
       borderWidth: 1,
-      borderColor: props !== null ? props?.iconColor : '#717171',
+      borderColor: props !== null ? props?.iconColor : '#6B655C',
       width: '70%',
       alignSelf: 'center'
     }

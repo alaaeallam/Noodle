@@ -23,7 +23,13 @@ const styles = (props = null) =>
     // GIF Container
     gifContainer: {
       flex: 1,
-      width: '100%'
+      width: '100%',
+      backgroundColor: props?.deepTurquoise ?? '#006B64'
+    },
+    heroLogo: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center'
     },
     gifImage: {
       width: '100%',
@@ -79,7 +85,8 @@ const styles = (props = null) =>
 
     safeAreaViewStyles: {
       flex: 1,
-      backgroundColor: props !== null ? props?.themeBackground : '#FFF',
+      // top inset sits above the deep-turquoise hero
+      backgroundColor: props?.deepTurquoise ?? '#006B64',
     }
   })
 

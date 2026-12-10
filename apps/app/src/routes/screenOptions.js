@@ -8,6 +8,7 @@ import { StyleSheet } from 'react-native'
 import { textStyles } from '../utils/textStyles'
 import { scale } from '../utils/scaling'
 import { useTranslation } from 'react-i18next'
+import { fontStyles } from '../utils/fontStyles'
 
 const screenOptions = props => {
   const { t } = useTranslation()
@@ -19,7 +20,7 @@ const screenOptions = props => {
       borderBottomColor: props.lineColor,
       borderBottomWidth: StyleSheet.hairlineWidth
     },
-    headerTitleStyle: {
+    headerTitleStyle: { fontFamily: fontStyles.title,
       color: props.textColor,
       ...textStyles.Bolder,
       ...textStyles.B700,

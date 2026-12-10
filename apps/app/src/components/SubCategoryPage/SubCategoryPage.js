@@ -1179,7 +1179,6 @@ const CategoryPage = ({ route, navigation }) => {
             <TextDefault
               style={callStyles().buttonText}
               textColor={currentTheme.buttonTextPink}
-              uppercase
               center
               bolder
               small
@@ -1213,7 +1212,7 @@ const styles = StyleSheet.create({
     marginBottom: 30,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 8,
   },

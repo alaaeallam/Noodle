@@ -84,7 +84,7 @@ const styles = (props = null) =>
       position: 'relative'
     },
     placeHolderContainer: {
-      backgroundColor: props != null ? props?.cartContainer : '#B8B8B8',
+      backgroundColor: props != null ? props?.cartContainer : '#A39C8F',
       borderRadius: scale(3),
       elevation: scale(3),
       marginBottom: scale(12),
@@ -94,7 +94,7 @@ const styles = (props = null) =>
       height: scale(200)
     },
     placeHolderFadeColor: {
-      backgroundColor: props != null ? props?.fontSecondColor : '#B8B8B8'
+      backgroundColor: props != null ? props?.fontSecondColor : '#A39C8F'
     },
     emptyViewContainer: {
       width: '100%',

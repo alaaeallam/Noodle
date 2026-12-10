@@ -13,7 +13,7 @@ const styles = (props = null) =>
     mainContainer: {
       backgroundColor: props !== null ? props?.themeBackground : 'transparent',
       paddingBottom: scale(8),
-      borderRadius: 0,
+      borderRadius: 10,
       gap: 8,
       ...alignment.PLmedium,
       ...alignment.PRmedium,
@@ -26,14 +26,14 @@ const styles = (props = null) =>
       margin: scale(10),
       paddingHorizontal: scale(50),
       paddingVertical: scale(15),
-      backgroundColor: props !== null ? props?.main : '#6FCF97',
+      backgroundColor: props !== null ? props?.main : '#2B9E96',
       justifyContent: 'center',
       alignItems: 'center',
-      borderRadius: 0
+      borderRadius: 10
     },
     backButton: {
       backgroundColor: theme.Pink.white,
-      borderRadius: 0,
+      borderRadius: 10,
       marginLeft: scale(10),
       width: scale(55),
       alignItems: 'center'

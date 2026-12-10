@@ -147,7 +147,7 @@ const styles = (props = null) =>
       flexDirection: props?.isRTL ? 'row-reverse' : 'row',
       justifyContent: 'space-evenly',
       alignSelf: 'center',
-      backgroundColor: props != null ? props.cardBackground : '#181818',
+      backgroundColor: props != null ? props.cardBackground : '#1D1B19',
       borderRadius: 10,
       padding: 10,
       marginBottom: 10,
@@ -187,7 +187,7 @@ const styles = (props = null) =>
     line: {
       flex: 1,
       height: 1,
-      backgroundColor: props !== null ? props.color6 : '#9B9A9A',
+      backgroundColor: props !== null ? props.color6 : '#A39C8F',
       marginTop: scale(10)
     }
   })

@@ -24,6 +24,7 @@ import { escapeRegExp } from '../../utils/regex'
 
 import useNetworkStatus from '../../utils/useNetworkStatus'
 import ErrorView from '../../components/ErrorView/ErrorView'
+import { fontStyles } from '../../utils/fontStyles'
 
 const RESTAURANTS_WITH_MENU = gql`
   ${restaurantListWithMenu}
@@ -91,7 +92,7 @@ const SearchScreen = () => {
       title: t('searchTitle'),
       headerTitleAlign: 'center',
       headerRight: null,
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         fontWeight: 'bold'
       },

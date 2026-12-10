@@ -17,7 +17,7 @@ const styles = (props = null) =>
         width: 0,
         height: -verticalScale(2)
       },
-      shadowOpacity: 0.8,
+      shadowOpacity: 0.1,
       shadowRadius: verticalScale(2),
       elevation: 10,
       backgroundColor: props !== null ? props?.themeBackground : '#B5482E',

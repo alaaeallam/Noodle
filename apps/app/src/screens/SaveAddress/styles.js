@@ -49,18 +49,18 @@ const styles = (props = null) =>
     },
     locationContainer: {
       borderWidth: 1,
-      borderColor: props !== null ? props?.customBorder : '#D1D5DB',
+      borderColor: props !== null ? props?.customBorder : '#D8D0BE',
       borderRadius: scale(10),
       ...alignment.MTmedium,
       ...alignment.MBmedium,
-      backgroundColor: props !== null ? props?.cardBackground : '#D1D5DB',
+      backgroundColor: props !== null ? props?.cardBackground : '#D8D0BE',
     },
     locationRow: {
       flex: 1,
       flexDirection: props?.isRTL ? 'row-reverse' : 'row',
       justifyContent: 'center',
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: props !== null ? props?.verticalLine : '#D1D5DB'
+      borderBottomColor: props !== null ? props?.verticalLine : '#D8D0BE'
     },
     lastLocationRow: {
       flex: 1,

@@ -111,7 +111,7 @@ const styles = (props = null) =>
       position: 'relative'
     },
     placeHolderContainer: {
-      backgroundColor: props != null ? props?.cartContainer : '#B8B8B8',
+      backgroundColor: props != null ? props?.cartContainer : '#A39C8F',
       borderRadius: scale(3),
       elevation: scale(3),
       marginBottom: scale(12),
@@ -121,7 +121,7 @@ const styles = (props = null) =>
       height: scale(200)
     },
     placeHolderFadeColor: {
-      backgroundColor: props != null ? props?.gray : '#B8B8B8'
+      backgroundColor: props != null ? props?.gray : '#A39C8F'
     },
     emptyViewContainer: {
       flex: 1,
@@ -163,7 +163,7 @@ const styles = (props = null) =>
       paddingLeft: scale(38)
     },
     collectionCard: {
-      backgroundColor: props !== null ? props?.cardBackground : '#181818',
+      backgroundColor: props !== null ? props?.cardBackground : '#1D1B19',
       height: 135,
       width: 100,
       borderRadius: 8,
@@ -191,7 +191,7 @@ const styles = (props = null) =>
       
     },
     seeAllBtn: {
-      backgroundColor: props != null ? props?.newButtonBackground : '#F3FFEE',
+      backgroundColor: props != null ? props?.newButtonBackground : '#DDEEEA',
       borderRadius: 4,
       paddingTop: 8,
       paddingBottom: 8,

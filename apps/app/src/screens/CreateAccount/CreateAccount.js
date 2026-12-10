@@ -5,6 +5,7 @@ import FdGoogleBtn from '../../ui/FdSocialBtn/FdGoogleBtn/FdGoogleBtn'
 import FdEmailBtn from '../../ui/FdSocialBtn/FdEmailBtn/FdEmailBtn'
 import Spinner from '../../components/Spinner/Spinner'
 import * as AppleAuthentication from 'expo-apple-authentication'
+import { BrandLogo, EgyptianDivider } from '../../components/Brand'
 import TextDefault from '../../components/Text/TextDefault/TextDefault'
 import { useCreateAccount } from './useCreateAccount'
 import { useTranslation } from 'react-i18next'
@@ -57,7 +58,7 @@ const CreateAccount = (props) => {
           styles().appleBtn,
           {
             backgroundColor: themeContext.ThemeValue === 'Dark' ? '#FFFFFF' : '#000000',
-            borderRadius: scale(20),
+            borderRadius: 10,
             alignItems: 'center',
             justifyContent: 'center',
             paddingVertical: scale(12)
@@ -136,16 +137,19 @@ const CreateAccount = (props) => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles(currentTheme).safeAreaViewStyles}>
-      <StatusBar backgroundColor='transparent' translucent barStyle={themeContext.ThemeValue === 'Dark' ? 'light-content' : 'dark-content'} />
+      <StatusBar backgroundColor='transparent' translucent barStyle='light-content' />
 
       <View style={styles().mainContainer}>
-        {/* GIF Section */}
-        <View style={styles().gifContainer}>
-          <Image source={require('../../assets/gifs/login.gif')} style={styles().gifImage} resizeMode='cover' />
+        {/* Brand hero: reversed cream logo on deep turquoise (brand guide, logo rules) */}
+        <View style={styles(currentTheme).gifContainer}>
+          <View style={styles().heroLogo}>
+            <BrandLogo variant='light' size={scale(170)} />
+          </View>
+          <EgyptianDivider height={scale(14)} />
         </View>
 
         {/* Content Section */}
-        <View styl>
+        <View style={{ backgroundColor: currentTheme.themeBackground }}>
           {/* Welcome Text */}
           <View style={styles().welcomeSection}>
             <TextDefault H1 bolder center textColor={currentTheme.newFontcolor} style={styles(currentTheme).mainTitle}>

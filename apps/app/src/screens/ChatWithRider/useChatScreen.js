@@ -58,11 +58,11 @@ export const useChatScreen = ({ route }) => {
   const [messages, setMessages] = useState([])
   const [inputMessage, setInputMessage] = useState(null)
   const [image, setImage] = useState([])
-  // Header/chrome for this screen is always the BTB black bar, regardless
+  // Header/chrome for this screen is always the deep-turquoise brand bar, regardless
   // of system light/dark mode, so the status bar text is always light.
   useFocusEffect(() => {
     if (Platform.OS === 'android') {
-      StatusBar.setBackgroundColor('#0A0A0A')
+      StatusBar.setBackgroundColor('#006B64')
     }
     StatusBar.setBarStyle('light-content')
   })

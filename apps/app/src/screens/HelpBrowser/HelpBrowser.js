@@ -33,9 +33,8 @@ function HelpBrowser(props) {
         paddingRight: scale(25),
         height: '75%',
         borderRadius: scale(10),
-        backgroundColor: currentTheme.black,
-        borderWidth: 1,
-        borderColor: 'white'
+        backgroundColor: currentTheme.deepTurquoise,
+        borderWidth: 0
       },
       headerStyle: {
         backgroundColor: currentTheme.themeBackground

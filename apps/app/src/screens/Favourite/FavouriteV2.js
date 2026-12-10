@@ -141,8 +141,7 @@ function Favourite() {
               textColor={currentTheme.black}
               bolder
               B700
-              center
-              uppercase>
+              center>
               {t('emptyFavBtn')}
             </TextDefault>
           </TouchableOpacity>

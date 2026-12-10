@@ -20,6 +20,7 @@ import { scale } from '../../utils/scaling'
 import navigationService from '../../routes/navigationService'
 import useNetworkStatus from '../../utils/useNetworkStatus'
 import ErrorView from '../../components/ErrorView/ErrorView'
+import { fontStyles } from '../../utils/fontStyles'
 
 const CHATWOOT_BASE_URL = 'https://support.alaaeallam.com'
 const CHATWOOT_WEBSITE_TOKEN = 'wuG13WcpAa87r5EWziNZ4Fzu'
@@ -71,7 +72,7 @@ function SupportChat(props) {
       headerTitle: isAr ? 'خدمة العملاء المباشرة' : 'Live Support',
       headerTitleAlign: 'center',
       headerRight: null,
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         fontWeight: 'bold'
       },

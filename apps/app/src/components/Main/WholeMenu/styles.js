@@ -31,11 +31,12 @@ const styles = (props = null) =>
       minWidth: 0
     },
     addBtn: {
-      width: scale(34),
-      height: scale(34),
+      width: scale(40),
+      height: scale(40),
+      borderRadius: 10,
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: props?.black || '#1D1B19'
+      backgroundColor: props?.deepTurquoise || '#006B64'
     }
   })
 

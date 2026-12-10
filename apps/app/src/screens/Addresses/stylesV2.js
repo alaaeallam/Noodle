@@ -48,7 +48,7 @@ const styles = (props = null) =>
         width: scale(2),
         height: verticalScale(6)
       },
-      shadowOpacity: 0.6,
+      shadowOpacity: 0.1,
       shadowRadius: verticalScale(5)
     },
     addButton: {

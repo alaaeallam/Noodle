@@ -15,7 +15,7 @@ function TitleComponent(props) {
     <View style={styles(currentTheme).mainContainer}>
       <View style={styles().left}>
         <View style={styles(currentTheme).labelRow}>
-          <TextDefault numberOfLines={1} uppercase bolder small textColor={currentTheme.black} isRTL>
+          <TextDefault numberOfLines={1} bolder small textColor={currentTheme.black} isRTL>
             {props?.title}
           </TextDefault>
           {!props?.required && !!props?.status && (
@@ -30,7 +30,7 @@ function TitleComponent(props) {
       </View>
       {props?.required && !!props?.status && (
         <View style={styles(currentTheme).badge}>
-          <TextDefault uppercase bolder textColor={currentTheme.white} style={styles().badgeText}>
+          <TextDefault bolder textColor={currentTheme.white} style={styles().badgeText}>
             {props?.status}
           </TextDefault>
         </View>

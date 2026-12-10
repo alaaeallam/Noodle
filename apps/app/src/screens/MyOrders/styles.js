@@ -42,7 +42,7 @@ const styles = (props = null) =>
     emptyButton: {
       width: '85%',
       height: scale(54),
-      backgroundColor: props !== null ? props?.primary : '#FF1D02',
+      backgroundColor: props !== null ? props?.primary : '#006B64',
       justifyContent: 'center',
       alignItems: 'center',
       alignSelf: 'center'
@@ -57,7 +57,7 @@ const styles = (props = null) =>
         width: 0,
         height: verticalScale(1)
       },
-      shadowOpacity: 0.5,
+      shadowOpacity: 0.1,
       shadowRadius: verticalScale(1),
       flexDirection: 'row',
       justifyContent: 'space-between',

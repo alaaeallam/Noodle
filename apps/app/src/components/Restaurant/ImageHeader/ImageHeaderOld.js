@@ -278,7 +278,6 @@ function ImageTextCenterHeader(props, ref) {
                         : currentTheme.fontMainColor
                     }
                     center
-                    uppercase
                     small
                   >
                     {item.title}

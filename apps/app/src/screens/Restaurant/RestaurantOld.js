@@ -441,12 +441,12 @@ function Restaurant(props) {
             renderSectionHeader={({ section: { title } }) => {
               return (
                 <View style={{ backgroundColor: '#fff' }}>
-                  <TextDefault style={styles(currentTheme).sectionHeaderText} textColor='#111827' bolder>
+                  <TextDefault style={styles(currentTheme).sectionHeaderText} textColor='#1D1B19' bolder>
                     {title}
                   </TextDefault>
                   <Text
                     style={{
-                      color: '#4B5563',
+                      color: '#45403A',
                       ...alignment.PLlarge,
                       fontSize: scale(12),
                       fontWeight: '400',
@@ -540,7 +540,7 @@ function Restaurant(props) {
                     <Animated.Text style={[styles(currentTheme).buttonTextLeft, { fontSize: fontChange }]}>{cartCount}</Animated.Text>
                   </Animated.View>
                 </View>
-                <TextDefault style={styles().buttonText} textColor={currentTheme.buttonTextPink} uppercase center bolder small>
+                <TextDefault style={styles().buttonText} textColor={currentTheme.buttonTextPink} center bolder small>
                   {t('viewCart')}
                 </TextDefault>
                 <View style={styles().buttonTextRight} />

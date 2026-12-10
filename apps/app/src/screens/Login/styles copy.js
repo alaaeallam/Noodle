@@ -59,7 +59,7 @@ const styles = (props = null) =>
       borderRadius: scale(10),
       backgroundColor: props !== null ? props?.white : '#fff',
       padding: scale(14),
-      shadowColor: props !== null ? props?.fontSecondColor : '#545454',
+      shadowColor: props !== null ? props?.fontSecondColor : '#45403A',
       shadowOffset: {
         width: scale(0),
         height: scale(2)
@@ -70,8 +70,8 @@ const styles = (props = null) =>
       ...alignment.MTlarge
     },
     errorInput: {
-      backgroundColor: props !== null ? props?.errorInputBack : '#F7E7E5',
-      borderColor: props !== null ? props?.errorInputBorder : '#DB4A39'
+      backgroundColor: props !== null ? props?.errorInputBack : '#F6E7E2',
+      borderColor: props !== null ? props?.errorInputBorder : '#B5482E'
     },
     error: {
       ...alignment.MTxSmall

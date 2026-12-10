@@ -168,7 +168,7 @@ const ChatScreen = ({ navigation, route }) => {
         placeholder={t('replyRider')}
         textInputProps={{
           style: styles().composer,
-          placeholderTextColor: '#8A8A8A'
+          placeholderTextColor: '#6B655C'
         }}
         renderInputToolbar={renderInputToolbar}
         text={inputMessage ?? ''}

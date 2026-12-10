@@ -33,6 +33,7 @@ import { languageTypes } from '../../components/LanguageModalize/LanguageModal'
 
 import useNetworkStatus from '../../utils/useNetworkStatus'
 import ErrorView from '../../components/ErrorView/ErrorView'
+import { fontStyles } from '../../utils/fontStyles'
 
 const PUSH_TOKEN = gql`
   ${pushToken}
@@ -105,7 +106,7 @@ function Account(props) {
       title: t('Account'),
       headerRight: null,
       headerTitleAlign: 'center',
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         fontWeight: 'bold'
       },

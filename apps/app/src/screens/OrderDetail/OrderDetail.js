@@ -40,6 +40,7 @@ const { height: HEIGHT, width: WIDTH } = Dimensions.get('screen')
 
 import useNetworkStatus from '../../utils/useNetworkStatus'
 import ErrorView from '../../components/ErrorView/ErrorView'
+import { fontStyles } from '../../utils/fontStyles'
 
 const CANCEL_ORDER = gql`
   ${cancelOrderMutation}
@@ -108,7 +109,7 @@ function OrderDetail(props) {
           orderNo: order?.orderId
         }),
       headerTitle: `${order ? order?.deliveryAddress?.deliveryAddress?.substr(0, 15) : ''}...`,
-      headerTitleStyle: { color: currentTheme.newFontcolor },
+      headerTitleStyle: { fontFamily: fontStyles.title, color: currentTheme.newFontcolor },
       headerStyle: { backgroundColor: currentTheme.newheaderBG }
     })
   }, [orders, order?.orderId])
@@ -260,7 +261,7 @@ function OrderDetail(props) {
             }}
           >
             <View style={{ flex: 1, paddingRight: scale(10) }}>
-              <TextDefault textColor='#1E1B4B' bolder small>
+              <TextDefault textColor='#1D1B19' bolder small>
                 Delivery Handover OTP
               </TextDefault>
               <TextDefault textColor='#4338CA' small>
@@ -277,7 +278,7 @@ function OrderDetail(props) {
                 paddingVertical: scale(6)
               }}
             >
-              <TextDefault textColor='#1E1B4B' H4 bolder>
+              <TextDefault textColor='#1D1B19' H4 bolder>
                 {order.proofOfDelivery.otpCode}
               </TextDefault>
             </View>

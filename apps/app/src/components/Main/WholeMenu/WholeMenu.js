@@ -1,6 +1,7 @@
 import React, { useContext } from 'react'
 import { View, TouchableOpacity } from 'react-native'
 import { useTranslation } from 'react-i18next'
+import { Feather } from '@expo/vector-icons'
 import TextDefault from '../../Text/TextDefault/TextDefault'
 import ConfigurationContext from '../../../context/Configuration'
 import { fontStyles } from '../../../utils/fontStyles'
@@ -18,7 +19,7 @@ function WholeMenu({ currentTheme, items, onPressItem }) {
         <TextDefault H3 bolder textColor={currentTheme.black}>
           {t('theWholeMenu')}
         </TextDefault>
-        <TextDefault uppercase bolder small textColor={currentTheme.fontSecondColor}>
+        <TextDefault bolder small textColor={currentTheme.fontSecondColor}>
           01 — {String(items.length).padStart(2, '0')}
         </TextDefault>
       </View>
@@ -27,11 +28,11 @@ function WholeMenu({ currentTheme, items, onPressItem }) {
         const price = variation?.discounted || variation?.price
         return (
           <TouchableOpacity key={item._id} activeOpacity={0.7} style={styles(currentTheme).row} onPress={() => onPressItem(item)}>
-            <TextDefault bolder textColor={currentTheme.primary} style={[styles().index, { fontFamily: fontStyles.Anton }]}>
+            <TextDefault bolder textColor={currentTheme.primary} style={[styles().index, { fontFamily: fontStyles.title }]}>
               {String(index + 1).padStart(2, '0')}
             </TextDefault>
             <View style={styles(currentTheme).details}>
-              <TextDefault uppercase numberOfLines={1} textColor={currentTheme.black} style={{ fontFamily: fontStyles.Anton, fontSize: 19 }}>
+              <TextDefault numberOfLines={1} textColor={currentTheme.black} style={{ fontFamily: fontStyles.title, fontSize: 16 }}>
                 {item.title}
               </TextDefault>
               {!!item.description && (
@@ -44,10 +45,8 @@ function WholeMenu({ currentTheme, items, onPressItem }) {
               {configuration?.currencySymbol}{' '}
               {price}
             </TextDefault>
-            <TouchableOpacity activeOpacity={0.7} style={styles(currentTheme).addBtn} onPress={() => onPressItem(item)}>
-              <TextDefault bolder textColor={currentTheme.white} style={{ fontFamily: fontStyles.Anton, fontSize: 18 }}>
-                +
-              </TextDefault>
+            <TouchableOpacity activeOpacity={0.7} style={styles(currentTheme).addBtn} onPress={() => onPressItem(item)} accessibilityRole='button' accessibilityLabel={item?.title}>
+              <Feather name='plus' size={20} color={currentTheme.white} />
             </TouchableOpacity>
           </TouchableOpacity>
         )

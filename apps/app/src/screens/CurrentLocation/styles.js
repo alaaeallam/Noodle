@@ -46,7 +46,7 @@ const styles = (props = null) =>
       ...alignment.MTlarge
     },
     descriptionEmpty: {
-      color: props != null ? props?.secondaryText : '#4B5563',
+      color: props != null ? props?.secondaryText : '#45403A',
       lineHeight: scale(18),
       marginLeft: scale(50),
       marginRight: scale(50),
@@ -61,7 +61,7 @@ const styles = (props = null) =>
       justifyContent: 'space-evenly',
       alignItems: 'center',
       alignSelf: 'center',
-      borderRadius: 0
+      borderRadius: 10
     },
     linkButton: {
       display: 'flex',
@@ -72,7 +72,7 @@ const styles = (props = null) =>
       justifyContent: 'space-evenly',
       alignItems: 'center',
       alignSelf: 'center',
-      borderRadius: 0,
+      borderRadius: 10,
       borderWidth: scale(1),
       borderColor: props !== null ? props?.newIconColor : 'transparent',
       ...alignment.Mmedium

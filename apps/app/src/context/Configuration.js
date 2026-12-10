@@ -2,7 +2,9 @@ import React from 'react'
 import { useQuery } from '@apollo/client'
 import gql from 'graphql-tag'
 
+import { useTranslation } from 'react-i18next'
 import { getConfiguration } from '../apollo/queries'
+import { displayCurrencySymbol } from '../utils/formatPrice'
 
 const GETCONFIGURATION = gql`
   ${getConfiguration}
@@ -29,9 +31,23 @@ export const ConfigurationProvider = props => {
           iOSClientID:IOS_CLIENT_ID
         }
       : data?.configuration
-  
+
+  // Localise the currency symbol for display (EGP ↔ ج.م). Every price in the
+  // app renders `configuration.currencySymbol`, so this one spot gives
+  // consistent EGP formatting everywhere. Display-only: `currency` (the code
+  // used by payment logic) is passed through untouched.
+  const { i18n } = useTranslation()
+  const localizedConfiguration = React.useMemo(
+    () => ({
+      ...configuration,
+      currencySymbol: displayCurrencySymbol(configuration?.currency, configuration?.currencySymbol)
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [configuration, i18n?.language]
+  )
+
   return (
-    <ConfigurationContext.Provider value={configuration}>
+    <ConfigurationContext.Provider value={localizedConfiguration}>
       {props?.children}
     </ConfigurationContext.Provider>
   )

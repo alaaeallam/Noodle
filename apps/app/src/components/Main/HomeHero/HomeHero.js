@@ -25,10 +25,10 @@ function HomeHero({ currentTheme, address, onPressAddress, cartCount, onPressCar
       <View style={styles(currentTheme).content}>
         <View style={styles(currentTheme).topRow}>
           <TouchableOpacity activeOpacity={0.7} style={styles(currentTheme).addressPill} onPress={onPressAddress}>
-            <TextDefault uppercase bolder small style={styles(currentTheme).addressToLabel}>
+            <TextDefault bolder small style={styles(currentTheme).addressToLabel}>
               {t('to')}
             </TextDefault>
-            <TextDefault uppercase bolder small numberOfLines={1} textColor={currentTheme.white} style={styles().addressText}>
+            <TextDefault bolder small numberOfLines={1} textColor={currentTheme.white} style={styles().addressText}>
               {address}
             </TextDefault>
             <Feather name='chevron-down' size={scale(14)} color={currentTheme.white} />
@@ -50,10 +50,10 @@ function HomeHero({ currentTheme, address, onPressAddress, cartCount, onPressCar
 
         {featuredItem && (
           <View style={styles(currentTheme).bottomContent}>
-            <TextDefault uppercase bolder small textColor={currentTheme.white} style={{ letterSpacing: 1 }}>
+            <TextDefault bolder small textColor={currentTheme.white}>
               {t('todaysDrop')}{storeName ? ` · ${storeName}` : ''}
             </TextDefault>
-            <TextDefault numberOfLines={2} textColor={currentTheme.white} style={{ fontFamily: fontStyles.Anton, fontSize: scale(30), lineHeight: scale(34), textTransform: 'uppercase' }}>
+            <TextDefault numberOfLines={2} textColor={currentTheme.white} style={{ fontFamily: fontStyles.hero, fontSize: scale(24), lineHeight: scale(30) }}>
               {featuredItem.title}
             </TextDefault>
             <View style={styles(currentTheme).priceRow}>
@@ -62,7 +62,7 @@ function HomeHero({ currentTheme, address, onPressAddress, cartCount, onPressCar
                 {price}
               </TextDefault>
               <TouchableOpacity activeOpacity={0.7} style={styles(currentTheme).addToBagBtn} onPress={() => onPressAddToBag(featuredItem)}>
-                <TextDefault uppercase bolder textColor={currentTheme.white} style={{ fontFamily: fontStyles.Anton }}>
+                <TextDefault bolder textColor={currentTheme.white} style={{ fontFamily: fontStyles.Anton }}>
                   {t('addToBag')}
                 </TextDefault>
               </TouchableOpacity>

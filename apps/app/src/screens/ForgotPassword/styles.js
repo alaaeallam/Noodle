@@ -50,12 +50,12 @@ const styles = (props = null) =>
       backgroundColor: props !== null ? props?.themeBackground : 'white',
       padding: scale(12),
       color: props !==null ? props?.newFontcolor : 'red',
-      shadowColor: props !== null ? props?.fontSecondColor : '#545454',
+      shadowColor: props !== null ? props?.fontSecondColor : '#45403A',
       textAlign: props?.isRTL ? 'right' : 'left'
     },
     errorInput: {
-      backgroundColor: props !== null ? props?.errorInputBack : '#F7E7E5',
-      borderColor: props !== null ? props?.errorInputBorder : '#DB4A39'
+      backgroundColor: props !== null ? props?.errorInputBack : '#F6E7E2',
+      borderColor: props !== null ? props?.errorInputBorder : '#B5482E'
     },
     error: {
       ...alignment.MTxSmall
@@ -63,7 +63,7 @@ const styles = (props = null) =>
     btn: {
       width: '100%',
       alignItems: 'center',
-      backgroundColor: props !== null ? props?.main : '#F7E7E5',
+      backgroundColor: props !== null ? props?.main : '#F6E7E2',
       alignSelf: 'center',
       padding: 15,
       borderRadius: 40,

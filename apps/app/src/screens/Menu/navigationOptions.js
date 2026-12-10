@@ -6,6 +6,7 @@ import FiltersIcon from '../../assets/SVG/filter'
 import MapIcon from '../../assets/SVG/map'
 import { TouchableOpacity, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
+import { fontStyles } from '../../utils/fontStyles'
 
 const navigationOptions = (props) => ({
   headerStyle: {
@@ -13,7 +14,7 @@ const navigationOptions = (props) => ({
     shadowRadius: 0,
     backgroundColor: props?.headerMenuBackground
   },
-  headerTitleStyle: {
+  headerTitleStyle: { fontFamily: fontStyles.title,
     color: props?.fontMainColor,
     ...alignment.PTlarge
   },

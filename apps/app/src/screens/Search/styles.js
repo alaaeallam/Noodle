@@ -20,11 +20,11 @@ const styles = (props = null) =>
       ...alignment.PxSmall
     },
     tagItem: {
-      backgroundColor: props !== null ? props?.main : '#FF1D02',
+      backgroundColor: props !== null ? props?.main : '#006B64',
       margin: scale(5),
       paddingVertical: scale(10),
       paddingHorizontal: scale(15),
-      borderRadius: 0
+      borderRadius: 999
     },
     emptyViewContainer:{
       flex: 1,
@@ -33,16 +33,16 @@ const styles = (props = null) =>
     },
     emptyViewBox: {
       backgroundColor: props != null ? props?.newBackground : '#f0f0f0',
-      borderRadius: 0,
+      borderRadius: 16,
       width: '85%',
       height: verticalScale(130),
       justifyContent: 'center',
       alignItems: 'center',
       padding: scale(15),
       marginTop: scale(30),
-      borderColor: props !== null ? props?.gray200 : '#E5E7EB',
+      borderColor: props !== null ? props?.gray200 : '#D8D0BE',
       borderWidth:scale(1),
-      borderRadius: 0
+      borderRadius: 16
     },
     searchList: {
       marginBottom: 70,
@@ -61,7 +61,7 @@ const styles = (props = null) =>
     line: {
       flex: 1,
       height: 1,
-      backgroundColor: props !== null ? props?.color6 : '#9B9A9A',
+      backgroundColor: props !== null ? props?.color6 : '#A39C8F',
       paddingTop: scale(1)
     },
     recentListBtn: {

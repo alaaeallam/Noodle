@@ -51,7 +51,7 @@ const Banner = ({ banners }) => {
           <TouchableOpacity activeOpacity={0.85} style={[styles(currentTheme).banner, { width: width - 32 }]} onPress={() => onPressBanner(item)}>
             <View style={styles().textCol}>
               {!!item?.description && (
-                <TextDefault uppercase bolder small textColor='rgba(255,255,255,0.85)' style={styles().eyebrow}>
+                <TextDefault bolder small textColor='rgba(255,255,255,0.85)' style={styles().eyebrow}>
                   {item.description}
                 </TextDefault>
               )}
@@ -59,7 +59,7 @@ const Banner = ({ banners }) => {
                 {item?.title}
               </TextDefault>
               <View style={styles(currentTheme).cta}>
-                <TextDefault uppercase bolder small textColor={currentTheme.white}>
+                <TextDefault bolder small textColor={currentTheme.white}>
                   {t('shopNow')}
                 </TextDefault>
               </View>

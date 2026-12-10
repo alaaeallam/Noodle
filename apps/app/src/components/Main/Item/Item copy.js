@@ -109,8 +109,7 @@ function Item(props) {
                     textColor={currentTheme.fontWhite}
                     numberOfLines={1}
                     small
-                    bold
-                    uppercase>
+                    bold>
                     {t('Closed')}
                   </TextDefault>
                 </View>

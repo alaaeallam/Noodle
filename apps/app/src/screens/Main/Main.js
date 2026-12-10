@@ -227,7 +227,7 @@ function Main(props) {
                 <View style={styles().mL5p} />
                 <TextDefault
                   textColor={currentTheme.black}
-                  style={{ fontFamily: fontStyles.Anton, fontSize: scale(15), letterSpacing: 0.4, textTransform: 'uppercase' }}
+                  style={{ fontFamily: fontStyles.Anton, fontSize: scale(15) }}
                 >
                   {t('currentLocation')}
                 </TextDefault>
@@ -265,7 +265,7 @@ function Main(props) {
             <View style={styles().mL5p} textColor={currentTheme.black} />
             <TextDefault
               textColor={currentTheme.black}
-              style={{ fontFamily: fontStyles.Anton, fontSize: scale(15), letterSpacing: 0.4, textTransform: 'uppercase' }}
+              style={{ fontFamily: fontStyles.Anton, fontSize: scale(15) }}
             >
               {t('addAddress')}
             </TextDefault>

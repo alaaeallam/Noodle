@@ -35,10 +35,10 @@ function FeaturedBanner({ currentTheme, storeName, featuredItems, onPressAddToBa
             <View style={styles(currentTheme).overlay} />
             <View style={styles(currentTheme).content}>
               <View style={styles(currentTheme).bottomContent}>
-                <TextDefault uppercase bolder small textColor={currentTheme.white} style={{ letterSpacing: 1 }}>
+                <TextDefault bolder small textColor={currentTheme.white}>
                   {t('todaysDrop')}{storeName ? ` · ${storeName}` : ''}
                 </TextDefault>
-                <TextDefault numberOfLines={2} textColor={currentTheme.white} style={{ fontFamily: fontStyles.Anton, fontSize: scale(30), lineHeight: scale(34), textTransform: 'uppercase' }}>
+                <TextDefault numberOfLines={2} textColor={currentTheme.white} style={{ fontFamily: fontStyles.hero, fontSize: scale(24), lineHeight: scale(30) }}>
                   {item.title}
                 </TextDefault>
                 <View style={styles(currentTheme).priceRow}>
@@ -47,7 +47,7 @@ function FeaturedBanner({ currentTheme, storeName, featuredItems, onPressAddToBa
                     {price}
                   </TextDefault>
                   <TouchableOpacity activeOpacity={0.7} style={styles(currentTheme).addToBagBtn} onPress={() => onPressAddToBag(item)}>
-                    <TextDefault uppercase bolder textColor={currentTheme.white} style={{ fontFamily: fontStyles.Anton }}>
+                    <TextDefault bolder textColor={currentTheme.white} style={{ fontFamily: fontStyles.Anton }}>
                       {t('addToBag')}
                     </TextDefault>
                   </TouchableOpacity>

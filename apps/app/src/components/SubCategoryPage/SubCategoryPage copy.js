@@ -377,7 +377,7 @@ const CategoryPage = ({ route, navigation }) => {
                 <Text style={[styles(currentTheme).buttonTextLeft, { fontSize: scale(10) }]}>{cartCount}</Text>
               </Animated.View>
             </View>
-            <TextDefault style={styles().buttonText} textColor={currentTheme.buttonTextPink} uppercase center bolder small>
+            <TextDefault style={styles().buttonText} textColor={currentTheme.buttonTextPink} center bolder small>
               {t('viewCart')}
             </TextDefault>
             <View style={styles().buttonTextRight} />

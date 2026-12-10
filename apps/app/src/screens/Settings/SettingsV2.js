@@ -518,8 +518,7 @@ function Settings(props) {
                 numberOfLines={1}
                 textColor={currentTheme.tagColor}
                 small
-                bolder
-                uppercase>
+                bolder>
                 {t('Cancel')}
               </TextDefault>
             </TouchableOpacity>
@@ -530,7 +529,6 @@ function Settings(props) {
               <TextDefault
                 textColor={currentTheme.tagColor}
                 bolder
-                uppercase
                 small>
                 {t('Select')}
               </TextDefault>

@@ -2,6 +2,7 @@
 import React from 'react'
 import SelectedLocation from '../../components/Main/Location/Location'
 import { alignment } from '../../utils/alignment'
+import { fontStyles } from '../../utils/fontStyles'
 
 const navigationOptions = (props) => ({
   headerStyle: {
@@ -9,7 +10,7 @@ const navigationOptions = (props) => ({
     shadowRadius: 0,
     backgroundColor:props?.headerMenuBackground
   },
-  headerTitleStyle: {
+  headerTitleStyle: { fontFamily: fontStyles.title,
     color: props?.fontMainColor,
     ...alignment.PTlarge
   },

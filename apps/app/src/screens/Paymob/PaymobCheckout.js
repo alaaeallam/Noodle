@@ -14,6 +14,7 @@ import { alignment } from '../../utils/alignment'
 import Analytics from '../../utils/analytics'
 import { FlashMessage } from '../../ui/FlashMessage/FlashMessage'
 import { useTranslation } from 'react-i18next'
+import { fontStyles } from '../../utils/fontStyles'
 
 const MYORDERS = gql`
   ${myOrders}
@@ -35,7 +36,7 @@ function PaymobCheckout(props) {
       headerRight: null,
       title: 'Paymob Checkout',
       headerTitleAlign: 'center',
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.fontMainColor
       },
       headerStyle: {

@@ -15,7 +15,7 @@ Scope agreed: **all apps**, starting with `apps/app`; then store, rider, web, ad
 | 0 | Brand assets → `assets/brand/` | ✅ done |
 | 1 | Tokens, theme remap, Montserrat/Cairo, TextDefault | ✅ done (bundle verified) |
 | 2 | Shared components (BrandLogo, Button, inputs, header, tabs, states) | ✅ done (bundle verified) |
-| 3 | Screen-by-screen sweep (hardcoded hex/radius/fonts, EGP formatter) | ⏳ |
+| 3 | Screen-by-screen sweep (hardcoded hex/radius/fonts, EGP formatter) | ✅ code done (bundle verified); visual check on device pending |
 | 4 | Native config: icon, splash, adaptive icon, `userInterfaceStyle: light` — needs store build (name → "B Burgers" already done in app.json + translations) | ⏳ |
 | 5 | Verify on device (EN + AR), contrast | ⏳ |
 
@@ -47,3 +47,23 @@ Scope agreed: **all apps**, starting with `apps/app`; then store, rider, web, ad
   (old red → deep turquoise, error reds → carnelian, greys → brand neutrals);
   square corners restored to 6/10/16.
 - Not yet using `BrandLogo` on any screen — that happens in Phase 3 (Login, Home header).
+
+## Phase 3 notes
+- Legacy hex literals in `src/screens` remapped (same table as Phase 2; script logic in
+  commit history). Zero `#FF1D02` / Anton / Archivo references remain.
+- Square corners → 6/10/16 chosen by style name (controls 10, cards/sheets 16, chips pill).
+  Shadows with opacity ≥ 0.3 softened to 0.1 (guide: no heavy shadows).
+- All-caps transforms and wide letter-spacing (Anton-era) removed app-wide.
+- **EGP formatting is centralised in `ConfigurationProvider`**: `currencySymbol` is
+  localised for display (EN `EGP`, AR `ج.م`) — every one of the ~77 price render sites
+  picks it up. `configuration.currency` (used by payments) is untouched. New code should
+  use `src/utils/formatPrice.js`. Latin digits kept in Arabic on purpose.
+- Stack header titles (27 screens) now use the brand title font.
+- CreateAccount (sign-in landing): generic 25.7 MB login GIF replaced by the reversed
+  cream logo on deep turquoise + Egyptian pattern edge; GIF deleted.
+- Home top bar: deep turquoise with the light B symbol, white cart button.
+- Category chips use the shared `chip()` style (selected = turquoise + Kohl text).
+- Unrouted legacy files (`*V2.js`, `* copy.js`, `OldMain.js`, `RestaurantOld.js`,
+  `NewRestaurantDetailDesign`) got only the mechanical colour pass — candidates for deletion.
+- Not done (needs on-device review first): concept-level layout changes such as icon
+  category tiles and a greeting block on Home.

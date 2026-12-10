@@ -18,7 +18,7 @@ const styles = (props = null) =>
         width: 0,
         height: verticalScale(2)
       },
-      shadowOpacity: 0.6,
+      shadowOpacity: 0.1,
       shadowRadius: verticalScale(2),
       zIndex: 1
     },
@@ -94,7 +94,7 @@ const styles = (props = null) =>
       right: -scale(6),
       width: scale(30),
       height: scale(30),
-      backgroundColor: props !== null ? props.primary : '#FF1D02',
+      backgroundColor: props !== null ? props.primary : '#006B64',
       justifyContent: 'center',
       alignItems: 'center'
     },
@@ -117,14 +117,14 @@ const styles = (props = null) =>
         width: 0,
         height: -verticalScale(3)
       },
-      shadowOpacity: 0.5,
+      shadowOpacity: 0.1,
       shadowRadius: verticalScale(2)
     },
     button: {
       justifyContent: 'space-between',
       flexDirection: 'row',
       alignItems: 'center',
-      borderRadius: 0,
+      borderRadius: 10,
       backgroundColor: props !== null ? props.black : 'black',
       height: '75%',
       width: '95%',

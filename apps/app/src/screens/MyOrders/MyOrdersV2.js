@@ -124,8 +124,7 @@ function MyOrders(props) {
               textColor={currentTheme.fontMainColor}
               bolder
               B700
-              center
-              uppercase>
+              center>
               {t('BrowseRESTAURANTS')}
             </TextDefault>
           </TouchableOpacity>
@@ -188,7 +187,6 @@ function MyOrders(props) {
                 <View style={styles().subContainerLeft}>
                   <TextDefault
                     textColor={currentTheme.fontMainColor}
-                    uppercase
                     bolder
                     style={alignment.MBxSmall}>
                     {' '}
@@ -229,8 +227,7 @@ function MyOrders(props) {
                           smaller
                           bolder
                           B700
-                          center
-                          uppercase>
+                          center>
                           {' '}
                           {t('RateOrder')}
                         </TextDefault>
@@ -247,8 +244,7 @@ function MyOrders(props) {
                         smaller
                         bolder
                         B700
-                        center
-                        uppercase>
+                        center>
                         {' '}
                         {t('reOrder')}
                       </TextDefault>

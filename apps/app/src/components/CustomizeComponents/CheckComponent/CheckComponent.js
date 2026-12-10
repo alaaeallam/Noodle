@@ -49,7 +49,6 @@ function CheckComponent(props) {
               numberOfLines={1}
               textColor={currentTheme.gray900}
               style={styles(currentTheme).title}
-              uppercase
               H6
               bolder>
               {option.title}

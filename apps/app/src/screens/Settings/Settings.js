@@ -42,6 +42,7 @@ import i18next from '../../../i18next'
 import { useTranslation } from 'react-i18next'
 import useNetworkStatus from '../../utils/useNetworkStatus'
 import ErrorView from '../../components/ErrorView/ErrorView'
+import { fontStyles } from '../../utils/fontStyles'
 
 const languageTypes = [
   { value: 'English', code: 'en', index: 0 },
@@ -126,7 +127,7 @@ function Settings(props) {
       ),
       headerTitle: t('titleSettings'),
       headerTitleAlign: 'center',
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         fontWeight: 'bold'
       },
@@ -486,7 +487,6 @@ function Settings(props) {
                 textColor={currentTheme.main}
                 small
                 bolder
-                uppercase
               >
                 {t('Cancel')}
               </TextDefault>
@@ -499,7 +499,6 @@ function Settings(props) {
               <TextDefault
                 textColor={currentTheme.main}
                 bolder
-                uppercase
                 small
               >
                 {t('Select')}

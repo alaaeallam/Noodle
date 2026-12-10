@@ -19,7 +19,6 @@ const styles = (props = null) =>
       justifyContent: 'space-between'
     },
     eyebrow: {
-      letterSpacing: 1
     },
     cta: {
       alignSelf: 'flex-start',

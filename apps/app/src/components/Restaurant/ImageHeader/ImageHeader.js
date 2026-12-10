@@ -488,11 +488,11 @@ function ImageTextCenterHeader(props, ref) {
                   style={styles(currentTheme).lastOrderBanner}
                   onPress={props?.onAddLastOrder}
                 >
-                  <TextDefault uppercase bolder textColor={currentTheme.white}>
+                  <TextDefault bolder textColor={currentTheme.white}>
                     {t('yourUsualIsReady')}
                   </TextDefault>
                   <View style={styles(currentTheme).lastOrderBtn}>
-                    <TextDefault uppercase bolder small textColor={currentTheme.white}>
+                    <TextDefault bolder small textColor={currentTheme.white}>
                       {t('addLastOrder')}
                     </TextDefault>
                   </View>
@@ -532,7 +532,6 @@ function ImageTextCenterHeader(props, ref) {
                   >
                     <View style={styles().navbarTextContainer}>
                       <TextDefault
-                        uppercase
                         bolder
                         textColor={
                           props?.selectedLabel === index

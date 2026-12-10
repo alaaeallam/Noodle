@@ -237,7 +237,7 @@ function Checkout(props) {
       ),
       headerRight: () =>
         data && data?.restaurant.name ? (
-          <TextDefault numberOfLines={1} uppercase bolder small textColor={currentTheme.main} style={{ maxWidth: scale(110), marginRight: scale(16) }}>
+          <TextDefault numberOfLines={1} bolder small textColor={currentTheme.main} style={{ maxWidth: scale(110), marginRight: scale(16) }}>
             {data.restaurant.name}
           </TextDefault>
         ) : null,
@@ -740,7 +740,7 @@ function Checkout(props) {
                 {isLoggedIn && profile && (
                   <>
                     <View style={styles(currentTheme).sectionCard}>
-                      <TextDefault numberOfLines={1} normal bolder uppercase textColor={currentTheme.fontNewColor} isRTL style={{ marginBottom: scale(8) }}>
+                      <TextDefault numberOfLines={1} normal bolder textColor={currentTheme.fontNewColor} isRTL style={{ marginBottom: scale(8) }}>
                         {t('titlePayment')}
                       </TextDefault>
                       <View>
@@ -841,7 +841,7 @@ function Checkout(props) {
                 {!isPickup && (
                   <View style={styles(currentTheme).sectionCard}>
                     <View style={[styles(currentTheme).tipRow]}>
-                      <TextDefault numberOfLines={1} normal bolder uppercase textColor={currentTheme.fontNewColor}>
+                      <TextDefault numberOfLines={1} normal bolder textColor={currentTheme.fontNewColor}>
                         {t('tipYourRider')}
                       </TextDefault>
                     </View>
@@ -999,7 +999,7 @@ function Checkout(props) {
                 >
                   {!loadingOrder && (
                     <>
-                      <TextDefault textColor={currentTheme.color4} uppercase bolder H4>
+                      <TextDefault textColor={currentTheme.color4} bolder H4>
                         {t('placeOrder')}
                       </TextDefault>
                       <TextDefault textColor={currentTheme.color4} bolder H4>
@@ -1043,7 +1043,7 @@ function Checkout(props) {
               <Feather name='x-circle' size={24} color={currentTheme.newIconColor} onPress={() => onModalClose(voucherModalRef)} />
             </View>
             <View style={{ gap: 8 }}>
-              <TextDefault uppercase bold textColor={currentTheme.gray500} isRTL>
+              <TextDefault bold textColor={currentTheme.gray500} isRTL>
                 {t('enterCode')}
               </TextDefault>
               <TextInput label={t('inputCode')} placeholder={t('inputCode')} placeholderTextColor={currentTheme.inputPlaceHolder} value={voucherCode} onChangeText={(text) => setVoucherCode(text)} style={styles(currentTheme).modalInput} />

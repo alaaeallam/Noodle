@@ -61,7 +61,7 @@ export const mapStyle = [
     elementType: 'labels.text.stroke',
     stylers: [
       {
-        color: '#fef3f3'
+        color: '#F6E7E2'
       },
       {
         weight: '3.01'
@@ -73,7 +73,7 @@ export const mapStyle = [
     elementType: 'labels.text.fill',
     stylers: [
       {
-        color: '#0a0a0a'
+        color: '#1D1B19'
       },
       {
         visibility: 'off'
@@ -85,7 +85,7 @@ export const mapStyle = [
     elementType: 'labels.text.stroke',
     stylers: [
       {
-        color: '#fffbfb'
+        color: '#F9F5E8'
       },
       {
         weight: '3.01'

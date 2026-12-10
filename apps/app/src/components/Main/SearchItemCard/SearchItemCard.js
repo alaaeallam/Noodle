@@ -52,12 +52,12 @@ function SearchItemCard({ item, orderedBefore, searchTerm }) {
       <View style={styles().details}>
         {orderedBefore && (
           <View style={styles(currentTheme).badge}>
-            <TextDefault uppercase bolder textColor={currentTheme.white} style={styles().badgeText}>
+            <TextDefault bolder textColor={currentTheme.white} style={styles().badgeText}>
               {t('orderedBefore')}
             </TextDefault>
           </View>
         )}
-        <TextDefault numberOfLines={1} uppercase bolder textColor={currentTheme.black}>
+        <TextDefault numberOfLines={1} bolder textColor={currentTheme.black}>
           {item?.title}
         </TextDefault>
         {!!item?.description && (
@@ -66,7 +66,7 @@ function SearchItemCard({ item, orderedBefore, searchTerm }) {
           </TextDefault>
         )}
         <View style={styles(currentTheme).tagRow}>
-          <TextDefault uppercase bolder small textColor={currentTheme.primary}>
+          <TextDefault bolder small textColor={currentTheme.primary}>
             {configuration.currencySymbol} {item?.price}
           </TextDefault>
           <TextDefault numberOfLines={1} small textColor={currentTheme.fontSecondColor} style={styles().restaurantName}>

@@ -69,7 +69,7 @@ const styles = (props = null) =>
       padding: 10
     },
     cityField: {
-      color:props != null ? props?.newFontcolor : '#E5E7EB',
+      color:props != null ? props?.newFontcolor : '#D8D0BE',
     },
     icon1: {
       marginLeft: 10
@@ -81,7 +81,7 @@ const styles = (props = null) =>
       paddingHorizontal: scale(10),
       marginTop: scale(15),
       borderWidth: 1,
-      borderColor: props != null ? props?.borderBottomColor : '#E5E7EB',
+      borderColor: props != null ? props?.borderBottomColor : '#D8D0BE',
       borderRadius: scale(8)
     },
     overlay: {
@@ -92,7 +92,7 @@ const styles = (props = null) =>
       backgroundColor: 'rgba(0,0,0,0.2)'
     },
     icon: {
-      backgroundColor: props != null ? props?.iconBackground : '#E5E7EB',
+      backgroundColor: props != null ? props?.iconBackground : '#D8D0BE',
       height: scale(36),
       width: scale(36),
       justifyContent: 'center',

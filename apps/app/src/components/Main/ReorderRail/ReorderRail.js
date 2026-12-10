@@ -43,7 +43,7 @@ function ReorderRail() {
           {t('orderItAgain')}
         </TextDefault>
         <TouchableOpacity activeOpacity={0.7} onPress={() => navigation.navigate('MyOrders')}>
-          <TextDefault uppercase bolder small textColor={currentTheme.primary}>
+          <TextDefault bolder small textColor={currentTheme.primary}>
             {t('allOrders')}
           </TextDefault>
         </TouchableOpacity>

@@ -26,5 +26,5 @@ const OvalButton = ({
         <View style={alignment.MxSmall}>
             <Icon color={selected ? theme.white : theme.black} />
         </View>
-        <TextDefault uppercase bolder small textColor={selected ? theme.white : theme.black}>{title}</TextDefault>
+        <TextDefault bolder small textColor={selected ? theme.white : theme.black}>{title}</TextDefault>
     </Pressable>)

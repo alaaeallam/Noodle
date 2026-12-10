@@ -37,7 +37,7 @@ const styles = (props = null) =>
         width: 0,
         height: verticalScale(0)
       },
-      shadowOpacity: 0.3,
+      shadowOpacity: 0.1,
       shadowRadius: verticalScale(3),
       borderWidth: 1,
       borderColor: theme.Pink.white

@@ -9,7 +9,7 @@ const styles = (props = null) =>
       gap: 16
     },
     collectionCard: {
-      backgroundColor: props != null ? props?.cardBackground : '#181818',
+      backgroundColor: props != null ? props?.cardBackground : '#1D1B19',
       height: 150,
       width: '100%',
       borderRadius: 8,

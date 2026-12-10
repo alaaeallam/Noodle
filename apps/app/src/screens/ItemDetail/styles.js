@@ -53,7 +53,7 @@ const styles = (props = null) =>
       zIndex: scale(1)
     },
     backBtnContainer: {
-      borderRadius: 0,
+      borderRadius: 10,
       width: scale(55),
       alignItems: 'center'
     },
@@ -81,7 +81,7 @@ const styles = (props = null) =>
       justifyContent: 'center',
       borderWidth: scale(2),
       borderStyle: 'dashed',
-      borderColor: props != null ? props?.borderColor : '#E4E1DD'
+      borderColor: props != null ? props?.borderColor : '#D8D0BE'
     }
   })
 export default styles

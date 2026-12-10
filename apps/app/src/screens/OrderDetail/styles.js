@@ -27,9 +27,9 @@ const styles = (props = null) =>
         width: 0,
         height: -verticalScale(2)
       },
-      shadowOpacity: 0.5,
-      shadowRadius: verticalScale(2),
-      borderRadius: 0,
+      shadowOpacity: 0.08,
+      shadowRadius: verticalScale(6),
+      borderRadius: 16,
       backgroundColor: theme.white
     }),
 
@@ -46,8 +46,8 @@ const styles = (props = null) =>
       padding: 7,
       width: '60%',
       alignItems: 'center',
-      borderRadius: 0,
-      backgroundColor: 'black',
+      borderRadius: 10,
+      backgroundColor: '#1D1B19',
       margin: 15
     },
     bottomContainer: (theme) => ({

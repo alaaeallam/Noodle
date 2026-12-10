@@ -58,6 +58,7 @@ import Item from '../../components/Main/Item/Item'
 import ButtonContainer from '../../components/Profile/ButtonContainer/ButtonContainer'
 import OrderAgainCard from '../../components/Profile/OrderAgainCard/OrderAgainCard'
 import OrdersContext from '../../context/Orders'
+import { fontStyles } from '../../utils/fontStyles'
 
 const UPDATEUSER = gql`
   ${updateUser}
@@ -173,7 +174,7 @@ function Account(props) {
       title: t('Account'),
       headerRight: null,
       headerTitleAlign: 'center',
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         fontWeight: 'bold'
       },

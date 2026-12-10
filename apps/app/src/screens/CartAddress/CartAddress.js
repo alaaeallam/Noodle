@@ -139,7 +139,7 @@ function CartAddresses(props) {
           ItemSeparatorComponent={() => <View style={{ height: scale(10) }} />}
           ListHeaderComponent={() => (
             <View style={styles(currentTheme).headingBlock}>
-              <TextDefault uppercase bolder small textColor={currentTheme.main} style={styles().eyebrow}>
+              <TextDefault bolder small textColor={currentTheme.main} style={styles().eyebrow}>
                 {t('deliverTo')}
               </TextDefault>
               <TextDefault H1 bolder textColor={currentTheme.black}>
@@ -159,7 +159,7 @@ function CartAddresses(props) {
                   {locatingMe ? t('loading') : t('useMyCurrentLocation')}
                 </TextDefault>
               </TouchableOpacity>
-              <TextDefault uppercase bolder small textColor={currentTheme.gray500} style={styles().savedLabel}>
+              <TextDefault bolder small textColor={currentTheme.gray500} style={styles().savedLabel}>
                 {t('saved')}
               </TextDefault>
             </View>
@@ -244,7 +244,7 @@ function CartAddresses(props) {
                 setIsAddressChanged(true)
               }}
             >
-              <TextDefault uppercase H4 bolder textColor={currentTheme.black}>
+              <TextDefault H4 bolder textColor={currentTheme.black}>
                 {t('addAddress')}
               </TextDefault>
             </TouchableOpacity>
@@ -272,7 +272,7 @@ function CartAddresses(props) {
                   })
                 }}
               >
-                <TextDefault uppercase H4 bolder textColor={currentTheme.white}>
+                <TextDefault H4 bolder textColor={currentTheme.white}>
                   {t('continueToTheBurgers')}
                 </TextDefault>
               </TouchableOpacity>

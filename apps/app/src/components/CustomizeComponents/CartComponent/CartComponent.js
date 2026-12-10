@@ -66,7 +66,7 @@ function CartComponent(props) {
             styles(currentTheme).btnContainer,
             props?.disabled && styles(currentTheme).btnContainerDisabled
           ]}>
-          <TextDefault uppercase textColor={currentTheme.white} H5 bolder center>
+          <TextDefault textColor={currentTheme.white} H5 bolder center>
             {t('addToCart')}{props?.unitPrice ? ` · ${configuration.currencySymbol} ${total}` : ''}
           </TextDefault>
         </TouchableOpacity>

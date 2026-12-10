@@ -267,7 +267,6 @@ function NewRestaurantDetailDesign(props) {
             <TextDefault
               style={styles().buttonText}
               textColor={currentTheme.buttonTextPink}
-              uppercase
               center
               bolder
               small

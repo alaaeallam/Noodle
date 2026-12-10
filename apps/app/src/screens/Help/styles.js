@@ -23,9 +23,9 @@ const styles = (props = null) =>
     itemContainer: {
       margin: scale(4),
       borderWidth: 1,
-      borderColor: props !== null ? props?.gray200 : '#E5E7EB',
+      borderColor: props !== null ? props?.gray200 : '#D8D0BE',
       borderRadius: scale(8),
-      backgroundColor: props !== null ? props?.gray100 : '#F3F4F6',
+      backgroundColor: props !== null ? props?.gray100 : '#F1EBDA',
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
@@ -56,7 +56,7 @@ const styles = (props = null) =>
       paddingBottom: scale(6)
     },
     liveChatButton: {
-      backgroundColor: '#FF1D02',
+      backgroundColor: '#006B64',
       width: '100%',
       height: scale(44),
       borderRadius: 50,

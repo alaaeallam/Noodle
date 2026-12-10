@@ -6,6 +6,7 @@ import {
 } from '../../components/Header/HeaderIcons/HeaderIcons'
 import { textStyles } from '../../utils/textStyles'
 import { scale } from '../../utils/scaling'
+import { fontStyles } from '../../utils/fontStyles'
 
 const navigationOptions = props => ({
   // eslint-disable-next-line react/display-name
@@ -25,7 +26,7 @@ const navigationOptions = props => ({
   title: props?.title,
   headerTitleAllowFontScaling: true,
   headerTitleAlign: 'left',
-  headerTitleStyle: {
+  headerTitleStyle: { fontFamily: fontStyles.title,
     color: props?.fontColor,
     ...textStyles.H4,
     ...textStyles.Bolder

@@ -17,7 +17,7 @@ function HomeHeader({ currentTheme, address, onPressAddress, cartCount, onPressC
     <View style={[styles(currentTheme).container, { paddingTop: insets.top + scale(10) }]}>
       <View style={styles(currentTheme).topRow}>
         <TouchableOpacity activeOpacity={0.7} style={styles().addressButton} onPress={onPressAddress}>
-          <TextDefault uppercase small bolder textColor={currentTheme.main} style={styles().deliverToLabel}>
+          <TextDefault small bolder textColor={currentTheme.main} style={styles().deliverToLabel}>
             {t('deliverTo')}
           </TextDefault>
           <View style={styles(currentTheme).addressRow}>

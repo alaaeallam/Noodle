@@ -33,6 +33,7 @@ import { useMutation } from '@apollo/client'
 import { FlashMessage } from '../../ui/FlashMessage/FlashMessage'
 import Spinner from '../../components/Spinner/Spinner'
 import CustomApartmentIcon from '../../assets/SVG/imageComponents/CustomApartmentIcon'
+import { fontStyles } from '../../utils/fontStyles'
 // import UserContext from '../../context/User'
 
 const CREATE_ADDRESS = gql`
@@ -100,7 +101,7 @@ function SaveAddress(props) {
     props?.navigation.setOptions({
       headerRight: null,
       title: t('saveAddress'),
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         fontWeight: 'bold'
       },

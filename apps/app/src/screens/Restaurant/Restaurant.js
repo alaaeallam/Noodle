@@ -533,7 +533,7 @@ function Restaurant(props) {
                     >
                       <View style={styles(currentTheme).flex}>
                         <View style={styles(currentTheme).dealDescription}>
-                          <TextDefault textColor={currentTheme.fontMainColor} style={styles(currentTheme).headerText} numberOfLines={1} bolder uppercase isRTL>
+                          <TextDefault textColor={currentTheme.fontMainColor} style={styles(currentTheme).headerText} numberOfLines={1} bolder isRTL>
                             {item?.title}
                           </TextDefault>
                           <TextDefault style={styles(currentTheme).priceText} small isRTL>
@@ -692,7 +692,7 @@ function Restaurant(props) {
                     >
                       <View style={styles(currentTheme).flex}>
                         <View style={styles(currentTheme).dealDescription}>
-                          <TextDefault textColor={currentTheme.fontMainColor} style={styles(currentTheme).headerText} numberOfLines={1} bolder uppercase isRTL>
+                          <TextDefault textColor={currentTheme.fontMainColor} style={styles(currentTheme).headerText} numberOfLines={1} bolder isRTL>
                             {item?.title}
                           </TextDefault>
                           {item?.description && (
@@ -731,7 +731,7 @@ function Restaurant(props) {
           {cartCount > 0 && (
             <View style={styles(currentTheme).buttonContainer}>
               <TouchableOpacity activeOpacity={0.7} style={styles(currentTheme).button} onPress={() => navigation.navigate('Cart')}>
-                <TextDefault textColor={currentTheme.white} uppercase bolder H5>
+                <TextDefault textColor={currentTheme.white} bolder H5>
                   {t('viewCart')} · {cartCount} {cartCount === 1 ? t('item') : t('items')}
                 </TextDefault>
                 <TextDefault textColor={currentTheme.primary} bolder H5>

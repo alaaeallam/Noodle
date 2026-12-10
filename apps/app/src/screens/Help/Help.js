@@ -19,6 +19,7 @@ import { WhatsAppNotInstalledModal } from '../../components/Help/WhatsAppNotInst
 
 import useNetworkStatus from '../../utils/useNetworkStatus'
 import ErrorView from '../../components/ErrorView/ErrorView'
+import { fontStyles } from '../../utils/fontStyles'
 
 const FAQs = [
   {
@@ -139,7 +140,7 @@ const Help = (props) => {
       headerTitle: t('titleFAQ'),
       headerTitleAlign: 'center',
       headerRight: null,
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         fontWeight: 'bold'
       },

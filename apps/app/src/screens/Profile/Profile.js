@@ -45,6 +45,7 @@ import { isOpen, sortRestaurantsByOpenStatus } from '../../utils/customFunctions
 
 import useNetworkStatus from '../../utils/useNetworkStatus'
 import ErrorView from '../../components/ErrorView/ErrorView'
+import { fontStyles } from '../../utils/fontStyles'
 
 
 const RESTAURANTS = gql`
@@ -117,7 +118,7 @@ function Profile(props) {
       headerLeft: null,
       headerTitleAlign: 'center',
       headerShown: false,
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor
       },
       headerStyle: {

@@ -30,8 +30,8 @@ const styles = (props = null) =>
       backgroundColor: props !== null ? props?.color5 : 'transparent',
       alignSelf: 'center',
       elevation: 1,
-      borderWidth: props !== null && props?.gray200 !== '#E5E7EB' ? 0 : 1,
-      borderColor: props !== null ? props?.gray200 : '#E5E7EB',
+      borderWidth: props !== null && props?.gray200 !== '#D8D0BE' ? 0 : 1,
+      borderColor: props !== null ? props?.gray200 : '#D8D0BE',
       ...alignment.MTsmall,
       ...alignment.Psmall
     },
@@ -61,7 +61,7 @@ const styles = (props = null) =>
       ...alignment.PLmedium
     },
     saveContainer: {
-      backgroundColor: props !== null ? props?.main : '#FF1D02',
+      backgroundColor: props !== null ? props?.main : '#006B64',
       padding: scale(8),
       borderRadius: scale(16),
       justifyContent: 'center',
@@ -176,12 +176,12 @@ const styles = (props = null) =>
       borderColor: props !== null ? props?.black : 'black'
     },
     btnDelete: {
-      backgroundColor: props !== null ? props?.red600 : '#DC2626'
+      backgroundColor: props !== null ? props?.red600 : '#B5482E'
     },
     modalInput: {
       height: scale(40),
       borderWidth: 1,
-      borderColor: props != null ? props?.verticalLine : '#B8B8B8',
+      borderColor: props != null ? props?.verticalLine : '#A39C8F',
       padding: 5,
       borderRadius: 6,
       color: props !== null ? props?.newFontcolor : '#f9f9f9'
@@ -205,7 +205,7 @@ const styles = (props = null) =>
       width: '100%',
       height: StyleSheet.hairlineWidth,
       ...alignment.MBsmall,
-      backgroundColor: props !== null ? props?.color6 : '#9B9A9A',
+      backgroundColor: props !== null ? props?.color6 : '#A39C8F',
       ...alignment.MTsmall
     },
     favView: {
@@ -253,7 +253,7 @@ const styles = (props = null) =>
       ...alignment.MTlarge,
     },
     seeAll: {
-      backgroundColor: props !== null ? props?.newButtonBackground : '#F3FFEE',
+      backgroundColor: props !== null ? props?.newButtonBackground : '#DDEEEA',
       ...alignment.Psmall,
       borderRadius: scale(5),
     },

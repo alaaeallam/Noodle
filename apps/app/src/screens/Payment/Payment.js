@@ -22,6 +22,7 @@ import { AntDesign, FontAwesome } from '@expo/vector-icons'
 import { scale } from '../../utils/scaling'
 import { useTranslation } from 'react-i18next'
 import { textStyles } from '../../utils/textStyles'
+import { fontStyles } from '../../utils/fontStyles'
 
 function Payment(props) {
   const Analytics = analytics()
@@ -86,7 +87,7 @@ function Payment(props) {
       ),
       headerRight: null,
       headerTitleAlign: 'center',
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         ...textStyles.H4,
         ...textStyles.Bolder

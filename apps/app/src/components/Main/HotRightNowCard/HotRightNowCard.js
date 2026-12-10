@@ -62,7 +62,7 @@ function HotRightNowCard({ restaurant, compact }) {
         </TouchableOpacity>
       </View>
       <View style={styles().details}>
-        <TextDefault H3={!compact} H4={compact} bolder uppercase numberOfLines={1} textColor={currentTheme.black}>
+        <TextDefault H3={!compact} H4={compact} bolder numberOfLines={1} textColor={currentTheme.black}>
           {restaurant?.name}
         </TextDefault>
         {!!cuisines && (
@@ -71,14 +71,14 @@ function HotRightNowCard({ restaurant, compact }) {
           </TextDefault>
         )}
         <View style={styles(currentTheme).tagRow}>
-          <TextDefault uppercase bolder small textColor={currentTheme.primary}>
+          <TextDefault bolder small textColor={currentTheme.primary}>
             {restaurant?.deliveryTime} {t('min')}
           </TextDefault>
-          <TextDefault uppercase bolder small textColor={currentTheme.black}>
+          <TextDefault bolder small textColor={currentTheme.black}>
             {restaurant?.freeDelivery ? t('freeDelivery') : `${configuration.currencySymbol} ${configuration.deliveryRate}`}
           </TextDefault>
           {!!rating && (
-            <TextDefault uppercase bolder small textColor={currentTheme.black}>
+            <TextDefault bolder small textColor={currentTheme.black}>
               ★ {rating}
             </TextDefault>
           )}

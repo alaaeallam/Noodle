@@ -18,8 +18,7 @@ const Heading = props => {
         style={{ width: props?.textWidth }}
         H5
         bolder
-        B700
-        uppercase>
+        B700>
         {props?.headerName}
       </TextDefault>
       <View

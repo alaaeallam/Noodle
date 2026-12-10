@@ -35,6 +35,7 @@ import { useTranslation } from 'react-i18next'
 
 import useNetworkStatus from '../../utils/useNetworkStatus'
 import ErrorView from '../../components/ErrorView/ErrorView'
+import { fontStyles } from '../../utils/fontStyles'
 
 const EDIT_ADDRESS = gql`
   ${editAddress}
@@ -105,7 +106,7 @@ function EditAddress(props) {
     props?.navigation.setOptions({
       headerRight: null,
       title: t('editAddress'),
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: '#000',
         fontWeight: 'bold'
       },

@@ -66,7 +66,7 @@ const styles = (props = null) => StyleSheet.create({
       width: 0,
       height: -verticalScale(3)
     },
-    shadowOpacity: 0.5,
+    shadowOpacity: 0.1,
     shadowRadius: verticalScale(2)
   },
   button: {

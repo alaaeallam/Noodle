@@ -19,7 +19,6 @@ export const useStyles = (theme) =>
       backgroundColor: theme.gray500
     },
     eyebrow: {
-      letterSpacing: scale(1.5)
     },
     subtext: {
       opacity: 0.9,

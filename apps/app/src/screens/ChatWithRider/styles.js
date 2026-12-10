@@ -2,11 +2,13 @@ import { StyleSheet, Platform } from 'react-native'
 import { scale } from '../../utils/scaling'
 import { fontStyles } from '../../utils/fontStyles'
 
-const BLACK = '#0A0A0A'
-const RED = '#FF1D02'
-const CREAM = '#F4F2EF'
-const BORDER = '#E4E1DD'
-const GRAY = '#8A8A8A'
+import { palette, derived } from '../../theme/tokens'
+
+const BLACK = palette.kohl
+const RED = palette.deepTurquoise // legacy name: the primary brand color
+const CREAM = palette.desertCream
+const BORDER = palette.border
+const GRAY = palette.mutedText
 
 const styles = () =>
   StyleSheet.create({
@@ -15,7 +17,7 @@ const styles = () =>
       backgroundColor: CREAM
     },
     header: {
-      backgroundColor: BLACK,
+      backgroundColor: RED,
       paddingTop: Platform.OS === 'android' ? scale(24) : 0
     },
     headerRow: {
@@ -47,8 +49,6 @@ const styles = () =>
       color: '#FFF',
       fontFamily: fontStyles.Anton,
       fontSize: scale(18),
-      letterSpacing: 0.4,
-      textTransform: 'uppercase'
     },
     orderRow: {
       flexDirection: 'row',
@@ -59,10 +59,8 @@ const styles = () =>
     },
     orderLabel: {
       color: GRAY,
-      fontFamily: fontStyles.Archivo800,
-      fontSize: scale(11),
-      letterSpacing: 1.4,
-      textTransform: 'uppercase'
+      fontFamily: fontStyles.label,
+      fontSize: scale(12),
     },
     orderBadge: {
       backgroundColor: RED,
@@ -73,7 +71,6 @@ const styles = () =>
       color: '#FFF',
       fontFamily: fontStyles.Anton,
       fontSize: scale(14),
-      letterSpacing: 0.6
     },
     totalAmount: {
       marginLeft: 'auto',
@@ -100,8 +97,6 @@ const styles = () =>
       color: BLACK,
       fontFamily: fontStyles.Archivo800,
       fontSize: scale(13),
-      letterSpacing: 0.4,
-      textTransform: 'uppercase'
     },
     quickRepliesContainer: {
       gap: scale(8),
@@ -120,24 +115,24 @@ const styles = () =>
       color: BLACK,
       fontFamily: fontStyles.Archivo800,
       fontSize: scale(12),
-      letterSpacing: 0.5,
-      textTransform: 'uppercase'
     },
     toolbarWrapper: {
       backgroundColor: CREAM
     },
     inputToolbar: {
-      backgroundColor: RED,
+      backgroundColor: palette.white,
+      borderTopColor: BORDER,
       paddingHorizontal: scale(10),
       paddingVertical: scale(8),
-      borderTopWidth: 0
+      borderTopWidth: 1
     },
     actionButton: {
       width: scale(40),
       height: scale(40),
       marginRight: scale(6),
       marginBottom: scale(2),
-      backgroundColor: BLACK,
+      backgroundColor: RED,
+      borderRadius: 10,
       alignItems: 'center',
       justifyContent: 'center'
     },
@@ -146,15 +141,18 @@ const styles = () =>
       height: scale(40),
       marginLeft: scale(6),
       marginBottom: scale(2),
-      backgroundColor: BLACK,
+      backgroundColor: RED,
+      borderRadius: 10,
       alignItems: 'center',
       justifyContent: 'center'
     },
     composer: {
       flex: 1,
-      backgroundColor: '#FFF',
-      fontSize: scale(14),
-      fontFamily: fontStyles.Archivo700,
+      backgroundColor: derived.surfaceMuted,
+      borderRadius: 10,
+      color: BLACK,
+      fontSize: scale(15),
+      fontFamily: fontStyles.body,
       paddingHorizontal: scale(14),
       paddingVertical: scale(10),
       marginVertical: scale(4),
@@ -162,32 +160,34 @@ const styles = () =>
     },
     username: {
       color: GRAY,
-      fontFamily: fontStyles.Archivo800,
-      fontSize: scale(11),
+      fontFamily: fontStyles.label,
+      fontSize: scale(12),
       marginBottom: 2
     },
     bubbleTextRight: {
-      fontFamily: fontStyles.Archivo700,
+      fontFamily: fontStyles.body,
       fontSize: scale(15),
-      lineHeight: scale(20),
+      lineHeight: scale(21),
       padding: scale(10),
       color: '#FFF',
-      backgroundColor: RED
+      backgroundColor: RED,
+      borderRadius: 16,
+      overflow: 'hidden'
     },
     bubbleTextLeft: {
-      fontFamily: fontStyles.Archivo700,
+      fontFamily: fontStyles.body,
       fontSize: scale(15),
-      lineHeight: scale(20),
+      lineHeight: scale(21),
       padding: scale(10),
       color: BLACK,
       backgroundColor: '#FFF',
-      borderWidth: 2,
+      borderWidth: 1,
       borderColor: BORDER,
-      borderLeftWidth: 5,
-      borderLeftColor: BLACK
+      borderRadius: 16,
+      overflow: 'hidden'
     },
     timeText: {
-      color: '#9A9A9A',
+      color: GRAY,
       fontSize: scale(11)
     },
     messagesContainer: {

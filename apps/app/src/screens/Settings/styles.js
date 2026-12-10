@@ -15,7 +15,7 @@ const styles = (props = null) =>
     shadow: {
       shadowOffset: { width: 0, height: scale(2) },
       shadowColor: theme.Pink.black,
-      shadowOpacity: 0.3,
+      shadowOpacity: 0.1,
       shadowRadius: scale(1),
       elevation: 5,
       borderWidth: 0.4,
@@ -49,7 +49,7 @@ const styles = (props = null) =>
       borderWidth: 1,
       flexDirection: 'row',
       alignSelf: 'center',
-      borderColor: props !== null ? props?.gray200 : '#E5E7EB',
+      borderColor: props !== null ? props?.gray200 : '#D8D0BE',
       ...alignment.PRmedium,
       ...alignment.PTlarge,
       ...alignment.PBlarge,
@@ -114,7 +114,7 @@ const styles = (props = null) =>
       backgroundColor: props !== null ? props?.themeBackground : '#FFF',
       borderRadius: verticalScale(4),
       ...alignment.Plarge,
-      borderColor: props !== null ? props?.gray200 : '#E5E7EB',
+      borderColor: props !== null ? props?.gray200 : '#D8D0BE',
       borderWidth:scale(1),
       borderRadius:scale(10)
 

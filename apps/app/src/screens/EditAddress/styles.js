@@ -43,8 +43,8 @@ const styles = (props = null) =>
       paddingTop: 0,
       width: '100%',
       //shadowOffset: { width: 0, height: scale(2) },
-      shadowColor: props !== null ? props?.verticalLine : '#D1D5DB',
-      shadowOpacity: 0.3,
+      shadowColor: props !== null ? props?.verticalLine : '#D8D0BE',
+      shadowOpacity: 0.1,
       shadowRadius: scale(1),
       elevation: 5
     },
@@ -56,7 +56,7 @@ const styles = (props = null) =>
     },
     locationContainer: {
       borderWidth: 1,
-      borderColor: props !== null ? props?.verticalLine : '#D1D5DB',
+      borderColor: props !== null ? props?.verticalLine : '#D8D0BE',
       borderRadius: scale(10),
       ...alignment.MTmedium,
       ...alignment.MBmedium
@@ -67,7 +67,7 @@ const styles = (props = null) =>
       flex: 1,
       flexDirection: 'row',
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: props !== null ? props?.verticalLine : '#D1D5DB'
+      borderBottomColor: props !== null ? props?.verticalLine : '#D8D0BE'
     },
     locationIcon: {
       flex: 2,

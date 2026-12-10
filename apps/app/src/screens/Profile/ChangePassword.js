@@ -87,7 +87,7 @@ function ChangePassword(props) {
         </View>
 
         <View style={{ ...alignment.MTsmall, gap: 8 }}>
-          <TextDefault uppercase bold textColor={currentTheme.gray500}>
+          <TextDefault bold textColor={currentTheme.gray500}>
             {t('currentPassword')}
           </TextDefault>
           <TextInput
@@ -119,7 +119,7 @@ function ChangePassword(props) {
         </View>
 
         <View style={{ ...alignment.MTmedium, gap: 8 }}>
-          <TextDefault uppercase bold textColor={currentTheme.gray500}>
+          <TextDefault bold textColor={currentTheme.gray500}>
             {t('newPassword')}
           </TextDefault>
           <TextInput

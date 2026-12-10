@@ -21,7 +21,6 @@ const styles = (props = null) =>
       marginRight: scale(10)
     },
     deliverToLabel: {
-      letterSpacing: 0.5,
       marginBottom: scale(2)
     },
     addressRow: {

@@ -15,6 +15,7 @@ import gql from 'graphql-tag'
 import { useMutation } from '@apollo/client'
 import { useRoute, useFocusEffect } from '@react-navigation/native'
 import { FlashMessage } from '../../../ui/FlashMessage/FlashMessage.js'
+import { fontStyles } from '../../../utils/fontStyles'
 
 const UPDATEUSER = gql`
   ${updateUser}
@@ -56,7 +57,7 @@ const EditName = (props) => {
       title: t('Account'),
       headerRight: null,
       headerTitleAlign: 'center',
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         fontWeight: 'bold'
       },

@@ -111,8 +111,8 @@ const styles = (props = null) =>
       marginTop: 3
     },
     errorInput: {
-      backgroundColor: props !== null ? props?.errorInputBack : '#F7E7E5',
-      borderColor: props !== null ? props?.errorInputBorder : '#DB4A39'
+      backgroundColor: props !== null ? props?.errorInputBack : '#F6E7E2',
+      borderColor: props !== null ? props?.errorInputBorder : '#B5482E'
     },
     headerLeftIcon: {
       ...alignment.PLsmall

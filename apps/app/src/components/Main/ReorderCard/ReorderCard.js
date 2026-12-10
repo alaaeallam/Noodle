@@ -24,7 +24,7 @@ function ReorderCard({ item }) {
     <TouchableOpacity activeOpacity={0.8} style={styles(currentTheme).card} onPress={onPress}>
       <Image resizeMode='cover' source={{ uri: item?.image || restaurant?.image }} style={styles().image} />
       <View style={styles().details}>
-        <TextDefault numberOfLines={1} uppercase bolder textColor={currentTheme.black}>
+        <TextDefault numberOfLines={1} bolder textColor={currentTheme.black}>
           {item?.title}
         </TextDefault>
         <TextDefault numberOfLines={1} small textColor={currentTheme.fontSecondColor}>
@@ -32,7 +32,7 @@ function ReorderCard({ item }) {
           {price}
         </TextDefault>
         <TouchableOpacity activeOpacity={0.7} style={styles(currentTheme).reorderBtn} onPress={onPress}>
-          <TextDefault uppercase bolder small textColor={currentTheme.white}>
+          <TextDefault bolder small textColor={currentTheme.white}>
             {t('reorder')}
           </TextDefault>
         </TouchableOpacity>

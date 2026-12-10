@@ -28,7 +28,7 @@ function StoreSwitcherModal({ modalRef, currentTheme, stores, currentStoreId, on
             }}
           >
             <View style={styles(currentTheme).details}>
-              <TextDefault uppercase bolder numberOfLines={1} textColor={isActive ? currentTheme.primary : currentTheme.black}>
+              <TextDefault bolder numberOfLines={1} textColor={isActive ? currentTheme.primary : currentTheme.black}>
                 {store.name}
               </TextDefault>
               <TextDefault numberOfLines={1} small textColor={currentTheme.fontSecondColor}>

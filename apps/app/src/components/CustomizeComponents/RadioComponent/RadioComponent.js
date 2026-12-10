@@ -55,7 +55,6 @@ function RadioComponent(props) {
             <TextDefault
               textColor={currentTheme.fontMainColor}
               style={styles(currentTheme).title}
-              uppercase
               bolder
               isRTL
             >

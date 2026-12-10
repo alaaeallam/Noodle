@@ -37,7 +37,7 @@ const styles = (props = null) =>
     dealContainer: {
       width: '100%',
       backgroundColor: props !== null ? props.themeBackground : 'transparent',
-      borderRadius: 0,
+      borderRadius: 10,
       ...alignment.PLsmall,
       ...alignment.PRsmall
     },
@@ -47,7 +47,7 @@ const styles = (props = null) =>
     termsContainer: {
       width: '100%',
       backgroundColor: props !== null ? props.backgroundColor : 'transparent',
-      borderRadius: 0,
+      borderRadius: 10,
       ...alignment.PLsmall,
       ...alignment.PRsmall
     },
@@ -57,7 +57,7 @@ const styles = (props = null) =>
     },
     priceContainer: {
       width: '100%',
-      borderRadius: 0,
+      borderRadius: 10,
       borderBottomColor:
         props !== null ? props.lightHorizontalLine : 'transparent',
       ...alignment.PLsmall,
@@ -74,7 +74,7 @@ const styles = (props = null) =>
     },
     handle: {
       width: 150,
-      backgroundColor: props !== null ? props.hex : '#b0afbc'
+      backgroundColor: props !== null ? props.hex : '#A39C8F'
     },
     floatView: {
       width: '100%',
@@ -107,18 +107,18 @@ const styles = (props = null) =>
     },
     suggestItemContainer: {
       borderWidth: 1,
-      borderColor: props != null ? props.customBorder : '#181818',
-      borderRadius: 0,
+      borderColor: props != null ? props.customBorder : '#1D1B19',
+      borderRadius: 16,
       padding: scale(8),
       width: scale(120),
       marginTop: scale(14),
-      backgroundColor: props != null ? props.cardBackground : '#181818'
+      backgroundColor: props != null ? props.cardBackground : '#1D1B19'
     },
     suggestItemImgContainer: {
-      backgroundColor: '#F3F4F6',
+      backgroundColor: '#F1EBDA',
       borderWidth: 1,
-      borderColor: '#E5E7EB',
-      borderRadius: 0,
+      borderColor: '#D8D0BE',
+      borderRadius: 10,
       padding: scale(4)
     },
     suggestItemName: {
@@ -130,7 +130,7 @@ const styles = (props = null) =>
     addToCart: {
       width: scale(25),
       height: scale(25),
-      borderRadius: 0,
+      borderRadius: 10,
       backgroundColor: props !== null ? props.newFontcolor : '#f0f0f0',
       justifyContent: 'center',
       alignItems: 'center'
@@ -138,7 +138,7 @@ const styles = (props = null) =>
     totalBillContainer: {
       width: '100%',
       height: '20%',
-      backgroundColor: props !== null ? props.newheaderColor : '#FF1D02',
+      backgroundColor: props !== null ? props.newheaderColor : '#006B64',
       ...alignment.PLlarge,
       ...alignment.PRlarge
     },
@@ -152,12 +152,12 @@ const styles = (props = null) =>
       paddingTop: scale(28)
     },
     button: {
-      backgroundColor: '#111827',
+      backgroundColor: '#1D1B19',
       justifyContent: 'center',
       alignItems: 'center',
       width: scale(140),
       height: scale(40),
-      borderRadius: 0
+      borderRadius: 10
     },
     subContainerImage: {
       flex: 1,
@@ -182,20 +182,20 @@ const styles = (props = null) =>
       backgroundColor: props !== null ? props.newheaderColor : 'transparent',
       width: '70%',
       height: scale(40),
-      borderRadius: 0,
+      borderRadius: 10,
       justifyContent: 'center',
       alignItems: 'center',
       alignSelf: 'center'
     },
     placeHolderContainer: {
-      backgroundColor: props != null ? props.cartContainer : '#B8B8B8',
-      borderRadius: 0,
+      backgroundColor: props != null ? props.cartContainer : '#A39C8F',
+      borderRadius: 16,
       elevation: 3,
       marginBottom: 12,
       padding: 12
     },
     placeHolderFadeColor: {
-      backgroundColor: props != null ? props.gray : '#B8B8B8'
+      backgroundColor: props != null ? props.gray : '#A39C8F'
     },
     height100: {
       height: 100
@@ -227,7 +227,7 @@ const styles = (props = null) =>
     },
     labelButton: {
       marginRight: 10,
-      borderRadius: 0,
+      borderRadius: 10,
       width: '22%',
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: props !== null ? props.horizontalLine : 'transparent',
@@ -236,7 +236,7 @@ const styles = (props = null) =>
     },
     activeLabel: {
       marginRight: 10,
-      borderRadius: 0,
+      borderRadius: 10,
       backgroundColor: props !== null ? props.main : 'transparent',
       width: '22%',
       //borderWidth: 2,
@@ -246,7 +246,7 @@ const styles = (props = null) =>
       height: scale(30)
     },
     headerContainer: {
-      backgroundColor: props !== null ? props.themeBackground : '#6FCF97',
+      backgroundColor: props !== null ? props.themeBackground : '#2B9E96',
       borderBottomRightRadius: 20,
       borderBottomLeftRadius: 20,
       ...alignment.PLsmall,
@@ -275,8 +275,8 @@ const styles = (props = null) =>
       alignItems: 'center'
     },
     changeAddressBtn: {
-      borderRadius: 0,
-      backgroundColor: props != null ? props.main : '#B8B8B8',
+      borderRadius: 10,
+      backgroundColor: props != null ? props.main : '#A39C8F',
       width: '40%',
       justifyContent: 'center',
       alignItems: 'center',
@@ -292,15 +292,15 @@ const styles = (props = null) =>
       alignItems: 'flex-end'
     },
     locationIcon: {
-      backgroundColor: props != null ? props.newBorderColor : '#E5E7EB',
+      backgroundColor: props != null ? props.newBorderColor : '#D8D0BE',
       width: scale(30),
       height: scale(30),
-      borderRadius: 0,
+      borderRadius: 10,
       justifyContent: 'center',
       alignItems: 'center',
       marginTop: scale(10),
       borderWidth: 1,
-      borderColor: props?.iconBackground || '#E5E7EB'
+      borderColor: props?.iconBackground || '#D8D0BE'
     },
     pickupButton: {
       backgroundColor: props !== null ? props.color3 : 'transparent',
@@ -308,7 +308,7 @@ const styles = (props = null) =>
       alignItems: 'center',
       flexDirection: 'row',
       height: scale(40),
-      borderRadius: 0,
+      borderRadius: 10,
       borderWidth: 1,
       borderColor: props !== null ? props.borderColor : 'black',
       width: '70%',
@@ -317,7 +317,7 @@ const styles = (props = null) =>
     applyButton: {
       fontSize: 20,
       fontWeight: '500',
-      color: props != null ? props.newFontcolor : '#E5E7EB'
+      color: props != null ? props.newFontcolor : '#D8D0BE'
     }
   })
 export default styles

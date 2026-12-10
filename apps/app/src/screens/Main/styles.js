@@ -22,7 +22,7 @@ const styles = (props = null, hasActiveOrders = false) =>
     mainItem: {
       padding: 12,
       borderWidth: 1,
-      borderColor: '#E5E7EB',
+      borderColor: '#D8D0BE',
       width: windowWidth / 2 - 30,
       borderRadius: 8,
       justifyContent: 'space-between'
@@ -52,7 +52,7 @@ const styles = (props = null, hasActiveOrders = false) =>
       marginLeft: scale(10),
       marginRight: scale(10),
       marginBottom: scale(10),
-      borderRadius: 0,
+      borderRadius: 10,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
@@ -60,7 +60,7 @@ const styles = (props = null, hasActiveOrders = false) =>
       ...alignment.PLmedium,
       ...alignment.PRmedium,
       borderWidth: scale(2),
-      borderColor: props != null ? props?.horizontalLine : '#E4E1DD'
+      borderColor: props != null ? props?.horizontalLine : '#D8D0BE'
     },
     addNewAddressbtn: {
       padding: scale(5),
@@ -76,7 +76,7 @@ const styles = (props = null, hasActiveOrders = false) =>
       backgroundColor: props !== null ? props?.newheaderColor : 'transparent',
       width: '100%',
       height: scale(44),
-      borderRadius: 0,
+      borderRadius: 10,
       justifyContent: 'center',
       alignItems: 'center',
       alignSelf: 'center'
@@ -99,7 +99,7 @@ const styles = (props = null, hasActiveOrders = false) =>
       zIndex: 999,
       shadowOpacity: 0,
       borderWidth: scale(2),
-      borderColor: props != null ? props?.horizontalLine : '#E4E1DD'
+      borderColor: props != null ? props?.horizontalLine : '#D8D0BE'
     },
     addressTextContainer: {
       display: 'flex',
@@ -122,14 +122,14 @@ const styles = (props = null, hasActiveOrders = false) =>
       position: 'relative'
     },
     placeHolderContainer: {
-      backgroundColor: props != null ? props?.cartContainer : '#B8B8B8',
+      backgroundColor: props != null ? props?.cartContainer : '#A39C8F',
       borderRadius: scale(3),
       elevation: scale(3),
       marginBottom: scale(12),
       padding: scale(12)
     },
     brandsPlaceHolderContainer: {
-      backgroundColor: props != null ? props?.cartContainer : '#B8B8B8',
+      backgroundColor: props != null ? props?.cartContainer : '#A39C8F',
       borderRadius: scale(3),
       paddingHorizontal: scale(20)
     },
@@ -140,7 +140,7 @@ const styles = (props = null, hasActiveOrders = false) =>
       height: scale(80)
     },
     placeHolderFadeColor: {
-      backgroundColor: props != null ? props?.fontSecondColor : '#B8B8B8'
+      backgroundColor: props != null ? props?.fontSecondColor : '#A39C8F'
     },
     emptyViewContainer: {
       flex: 1,
@@ -156,7 +156,7 @@ const styles = (props = null, hasActiveOrders = false) =>
       alignItems: 'center',
       padding: scale(15),
       marginTop: scale(30),
-      borderColor: props !== null ? props?.gray200 : '#E5E7EB',
+      borderColor: props !== null ? props?.gray200 : '#D8D0BE',
       borderWidth: scale(1),
       borderRadius: scale(10)
     },
@@ -182,8 +182,6 @@ const styles = (props = null, hasActiveOrders = false) =>
       textAlignVertical: 'bottom',
       fontSize: scale(14),
       textAlign: 'left',
-      textTransform: 'uppercase',
-      letterSpacing: 0.4
     },
     addressDetail: {
       alignSelf: 'flex-end',

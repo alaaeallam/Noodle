@@ -14,7 +14,7 @@ const styles = (props = null) =>
     shadow: {
       shadowOffset: { width: 0, height: scale(2) },
       shadowColor: theme.Pink.black,
-      shadowOpacity: 0.3,
+      shadowOpacity: 0.1,
       shadowRadius: scale(1),
       elevation: 5,
       borderWidth: 0.4,

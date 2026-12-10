@@ -351,10 +351,10 @@ const allowedLocationStyles = StyleSheet.create({
     lineHeight: 24
   },
   button: {
-    backgroundColor: '#FF1D02',
+    backgroundColor: '#006B64',
     paddingHorizontal: 30,
     paddingVertical: 15,
-    borderRadius: 0
+    borderRadius: 10
   },
   buttonText: {
     color: '#fff',

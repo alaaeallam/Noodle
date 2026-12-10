@@ -86,11 +86,9 @@ function MyOrders(props) {
       ),
       headerTitle: t('titleOrders'),
       headerTitleAlign: 'center',
-      headerTitleStyle: {
+      headerTitleStyle: { fontFamily: fontStyles.title,
         color: currentTheme.newFontcolor,
         fontFamily: fontStyles.Anton,
-        textTransform: 'uppercase',
-        letterSpacing: 0.2
       },
       headerTitleContainerStyle: {
         marginTop: '2%',
@@ -118,7 +116,6 @@ function MyOrders(props) {
           <TextDefault
             H4
             bolder
-            uppercase
             textColor={isSelected ? currentTheme.newFontcolor : currentTheme.gray500}>
             {t(text)}
           </TextDefault>
