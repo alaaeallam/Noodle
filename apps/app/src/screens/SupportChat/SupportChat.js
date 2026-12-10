@@ -1,4 +1,4 @@
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -23,6 +23,7 @@ import ErrorView from '../../components/ErrorView/ErrorView'
 
 const CHATWOOT_BASE_URL = 'https://support.alaaeallam.com'
 const CHATWOOT_WEBSITE_TOKEN = 'wuG13WcpAa87r5EWziNZ4Fzu'
+const WIDGET_ORIGIN = 'https://foodapp.alaaeallam.com'
 
 export function normalizePhoneE164(raw) {
   const cleaned = String(raw || '')
@@ -50,11 +51,8 @@ function SupportChat(props) {
   const orderNo = props?.route?.params?.orderNo || null
   const isAr = (i18n.language || '').startsWith('ar')
   const chatwootLocale = isAr ? 'ar' : 'en'
-  const widgetUrl = `${CHATWOOT_BASE_URL}/widget?website_token=${CHATWOOT_WEBSITE_TOKEN}&locale=${chatwootLocale}`
 
   const [loading, setLoading] = useState(true)
-  const webViewRef = useRef(null)
-  const timersRef = useRef([])
 
   useFocusEffect(
     useCallback(() => {
@@ -108,77 +106,139 @@ function SupportChat(props) {
     })
   }, [props?.navigation, isAr, currentTheme.newFontcolor, currentTheme.newheaderBG, currentTheme.newIconColor])
 
-  const clearTimers = useCallback(() => {
-    timersRef.current.forEach((id) => clearTimeout(id))
-    timersRef.current = []
-  }, [])
-
-  useEffect(() => {
-    return () => {
-      clearTimers()
-    }
-  }, [clearTimers])
-
-  const buildIdentityMessages = useCallback(() => {
-    const messages = [{ event: 'set-locale', locale: chatwootLocale }]
-    if (isLoggedIn && profile?._id) {
-      const normalizedPhone = normalizePhoneE164(profile.phone)
-      messages.push({
-        event: 'set-user',
-        identifier: String(profile._id),
-        user: {
-          name: profile.name || undefined,
-          email: profile.email || undefined,
-          phone_number: normalizedPhone
+  const sdkHtml = useMemo(() => {
+    const normalizedPhone = isLoggedIn && profile?._id ? normalizePhoneE164(profile.phone) : undefined
+    const userPayload = isLoggedIn && profile?._id
+      ? {
+          identifier: String(profile._id),
+          user: {
+            name: profile.name || undefined,
+            email: profile.email || undefined,
+            phone_number: normalizedPhone
+          }
         }
-      })
-      messages.push({
-        event: 'set-custom-attributes',
-        customAttributes: {
+      : null
+    const customAttrs = isLoggedIn && profile?._id
+      ? {
           noodle_user_id: String(profile._id),
           noodle_phone: normalizedPhone || profile.phone || '',
           order_id: orderNo ? String(orderNo) : '',
           source: Platform.OS === 'ios' ? 'ios_app' : 'android_app'
         }
-      })
-    } else if (orderNo) {
-      messages.push({
-        event: 'set-custom-attributes',
-        customAttributes: {
-          order_id: String(orderNo),
-          source: Platform.OS === 'ios' ? 'ios_app' : 'android_app'
-        }
-      })
-    }
-    return messages
-  }, [chatwootLocale, isLoggedIn, orderNo, profile])
+      : orderNo
+        ? {
+            order_id: String(orderNo),
+            source: Platform.OS === 'ios' ? 'ios_app' : 'android_app'
+          }
+        : null
 
-  const injectUserIdentity = useCallback(() => {
-    clearTimers()
-    const messages = buildIdentityMessages()
-    const script = `
-      (function() {
+    return `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .woot-widget-holder {
+      position: fixed !important;
+      inset: 0 !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-height: 100% !important;
+      min-height: 100% !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+    }
+    .woot-widget-holder iframe {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: 100% !important;
+      min-height: 100% !important;
+      border-radius: 0 !important;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    (function () {
+      var userPayload = ${JSON.stringify(userPayload)};
+      var customAttrs = ${JSON.stringify(customAttrs)};
+      var locale = ${JSON.stringify(chatwootLocale)};
+
+      window.chatwootSettings = {
+        hideMessageBubble: true,
+        position: ${JSON.stringify(currentTheme.isRTL ? 'left' : 'right')},
+        locale: locale,
+        type: 'standard'
+      };
+
+      window.addEventListener('chatwoot:ready', function () {
         try {
-          var msgs = ${JSON.stringify(messages)};
-          for (var i = 0; i < msgs.length; i++) {
-            window.postMessage('chatwoot-widget:' + JSON.stringify(msgs[i]), '*');
+          if (window.$chatwoot) {
+            if (userPayload) {
+              window.$chatwoot.setUser(userPayload.identifier, userPayload.user);
+              if (customAttrs) {
+                window.$chatwoot.setCustomAttributes(customAttrs);
+              }
+            } else if (customAttrs) {
+              window.$chatwoot.setCustomAttributes(customAttrs);
+            }
+            window.$chatwoot.setLocale(locale);
+            window.$chatwoot.toggle('open');
           }
         } catch (e) {}
-      })();
-      true;
-    `
-    ;[500, 1500].forEach((delay) => {
-      const id = setTimeout(() => {
-        webViewRef.current?.injectJavaScript(script)
-      }, delay)
-      timersRef.current.push(id)
-    })
-  }, [buildIdentityMessages, clearTimers])
+        if (window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage('CHATWOOT_READY');
+        }
+      });
+
+      var d = document;
+      var g = d.createElement('script');
+      g.src = ${JSON.stringify(`${CHATWOOT_BASE_URL}/packs/js/sdk.js`)};
+      g.defer = true;
+      g.async = true;
+      g.onload = function () {
+        if (window.chatwootSDK) {
+          window.chatwootSDK.run({
+            websiteToken: ${JSON.stringify(CHATWOOT_WEBSITE_TOKEN)},
+            baseUrl: ${JSON.stringify(CHATWOOT_BASE_URL)}
+          });
+        }
+      };
+      d.body.appendChild(g);
+    })();
+  </script>
+</body>
+</html>`
+  }, [
+    chatwootLocale,
+    currentTheme.isRTL,
+    isLoggedIn,
+    orderNo,
+    profile?._id,
+    profile?.email,
+    profile?.name,
+    profile?.phone
+  ])
 
   const handleShouldStartLoad = useCallback((req) => {
     const url = req?.url || ''
     if (
       url.startsWith(CHATWOOT_BASE_URL) ||
+      url === WIDGET_ORIGIN ||
+      url === `${WIDGET_ORIGIN}/` ||
       url === 'about:blank' ||
       url.startsWith('data:') ||
       url.startsWith('blob:')
@@ -203,16 +263,19 @@ function SupportChat(props) {
       >
         <View style={{ flex: 1 }}>
           <WebView
-            ref={webViewRef}
-            source={{ uri: widgetUrl }}
+            originWhitelist={['*']}
+            source={{ html: sdkHtml, baseUrl: WIDGET_ORIGIN }}
             javaScriptEnabled
             domStorageEnabled
             sharedCookiesEnabled
             thirdPartyCookiesEnabled
-            startInLoadingState
+            onMessage={(event) => {
+              if (event?.nativeEvent?.data === 'CHATWOOT_READY') {
+                setLoading(false)
+              }
+            }}
             onLoadEnd={() => {
-              setLoading(false)
-              injectUserIdentity()
+              setTimeout(() => setLoading(false), 1500)
             }}
             onShouldStartLoadWithRequest={handleShouldStartLoad}
           />
