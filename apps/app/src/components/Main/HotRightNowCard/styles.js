@@ -6,7 +6,7 @@ const styles = (props = null) =>
     card: {
       backgroundColor: props != null ? props?.white : '#FFF',
       borderWidth: scale(2),
-      borderColor: props != null ? props?.borderColor : '#E4E1DD'
+      borderColor: props != null ? props?.borderColor : '#D8D0BE'
     },
     imageWrap: {
       height: scale(158),

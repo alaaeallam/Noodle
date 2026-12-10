@@ -18,7 +18,7 @@ const styles = (props = null) => {
     item: {
       height: '9.5%',
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: props !== null ? props.horizontalLine : '#9B9A9A',
+      borderBottomColor: props !== null ? props.horizontalLine : '#A39C8F',
       ...alignment.PBxSmall,
       ...alignment.MBxSmall
     },

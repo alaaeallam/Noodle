@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
   modalInput: (theme)=> ({
     height: scale(40),
     borderWidth: 1,
-    borderColor: theme != null ? theme.verticalLine : '#B8B8B8',
+    borderColor: theme != null ? theme.verticalLine : '#A39C8F',
     padding: 10,
     borderRadius: 6,
     color: theme !== null ? theme.newFontcolor : '#f9f9f9',

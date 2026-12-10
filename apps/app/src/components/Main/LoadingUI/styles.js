@@ -6,10 +6,10 @@ const styles = (props = null) =>
       backgroundColor: props != null ? props?.themeBackground : '#FFF'
     },
     placeHolderFadeColor: {
-      backgroundColor: props != null ? props?.gray : '#B8B8B8'
+      backgroundColor: props != null ? props?.gray : '#A39C8F'
     },
     placeHolderContainer: {
-      backgroundColor: props != null ? props?.cartContainer : '#B8B8B8',
+      backgroundColor: props != null ? props?.cartContainer : '#A39C8F',
       borderRadius: scale(3),
       elevation: scale(3),
       marginBottom: scale(12),
@@ -19,7 +19,7 @@ const styles = (props = null) =>
       height: scale(200)
     },
     brandsPlaceHolderContainer: {
-      backgroundColor: props != null ? props?.cartContainer : '#B8B8B8',
+      backgroundColor: props != null ? props?.cartContainer : '#A39C8F',
       borderRadius: scale(3),
       paddingHorizontal: scale(20)
     },

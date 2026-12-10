@@ -10,7 +10,7 @@ const styles = (props = null) =>
       backgroundColor: props != null ? props?.white : '#FFF',
       padding: scale(10),
       borderWidth: scale(2),
-      borderColor: props != null ? props?.borderColor : '#E4E1DD'
+      borderColor: props != null ? props?.borderColor : '#D8D0BE'
     },
     image: {
       width: scale(74),
@@ -24,7 +24,7 @@ const styles = (props = null) =>
       alignSelf: 'flex-start',
       paddingHorizontal: scale(7),
       paddingVertical: scale(3),
-      backgroundColor: props != null ? props?.primary : '#FF1D02',
+      backgroundColor: props != null ? props?.primary : '#006B64',
       marginBottom: scale(2)
     },
     badgeText: {

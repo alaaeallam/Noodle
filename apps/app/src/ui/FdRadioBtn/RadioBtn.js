@@ -24,7 +24,7 @@ function RadioButton(props) {
     width: size + size * DEFAULT_SIZE_MULTIPLIER,
     height: size + size * DEFAULT_SIZE_MULTIPLIER,
     borderRadius: (size + size * DEFAULT_SIZE_MULTIPLIER) / 2,
-    borderWidth: 1
+    borderWidth: 1.5
   }
 
   const innerStyle = {
@@ -35,7 +35,13 @@ function RadioButton(props) {
   }
 
   return (
-    <TouchableOpacity style={[styles.radio, outerStyle]} onPress={onPress}>
+    <TouchableOpacity
+      style={[styles.radio, outerStyle]}
+      onPress={onPress}
+      accessibilityRole='radio'
+      accessibilityState={{ checked: !!isSelected }}
+      hitSlop={14}
+    >
       {isSelected ? <View style={innerStyle} {...props} /> : null}
     </TouchableOpacity>
   )

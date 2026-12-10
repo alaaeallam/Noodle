@@ -9,14 +9,14 @@ const styles = (props = null) =>
   mainContainer: {
     width: '90%',
     alignSelf: 'center',
-    height: height * 0.07,
+    minHeight: scale(52),
     flexDirection: props?.isRTL ? 'row-reverse' : 'row',
     alignItems: 'center',
-    backgroundColor: 'transparent',
+    backgroundColor: '#FFFFFF',
     justifyContent: 'center',
-    borderRadius: scale(28),
+    borderRadius: 10,
     borderWidth: scale(1),
-    borderColor: props !== null ? props?.newIconColor : '#9B9A9A',
+    borderColor: props !== null ? props?.border : "#D8D0BE",
     gap: scale(15)
   }
   })

@@ -20,7 +20,7 @@ const styles = (props = null) =>
       paddingHorizontal: scale(20),
       paddingVertical: scale(13),
       borderTopWidth: scale(2),
-      borderTopColor: props?.horizontalLine || '#E4E1DD'
+      borderTopColor: props?.horizontalLine || '#D8D0BE'
     },
     index: {
       width: scale(24)
@@ -35,7 +35,7 @@ const styles = (props = null) =>
       height: scale(34),
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: props?.black || '#0A0A0A'
+      backgroundColor: props?.black || '#1D1B19'
     }
   })
 

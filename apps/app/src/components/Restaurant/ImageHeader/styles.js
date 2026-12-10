@@ -9,7 +9,7 @@ const styles = (props = null) =>
       flex: 1,
     },
     mainContainer: {
-      backgroundColor:  props != null ? props.cardBackground : '#181818',
+      backgroundColor:  props != null ? props.cardBackground : '#1D1B19',
       width: '100%',
       position: 'absolute',
       top: 0,
@@ -35,7 +35,7 @@ const styles = (props = null) =>
       zIndex: 1,
       backgroundColor: props != null ? props.menuBar : 'white',
       borderWidth: 1,
-      borderColor: props != null ? props.newBorderColor : '#F3F4F6'
+      borderColor: props != null ? props.newBorderColor : '#F1EBDA'
     },
     fixedViewNavigation: {
       width: '100%',
@@ -102,7 +102,7 @@ const styles = (props = null) =>
       flexDirection: 'row',
       justifyContent: 'space-evenly',
       alignSelf: 'center',
-      backgroundColor: '#F3F4F6',
+      backgroundColor: '#F1EBDA',
       padding: 10,
       marginBottom: 10,
       width: '100%'
@@ -142,17 +142,17 @@ const styles = (props = null) =>
       gap: scale(10),
       marginTop: scale(10),
       padding: scale(10),
-      backgroundColor: props != null ? props.black : '#0A0A0A'
+      backgroundColor: props != null ? props.black : '#1D1B19'
     },
     lastOrderBtn: {
       height: scale(30),
       paddingHorizontal: scale(12),
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: props != null ? props.primary : '#FF1D02'
+      backgroundColor: props != null ? props.primary : '#006B64'
     },
     seeReviewsBtn: {
-      backgroundColor: props != null ? props.newButtonBackground : '#F3FFEE',
+      backgroundColor: props != null ? props.newButtonBackground : '#DDEEEA',
       paddingTop: 8,
       paddingBottom: 8,
       paddingLeft: 16,
@@ -176,7 +176,7 @@ const styles = (props = null) =>
     },
     activeHeader: {
       borderBottomWidth: scale(3),
-      borderBottomColor: props != null ? props.primary : '#FF1D02'
+      borderBottomColor: props != null ? props.primary : '#006B64'
     },
     heading: {
       fontWeight: 'bold'

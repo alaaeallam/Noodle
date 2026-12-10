@@ -22,7 +22,7 @@ const styles = (props = null) =>
       paddingTop: scale(20),
       paddingBottom: scale(20),
       borderWidth: scale(1),
-      borderColor: props !== null ? props?.customBorder : '#E5E7EB',
+      borderColor: props !== null ? props?.customBorder : '#D8D0BE',
       flex: 1,
       justifyContent: 'center',
     },
@@ -51,10 +51,10 @@ const styles = (props = null) =>
       borderColor: props !== null ? props?.iconColor : '#717171'
     },
     btnDelete: {
-      borderColor: props !== null ? props?.red600 : '#DC2626'
+      borderColor: props !== null ? props?.red600 : '#B5482E'
     },
     btnEdit: {
-      borderColor: props !== null ? props?.linkColor : '#FF1D02'
+      borderColor: props !== null ? props?.linkColor : '#006B64'
     }
   });
 

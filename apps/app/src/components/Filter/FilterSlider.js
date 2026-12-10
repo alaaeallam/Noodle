@@ -78,7 +78,7 @@ const Filters = ({ filters, setFilters, applyFilters, onClose }) => {
           ))}
         </ScrollView>
 
-        <View style={{ height: 1, backgroundColor: '#D1D5DB', marginBottom: 10 }}  />
+        <View style={{ height: 1, backgroundColor: '#D8D0BE', marginBottom: 10 }}  />
       </View>
     ))}
 

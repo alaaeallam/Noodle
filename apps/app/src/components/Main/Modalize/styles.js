@@ -21,7 +21,7 @@ const styles = (props = null, hasActiveOrders = false) =>
     mainItem: {
       padding: 12,
       borderWidth: 1,
-      borderColor: '#E5E7EB',
+      borderColor: '#D8D0BE',
       width: windowWidth / 2 - 30,
       borderRadius: 8,
       justifyContent: 'space-between'
@@ -87,7 +87,7 @@ const styles = (props = null, hasActiveOrders = false) =>
       ...alignment.PTlarge
     },
     modal: {
-      backgroundColor: props != null ? props?.cardBackground : '#181818',
+      backgroundColor: props != null ? props?.cardBackground : '#1D1B19',
       paddingTop: scale(10),
       borderTopEndRadius: scale(20),
       borderTopStartRadius: scale(20),
@@ -113,14 +113,14 @@ const styles = (props = null, hasActiveOrders = false) =>
       position: 'relative'
     },
     placeHolderContainer: {
-      backgroundColor: props != null ? props?.cartContainer : '#B8B8B8',
+      backgroundColor: props != null ? props?.cartContainer : '#A39C8F',
       borderRadius: scale(3),
       elevation: scale(3),
       marginBottom: scale(12),
       padding: scale(12)
     },
     brandsPlaceHolderContainer: {
-      backgroundColor: props != null ? props?.cartContainer : '#B8B8B8',
+      backgroundColor: props != null ? props?.cartContainer : '#A39C8F',
       borderRadius: scale(3),
       paddingHorizontal: scale(20)
     },
@@ -131,7 +131,7 @@ const styles = (props = null, hasActiveOrders = false) =>
       height: scale(80)
     },
     placeHolderFadeColor: {
-      backgroundColor: props != null ? props?.fontSecondColor : '#B8B8B8'
+      backgroundColor: props != null ? props?.fontSecondColor : '#A39C8F'
     },
     emptyViewContainer:{
       flex: 1,
@@ -147,7 +147,7 @@ const styles = (props = null, hasActiveOrders = false) =>
       alignItems: 'center',
       padding: scale(15),
       marginTop: scale(30),
-      borderColor: props !== null ? props?.gray200 : '#E5E7EB',
+      borderColor: props !== null ? props?.gray200 : '#D8D0BE',
       borderWidth:scale(1),
       borderRadius:scale(10)
     },

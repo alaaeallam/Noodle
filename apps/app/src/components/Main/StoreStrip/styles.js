@@ -9,14 +9,14 @@ const styles = (props = null) =>
       gap: scale(10),
       paddingVertical: scale(11),
       paddingHorizontal: scale(20),
-      backgroundColor: '#141414',
+      backgroundColor: '#1D1B19',
       borderTopWidth: scale(2),
-      borderTopColor: props?.primary || '#FF1D02'
+      borderTopColor: props?.primary || '#006B64'
     },
     dot: {
       width: scale(9),
       height: scale(9),
-      backgroundColor: props?.primary || '#FF1D02'
+      backgroundColor: props?.primary || '#006B64'
     },
     switchLabel: {
       marginLeft: props?.isRTL ? 0 : 'auto',

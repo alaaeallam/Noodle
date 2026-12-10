@@ -24,7 +24,7 @@ import { theme } from '../../../utils/themeColors'
 import { HeaderBackButton } from '@react-navigation/elements'
 import UserContext from '../../../context/User'
 
-const rippleColor = '#6FCF97'
+const rippleColor = 'rgba(43, 158, 150, 0.2)' // turquoise ripple
 function BackButton(props) {
   const navigation = useNavigation()
   if (props?.icon === 'leftArrow') {

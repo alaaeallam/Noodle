@@ -16,9 +16,9 @@ const styles = (props = null) =>
       height:scale(50) 
     },
     suggestItemImgContainer:{
-      backgroundColor: '#F3F4F6',
+      backgroundColor: '#F1EBDA',
       borderWidth:1,
-      borderColor:'#E5E7EB',
+      borderColor:'#D8D0BE',
       borderRadius:8,
       padding:scale(4),
      
@@ -26,14 +26,14 @@ const styles = (props = null) =>
     divider:{
       width:scale(1),
       height:scale(15),
-      backgroundColor: props !== null ? props?.verticalLine : '#D1D5DB'
+      backgroundColor: props !== null ? props?.verticalLine : '#D8D0BE'
     },
     actionContainer: {
       width: '30%',
       flexDirection: props?.isRTL ? 'row-reverse' : 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      backgroundColor: props !== null ? props?.newBorderColor : '#F3F4F6',
+      backgroundColor: props !== null ? props?.newBorderColor : '#F1EBDA',
       borderRadius:40,
       borderWidth:1,
       borderColor:props !== null ? props?.iconBackground: '#fcfcfc',
@@ -49,7 +49,7 @@ const styles = (props = null) =>
       backgroundColor: '#fff',
     },
     plusBtn:{
-      backgroundColor: '#111827',
+      backgroundColor: '#1D1B19',
     },
     actionContainerView: {    
       justifyContent: 'center',
@@ -61,7 +61,7 @@ const styles = (props = null) =>
     },
     itemsDropdown:{
       borderLeftWidth:2.5,
-      borderColor:'#D1D5DB',
+      borderColor:'#D8D0BE',
       paddingLeft:scale(8),
       marginVertical:scale(3)
     }

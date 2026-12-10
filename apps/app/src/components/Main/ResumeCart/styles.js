@@ -11,7 +11,7 @@ const styles = (props = null) =>
       padding: scale(10),
       backgroundColor: props?.white || '#FFF',
       borderWidth: scale(2),
-      borderColor: props?.black || '#0A0A0A'
+      borderColor: props?.black || '#1D1B19'
     },
     image: {
       width: scale(42),
@@ -27,7 +27,7 @@ const styles = (props = null) =>
       marginRight: props?.isRTL ? 'auto' : 0,
       height: scale(34),
       paddingHorizontal: scale(14),
-      backgroundColor: props?.black || '#0A0A0A',
+      backgroundColor: props?.black || '#1D1B19',
       justifyContent: 'center',
       alignItems: 'center'
     }

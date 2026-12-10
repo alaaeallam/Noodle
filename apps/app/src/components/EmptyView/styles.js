@@ -1,6 +1,7 @@
 import { scale } from '../../utils/scaling'
 import { StyleSheet } from 'react-native'
 import { alignment } from '../../utils/alignment'
+import { buttonStyles } from '../../theme/components'
 
 const styles = (props = null) =>
   StyleSheet.create({
@@ -24,9 +25,9 @@ const styles = (props = null) =>
       ...alignment.Plarge
     },
     emptyButton: {
-      backgroundColor: props !== null ? props?.newheaderColor : '#FF1D02',
+      ...buttonStyles.base,
+      ...buttonStyles.primary,
       width: '85%',
-      height: scale(54),
       justifyContent: 'center',
       alignItems: 'center',
       alignSelf: 'center'

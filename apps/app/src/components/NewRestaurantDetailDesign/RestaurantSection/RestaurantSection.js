@@ -39,7 +39,7 @@ const SkeletonPlaceholder = ({ style, currentTheme }) => {
     <Animated.View
       style={[
         {
-          backgroundColor: currentTheme?.gray || '#B8B8B8',
+          backgroundColor: currentTheme?.gray || '#A39C8F',
           borderRadius: 4,
           opacity: animatedOpacity
         },

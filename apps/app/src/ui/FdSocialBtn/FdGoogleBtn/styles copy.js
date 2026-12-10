@@ -7,7 +7,7 @@ export default {
   mainContainer: {
     width: '100%',
     height: height * 0.07,
-    backgroundColor: '#b71c1c',
+    backgroundColor: '#B5482E',
     flexDirection: 'row',
     alignItems: 'center',
     borderRadius: 10,

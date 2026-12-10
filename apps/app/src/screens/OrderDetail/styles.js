@@ -63,18 +63,14 @@ const styles = (props = null) =>
       borderTopWidth: StyleSheet.hairlineWidth
     }),
     cancelButtonContainer: theme => ({
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderColor: theme.red600,
-      borderWidth: 1,
-      borderRadius: 0
+      borderColor: theme.carnelian,
+      borderWidth: 1.5,
+      borderRadius: 10
     }),
     dismissButtonContainer: theme => ({
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderColor: theme.red600,
-      borderWidth: 1,
-      borderRadius: 0
+      borderColor: theme.deepTurquoise,
+      borderWidth: 1.5,
+      borderRadius: 10
     })
   })
 export default styles

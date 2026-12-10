@@ -7,14 +7,14 @@ const styles = (props = null) =>
       backgroundColor: props?.white || '#FFF'
     },
     handle: {
-      backgroundColor: props?.horizontalLine || '#E4E1DD'
+      backgroundColor: props?.horizontalLine || '#D8D0BE'
     },
     header: {
       paddingHorizontal: scale(20),
       paddingTop: scale(18),
       paddingBottom: scale(14),
       borderBottomWidth: scale(2),
-      borderBottomColor: props?.horizontalLine || '#E4E1DD'
+      borderBottomColor: props?.horizontalLine || '#D8D0BE'
     },
     row: {
       flexDirection: props?.isRTL ? 'row-reverse' : 'row',
@@ -23,10 +23,10 @@ const styles = (props = null) =>
       paddingHorizontal: scale(20),
       paddingVertical: scale(15),
       borderBottomWidth: scale(2),
-      borderBottomColor: props?.horizontalLine || '#E4E1DD'
+      borderBottomColor: props?.horizontalLine || '#D8D0BE'
     },
     rowActive: {
-      backgroundColor: props?.newButtonBackground || '#FFF3F1'
+      backgroundColor: props?.newButtonBackground || '#DDEEEA'
     },
     details: {
       flex: 1,

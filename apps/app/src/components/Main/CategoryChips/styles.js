@@ -17,10 +17,10 @@ const styles = (props = null) =>
       justifyContent: 'center',
       alignItems: 'center',
       borderWidth: scale(1),
-      borderColor: props != null ? props?.black : '#0A0A0A'
+      borderColor: props != null ? props?.black : '#1D1B19'
     },
     chipActive: {
-      backgroundColor: props != null ? props?.black : '#0A0A0A'
+      backgroundColor: props != null ? props?.black : '#1D1B19'
     },
     chipInactive: {
       backgroundColor: props != null ? props?.cardBackground : '#fff'

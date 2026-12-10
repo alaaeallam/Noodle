@@ -112,12 +112,12 @@ function NewRestaurantCard(props) {
           { width: '100%', height: '100%' },
           Platform.OS === 'android' && {
             overflow: 'hidden',
-            borderRadius: 0
+            borderRadius: 16
           }
         ]}
         activeOpacity={0.8}
         onPress={handleRestaurantClick}
-        rippleContainerBorderRadius={0}
+        rippleContainerBorderRadius={16}
         rippleDuration={Platform.OS === 'android' ? 300 : 400}
         rippleSize={Platform.OS === 'android' ? 150 : 200}
         disabled={false}
@@ -127,8 +127,8 @@ function NewRestaurantCard(props) {
             styles().container,
             {
               backgroundColor: 'white',
-              borderRadius: 0,
-              borderWidth: 2,
+              borderRadius: 16,
+              borderWidth: 1,
               borderColor: currentTheme.borderColor,
               marginBottom: 5
             }

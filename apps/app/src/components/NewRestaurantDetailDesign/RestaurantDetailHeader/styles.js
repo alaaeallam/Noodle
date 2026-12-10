@@ -10,7 +10,7 @@ const styles = (props = null) =>
     mainContainer: {
       width: '100%',
       height: '100%',
-      backgroundColor: props?.cardBackground ?? '#181818'
+      backgroundColor: props?.cardBackground ?? '#1D1B19'
     },
     imageContainer: {
       width: '100%',
@@ -104,7 +104,7 @@ const styles = (props = null) =>
       gap: scale(8)
     },
     reviewButton: {
-      backgroundColor: props?.newButtonBackground ?? '#F3FFEE',
+      backgroundColor: props?.newButtonBackground ?? '#DDEEEA',
       borderRadius: scale(4),
       paddingVertical: scale(8),
       paddingHorizontal: scale(12)
@@ -121,7 +121,7 @@ const styles = (props = null) =>
       gap: scale(5)
     },
     statusButton: {
-      backgroundColor: props?.newButtonBackground ?? '#F3FFEE',
+      backgroundColor: props?.newButtonBackground ?? '#DDEEEA',
       borderRadius: scale(4),
       paddingVertical: scale(8),
       paddingHorizontal: scale(12)

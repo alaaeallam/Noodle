@@ -28,7 +28,7 @@ const styles = (backColor) =>
     absoluteContainer: {
       width: verticalScale(15),
       height: verticalScale(15),
-      backgroundColor: '#111827',
+      backgroundColor: '#006B64', // deep turquoise cart badge
       justifyContent: 'center',
       alignItems: 'center',
       borderRadius: scale(15),

@@ -23,7 +23,7 @@ const styles = (props = null) =>
     badge: {
       paddingHorizontal: scale(8),
       paddingVertical: scale(3),
-      backgroundColor: props != null ? props?.black : '#0A0A0A'
+      backgroundColor: props != null ? props?.black : '#1D1B19'
     },
     badgeText: {
       fontSize: scale(10)

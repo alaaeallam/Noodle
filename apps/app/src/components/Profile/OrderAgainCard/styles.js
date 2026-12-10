@@ -12,11 +12,11 @@ const styles = (props = null) =>
       ...alignment.MRsmall,
       flex: 1,
       flexDirection: 'row',
-      borderColor: props != null ? props.customBorder : '#E5E7EB',
+      borderColor: props != null ? props.customBorder : '#D8D0BE',
       borderWidth: 1,
       borderTopRightRadius: 8,
       borderBottomRightRadius: 8,
-      backgroundColor: props != null ? props.cardBackground : '#181818',
+      backgroundColor: props != null ? props.cardBackground : '#1D1B19',
     },
 
     overlayContainer: {
@@ -38,7 +38,7 @@ const styles = (props = null) =>
       borderRadius: scale(16),
       backgroundColor: props != null ? props.menuBar : 'white',
       borderWidth: 1,
-      borderColor: props != null ? props.newBorderColor : '#F3F4F6'
+      borderColor: props != null ? props.newBorderColor : '#F1EBDA'
     },
     descriptionContainer: {
       paddingLeft: scale(10),

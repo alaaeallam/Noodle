@@ -7,7 +7,7 @@ const DARK_BORDER = 'rgba(255,255,255,.24)'
 const styles = (props = null) =>
   StyleSheet.create({
     container: {
-      backgroundColor: props?.black || '#0A0A0A',
+      backgroundColor: props?.black || '#1D1B19',
       paddingBottom: scale(12)
     },
     topRow: {
@@ -28,7 +28,7 @@ const styles = (props = null) =>
       flexShrink: 1
     },
     addressToLabel: {
-      color: props?.primary || '#FF1D02'
+      color: props?.primary || '#006B64'
     },
     addressText: {
       flexShrink: 1
@@ -45,7 +45,7 @@ const styles = (props = null) =>
     cartButton: {
       marginLeft: props?.isRTL ? 0 : 'auto',
       marginRight: props?.isRTL ? 'auto' : 0,
-      backgroundColor: props?.primary || '#FF1D02',
+      backgroundColor: props?.primary || '#006B64',
       borderWidth: 0
     },
     cartBadge: {
@@ -57,7 +57,7 @@ const styles = (props = null) =>
       paddingHorizontal: scale(3),
       backgroundColor: props?.white || '#FFF',
       borderWidth: scale(2),
-      borderColor: props?.black || '#0A0A0A',
+      borderColor: props?.black || '#1D1B19',
       justifyContent: 'center',
       alignItems: 'center'
     }

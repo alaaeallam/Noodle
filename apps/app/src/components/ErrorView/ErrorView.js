@@ -23,16 +23,17 @@ const ErrorView = ({ refetchFunctions = [] }) => {
 
   return (
     <ScrollView
-      contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}
+      style={{ backgroundColor: currentTheme.themeBackground }}
+      contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: 12, padding: 24 }}
       refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={currentTheme.deepTurquoise} colors={[currentTheme.deepTurquoise]} />
       }
     >
       <ErrorSvg fill={currentTheme.newIconColor} />
-      <TextDefault center H3 bolder textColor={currentTheme.newFontcolor}>
+      <TextDefault center H3 textColor={currentTheme.newFontcolor}>
         {t('somethingWentWrong')}
       </TextDefault>
-      <TextDefault center H4 textColor={currentTheme.newFontcolor}>
+      <TextDefault center H4 textColor={currentTheme.fontSecondColor}>
         {t('checkInternet')}
       </TextDefault>
     </ScrollView>

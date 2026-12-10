@@ -20,7 +20,7 @@ const styles = (props = null) =>
       shadowOpacity: 0.8,
       shadowRadius: verticalScale(2),
       elevation: 10,
-      backgroundColor: props !== null ? props?.themeBackground : '#a92d2d',
+      backgroundColor: props !== null ? props?.themeBackground : '#B5482E',
       justifyContent: 'center',
       alignItems: 'center'
     },
@@ -37,7 +37,7 @@ const styles = (props = null) =>
       backgroundColor: props !== null ? props?.newFontcolor :'#fafafa',
       justifyContent: 'center',
       alignItems: 'center',
-      borderRadius: 0
+      borderRadius: 6
     },
     quantity: {
       borderWidth: 1,
@@ -45,7 +45,7 @@ const styles = (props = null) =>
       paddingRight: scale(18),
       paddingTop: scale(10),
       paddingBottom: scale(10),
-      borderRadius: 0,
+      borderRadius: 10,
       borderColor: props !== null ? props?.newFontcolor :'#fafafa',
     },
     btnContainer: {
@@ -54,10 +54,10 @@ const styles = (props = null) =>
       backgroundColor: props !== null ? props?.main : 'black',
       justifyContent: 'center',
       alignItems: 'center',
-      borderRadius: 0
+      borderRadius: 10
     },
     btnContainerDisabled: {
-      backgroundColor: props !== null ? props?.gray500 : '#6B6B6B',
+      backgroundColor: props !== null ? props?.gray500 : '#6B655C',
       opacity: 0.6
     },
     // New styles for quantity
@@ -66,15 +66,15 @@ const styles = (props = null) =>
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      backgroundColor: props !== null ? props?.newBorderColor : '#F3F4F6',
-      borderRadius: 0,
+      backgroundColor: props !== null ? props?.newBorderColor : '#F1EBDA',
+      borderRadius: 10,
       borderWidth:1,
       borderColor:props !== null ? props?.iconBackground: '#fcfcfc',
     },
     actionContainerBtns: {
       width: scale(30),
       height:scale(30),
-      borderRadius: 0,
+      borderRadius: 6,
       alignItems: 'center',
      justifyContent:'center'
     },
@@ -82,7 +82,7 @@ const styles = (props = null) =>
       backgroundColor: '#fff',
     },
     plusBtn:{
-      backgroundColor: props !== null ? props?.black : '#0A0A0A',
+      backgroundColor: props !== null ? props?.black : '#1D1B19',
     },
     actionContainerView: {
       justifyContent: 'center',

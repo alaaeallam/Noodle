@@ -21,7 +21,7 @@ const styles = (props = null) =>
       paddingLeft: scale(17),
       paddingRight: scale(17),
       paddingBottom: scale(9),
-      borderColor: '#E5E7EB',
+      borderColor: '#D8D0BE',
       borderWidth: 1,
       flexGrow: 1
     },
@@ -35,7 +35,7 @@ const styles = (props = null) =>
       paddingBottom: 5,
       width: '85%',
       borderRadius: 16,
-      borderColor: '#E5E7EB',
+      borderColor: '#D8D0BE',
       borderWidth: 1,
       marginTop: 5
     }

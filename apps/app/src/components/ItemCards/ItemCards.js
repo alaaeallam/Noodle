@@ -67,13 +67,13 @@ const ItemCard = ({ item, onPressItem, restaurant, tagCart }) => {
             ]}
           />
           <View style={styles().popularMenuPrice}>
-            <Text style={{ color: '#1C1C1E', fontSize: scale(12) }}>
+            <Text style={{ color: '#1D1B19', fontSize: scale(12) }}>
               {`${configuration.currencySymbol} ${Number(item?.variations[0]?.price).toFixed(2)}`}
             </Text>
             {item?.variations[0]?.discounted > 0 && (
               <Text
                 style={{
-                  color: '#9CA3AF',
+                  color: '#A39C8F',
                   fontSize: scale(12),
                   textDecorationLine: 'line-through'
                 }}

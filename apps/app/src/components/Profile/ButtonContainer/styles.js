@@ -35,7 +35,7 @@ const styles = (props = null) =>
     line: {
       flex: 1,
       height: 1,
-      backgroundColor: props !== null ? props.color6 : '#9B9A9A',
+      backgroundColor: props !== null ? props.color6 : '#A39C8F',
       paddingTop: scale(1)
     },
     padding: {

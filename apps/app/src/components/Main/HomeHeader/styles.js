@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native'
 import { scale } from '../../../utils/scaling'
 
-const DARK_SURFACE = '#1C1C1C'
+const DARK_SURFACE = '#1D1B19'
 
 const styles = (props = null) =>
   StyleSheet.create({
     container: {
-      backgroundColor: props != null ? props?.headerBackground : '#0A0A0A',
+      backgroundColor: props != null ? props?.headerBackground : '#1D1B19',
       paddingHorizontal: scale(16),
       paddingBottom: scale(16)
     },
@@ -46,9 +46,9 @@ const styles = (props = null) =>
       minWidth: scale(18),
       height: scale(18),
       paddingHorizontal: scale(3),
-      backgroundColor: props != null ? props?.primary : '#FF1D02',
+      backgroundColor: props != null ? props?.primary : '#006B64',
       borderWidth: scale(2),
-      borderColor: props != null ? props?.headerBackground : '#0A0A0A',
+      borderColor: props != null ? props?.headerBackground : '#1D1B19',
       justifyContent: 'center',
       alignItems: 'center'
     },

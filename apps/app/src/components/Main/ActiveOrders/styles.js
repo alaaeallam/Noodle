@@ -117,7 +117,7 @@ const styles = (props = null) =>
       paddingLeft: scale(40)
     },
     minimizedTab: {
-      backgroundColor: props !== null ? props?.main : '#FF6B6B',
+      backgroundColor: props !== null ? props?.main : '#B5482E',
       borderRadius: scale(30),
       paddingHorizontal: scale(16),
       paddingVertical: scale(12),

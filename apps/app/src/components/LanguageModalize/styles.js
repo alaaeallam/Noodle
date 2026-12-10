@@ -26,7 +26,7 @@ const styles = (props = null) => {
       paddingTop: scale(20),
       paddingBottom: scale(10),
       borderWidth: scale(1),
-      borderColor: props !== null ? props?.customBorder : '#E5E7EB',
+      borderColor: props !== null ? props?.customBorder : '#D8D0BE',
       justifyContent: 'center',
       flex: 1,
       // ...alignment.Psmall,

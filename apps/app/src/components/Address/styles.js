@@ -31,7 +31,7 @@ const styles = (props = null) =>
       ...alignment.MTsmall
     },
     locationIcon:{
-      backgroundColor: props != null ? props?.themeBackground : '#E5E7EB',
+      backgroundColor: props != null ? props?.themeBackground : '#D8D0BE',
       width: 28,
       height: 28,
       borderRadius: 30,

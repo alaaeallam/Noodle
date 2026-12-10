@@ -71,7 +71,7 @@ const ItemRow = ({ theme, quantity, title, variationTitle, options = ['raita', '
           style={{
             width: scale(48),
             height: scale(64),
-            borderRadius: 0
+            borderRadius: 6
           }}
           source={image ? { uri: image } : require('../../../assets/images/food_placeholder.png')}
         ></Image>

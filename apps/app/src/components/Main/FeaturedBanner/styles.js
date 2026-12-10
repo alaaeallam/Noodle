@@ -5,7 +5,7 @@ const styles = (props = null) =>
   StyleSheet.create({
     container: {
       height: scale(200),
-      backgroundColor: props?.black || '#0A0A0A'
+      backgroundColor: props?.black || '#1D1B19'
     },
     overlay: {
       ...StyleSheet.absoluteFillObject,
@@ -30,7 +30,7 @@ const styles = (props = null) =>
       marginRight: props?.isRTL ? 'auto' : 0,
       height: scale(38),
       paddingHorizontal: scale(16),
-      backgroundColor: props?.primary || '#FF1D02',
+      backgroundColor: props?.primary || '#006B64',
       justifyContent: 'center',
       alignItems: 'center'
     },

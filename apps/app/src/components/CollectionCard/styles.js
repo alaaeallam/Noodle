@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native'
 const styles = (props = null) =>
   StyleSheet.create({
     collectionCard: {
-      backgroundColor: props != null ? props?.cardBackground : '#181818',
+      backgroundColor: props != null ? props?.cardBackground : '#1D1B19',
       height: 130,
       width: 100,
       borderRadius: 8,

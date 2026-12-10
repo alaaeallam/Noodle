@@ -23,7 +23,7 @@ const styles = (props = null) => {
       paddingTop: scale(20),
       paddingBottom: scale(20),
       borderWidth: 1,
-      borderColor: props !== null ? props.customBorder : '#E5E7EB',
+      borderColor: props !== null ? props.customBorder : '#D8D0BE',
       justifyContent: 'center'
     },
     flexRow: {
@@ -62,10 +62,10 @@ const styles = (props = null) => {
       borderWidth: 1,
     },
     btnCancel: {
-      borderColor: props !== null ? props.linkColor : '#FF1D02'
+      borderColor: props !== null ? props.linkColor : '#006B64'
     },
     btnLogout: {
-      borderColor: props !== null ? props.red600 : '#DC2626'
+      borderColor: props !== null ? props.red600 : '#B5482E'
     },
   })
 }

@@ -255,17 +255,15 @@ const Reviews = ({ navigation, route }) => {
             {Object.keys(sortingParams).map((key) => (
               <Button
                 key={key}
-                textProps={{ textColor: currentTheme.color4 }}
+                variant={sortBy === key ? 'primary' : 'secondary'}
                 buttonProps={{ onPress: () => setSortBy(key) }}
                 text={sortingParams[key]}
                 textStyles={styles.text}
                 buttonStyles={{
-                  backgroundColor:
-                    sortBy === key
-                      ? currentTheme.primary
-                      : currentTheme.gray200,
-                  margin: scale(10),
-                  borderRadius: scale(10)
+                  minHeight: scale(40),
+                  paddingHorizontal: scale(16),
+                  margin: scale(6),
+                  borderRadius: 999
                 }}
               />
             ))}

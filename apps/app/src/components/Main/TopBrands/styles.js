@@ -32,7 +32,7 @@ const styles = (props = null) =>
       ...alignment.MRmedium
     },
     brandImgContainer: {
-      backgroundColor: '#F3F4F6',
+      backgroundColor: '#F1EBDA',
       borderWidth: 1,
       borderColor: '#767676',
       borderRadius: 8
@@ -51,10 +51,10 @@ const styles = (props = null) =>
       ...alignment.PBlarge
     },
     placeHolderFadeColor: {
-      backgroundColor: props != null ? props?.fontSecondColor : '#B8B8B8'
+      backgroundColor: props != null ? props?.fontSecondColor : '#A39C8F'
     },
     brandsPlaceHolderContainer: {
-      backgroundColor: props != null ? props?.cartContainer : '#B8B8B8',
+      backgroundColor: props != null ? props?.cartContainer : '#A39C8F',
       borderRadius: scale(3),
       paddingHorizontal: scale(20)
     },
@@ -69,7 +69,7 @@ const styles = (props = null) =>
       // marginHorizontal: scale(10),
     },
     seeAllBtn: {
-      backgroundColor: props != null ? props?.newButtonBackground : '#F3FFEE',
+      backgroundColor: props != null ? props?.newButtonBackground : '#DDEEEA',
       borderRadius: 4,
       paddingTop: 8,
       paddingBottom: 8,

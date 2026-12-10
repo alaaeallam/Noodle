@@ -502,9 +502,9 @@ export default function SearchModal({
                     paddingHorizontal: 16,
                     alignItems: 'center'
                   }}>
-                    <Ionicons name="alert-circle-outline" size={24} color="#FF6B6B" />
+                    <Ionicons name="alert-circle-outline" size={24} color="#B5482E" />
                     <TextDefault 
-                      textColor="#FF6B6B"
+                      textColor="#B5482E"
                       style={{ fontSize: 14, marginTop: 8, textAlign: 'center' }}
                     >
                       {error}

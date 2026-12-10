@@ -38,10 +38,10 @@ const styles = (props = null) =>
       backgroundColor: props != null ? props?.themeBackground : '#FFF'
     },
     placeHolderFadeColor: {
-      backgroundColor: props != null ? props?.fontSecondColor : '#B8B8B8'
+      backgroundColor: props != null ? props?.fontSecondColor : '#A39C8F'
     },
     placeHolderContainer: {
-      backgroundColor: props != null ? props?.cartContainer : '#B8B8B8',
+      backgroundColor: props != null ? props?.cartContainer : '#A39C8F',
       borderRadius: scale(3),
       elevation: scale(3),
       marginBottom: scale(12),
@@ -63,7 +63,7 @@ const styles = (props = null) =>
       gap: 10
     },
     seeAllBtn: {
-      backgroundColor: props != null ? props?.newButtonBackground : '#F3FFEE',
+      backgroundColor: props != null ? props?.newButtonBackground : '#DDEEEA',
       borderRadius: 4,
       paddingTop: 8,
       paddingBottom: 8,

@@ -65,7 +65,7 @@ const styles = (props = null) =>
       alignItems: 'flex-end'
     },
     subContainerButton: {
-      backgroundColor: props !== null ? props?.newheaderColor : '#FF1D02',
+      backgroundColor: props !== null ? props?.newheaderColor : '#006B64',
       ...alignment.MTxSmall,
       width: '70%',
       height: verticalScale(38),
@@ -100,7 +100,7 @@ const styles = (props = null) =>
     },
     subContainer: {
       flex: 1,
-      backgroundColor: props !== null ? props?.cardBackground : '#F3F4F6',
+      backgroundColor: props !== null ? props?.cardBackground : '#F1EBDA',
       borderColor: props !== null ? props?.customBorder : '#fff',
       borderWidth: scale(2),
       elevation: 0,
@@ -151,10 +151,10 @@ const styles = (props = null) =>
       justifyContent: 'space-between',
       width: '100%',
       height: scale(50)
-      //backgroundColor: props !== null ? props?.gray200 : '#F3F4F6'
+      //backgroundColor: props !== null ? props?.gray200 : '#F1EBDA'
     },
     starsStyle: {
-      borderColor: props !== null ? props?.newheaderColor : '#FF1D02',
+      borderColor: props !== null ? props?.newheaderColor : '#006B64',
       borderWidth: 1,
       borderRadius: 5,
       justifyContent: 'center',

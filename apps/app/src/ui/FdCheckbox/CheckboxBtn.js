@@ -13,6 +13,9 @@ function CheckboxBtn(props) {
   return (
     <TouchableOpacity
       onPress={props?.onPress}
+      accessibilityRole='checkbox'
+      accessibilityState={{ checked: !!props?.checked }}
+      hitSlop={14}
       style={[
         styles(currentTheme).mainContainer,
         props?.checked

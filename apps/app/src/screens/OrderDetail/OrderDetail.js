@@ -291,12 +291,12 @@ function OrderDetail(props) {
         <PriceRow theme={currentTheme} title={t('total')} currency={configuration.currencySymbol} price={total.toFixed(2)} />
         {isOrderCancelable && (
           <View style={{ margin: scale(20) }}>
-            <Button disabled={false} text={t('cancelOrder')} buttonProps={{ onPress: cancelModalToggle }} buttonStyles={styles().cancelButtonContainer(currentTheme)} textProps={{ textColor: currentTheme.red600 }} textStyles={{ ...alignment.Pmedium }} />
+            <Button variant='secondary' disabled={false} text={t('cancelOrder')} buttonProps={{ onPress: cancelModalToggle }} buttonStyles={styles().cancelButtonContainer(currentTheme)} textProps={{ textColor: currentTheme.carnelian }} />
           </View>
         )}
         {[ORDER_STATUS_ENUM.ACCEPTED, ORDER_STATUS_ENUM.ASSIGNED, ORDER_STATUS_ENUM.PICKED].includes(order?.orderStatus) && (
           <View style={{ margin: scale(20) }}>
-            <Button disabled={false} text={t('getHelp')} buttonProps={{ onPress: () => navigation.navigate('Help') }} buttonStyles={styles().dismissButtonContainer(currentTheme)} textProps={{ textColor: currentTheme.black }} textStyles={{ ...alignment.Pmedium }} />
+            <Button variant='secondary' disabled={false} text={t('getHelp')} buttonProps={{ onPress: () => navigation.navigate('Help') }} buttonStyles={styles().dismissButtonContainer(currentTheme)} textProps={{ textColor: currentTheme.deepTurquoise }} />
           </View>
         )}
       </View>

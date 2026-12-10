@@ -9,7 +9,7 @@ const styles = (props = null) =>
     banner: {
       flexDirection: props?.isRTL ? 'row-reverse' : 'row',
       height: scale(126),
-      backgroundColor: props != null ? props?.primary : '#FF1D02',
+      backgroundColor: props != null ? props?.primary : '#006B64',
       overflow: 'hidden'
     },
     textCol: {
@@ -25,7 +25,7 @@ const styles = (props = null) =>
       alignSelf: 'flex-start',
       paddingHorizontal: scale(12),
       paddingVertical: scale(6),
-      backgroundColor: props != null ? props?.black : '#0A0A0A'
+      backgroundColor: props != null ? props?.black : '#1D1B19'
     },
     image: {
       width: scale(132),

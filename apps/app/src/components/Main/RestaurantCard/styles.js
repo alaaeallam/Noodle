@@ -6,11 +6,11 @@ const { height } = Dimensions.get('window')
 const styles = (props = null) =>
   StyleSheet.create({
     offerContainer: {
-      borderRadius: 0,
+      borderRadius: 16,
       width: scale(270),
       height: height * 0.376,
       ...alignment.MRsmall,
-      backgroundColor: props != null ? props?.cardBackground : '#181818'
+      backgroundColor: props != null ? props?.cardBackground : '#1D1B19'
     },
     overlayContainer: {
       position: 'absolute',
@@ -29,16 +29,16 @@ const styles = (props = null) =>
       justifyContent: 'center',
       alignItems: 'center',
       zIndex: 1,
-      borderRadius: 0,
-      backgroundColor: props != null ? props?.cardBackground : '#181818',
+      borderRadius: 6,
+      backgroundColor: props != null ? props?.cardBackground : '#1D1B19',
       borderWidth: 1,
-      borderColor: props != null ? props?.customBorder : '#F3F4F6'
+      borderColor: props != null ? props?.customBorder : '#F1EBDA'
     },
     descriptionContainer: {
       paddingLeft: scale(10),
       paddingRight: scale(10),
       width: '100%',
-      // borderColor: props != null ? props?.iconBackground : '#E5E7EB',
+      // borderColor: props != null ? props?.iconBackground : '#D8D0BE',
       // borderWidth: 1,
       borderBottomLeftRadius: 0,
       borderBottomRightRadius: 0,
@@ -96,7 +96,7 @@ const styles = (props = null) =>
       width: '100%',
       height: 1,
       borderWidth: 1,
-      borderColor: props != null ? props?.iconBackground : '#E5E7EB',
+      borderColor: props != null ? props?.iconBackground : '#D8D0BE',
       borderStyle: 'dashed'
     },
     closedOverlay: {

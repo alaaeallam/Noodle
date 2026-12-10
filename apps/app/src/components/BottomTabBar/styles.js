@@ -1,21 +1,28 @@
 import { StyleSheet } from 'react-native'
 import { scale } from '../../utils/scaling'
+import { palette } from '../../theme/tokens'
 
 const styles = (props = null) =>
   StyleSheet.create({
     container: {
-      flexDirection: 'row',
       justifyContent: 'space-around',
-      backgroundColor: props != null ? props?.headerBackground : '#0A0A0A',
-      paddingTop: scale(12)
+      backgroundColor: props?.white ?? palette.white,
+      borderTopWidth: 1,
+      borderTopColor: props?.border ?? palette.border
     },
     tab: {
+      flex: 1,
+      minHeight: scale(48),
       alignItems: 'center',
-      gap: scale(6)
+      justifyContent: 'center',
+      gap: scale(3)
     },
     indicator: {
-      width: scale(18),
-      height: scale(3)
+      width: scale(28),
+      height: scale(3),
+      borderBottomLeftRadius: 3,
+      borderBottomRightRadius: 3,
+      marginBottom: scale(5)
     }
   })
 

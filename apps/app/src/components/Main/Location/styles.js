@@ -10,7 +10,7 @@ const styles = (props = null) => {
       justifyContent: 'center'
     },
     locationIcon: {
-      backgroundColor: props != null ? props?.iconBackground : '#E5E7EB',
+      backgroundColor: props != null ? props?.iconBackground : '#D8D0BE',
       width: scale(24),
       height: scale(24),
       borderRadius: scale(24),

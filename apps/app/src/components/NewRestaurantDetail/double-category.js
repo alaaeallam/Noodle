@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     marginHorizontal: 5
   },
-  selectedItem: { backgroundColor: '#6200ee' },
+  selectedItem: { backgroundColor: '#2B9E96' },
   sliderText: { color: '#000' },
   section: {
     height: 200,
