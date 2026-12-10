@@ -9,12 +9,13 @@
       "buildCacheProvider": "eas"
     },
     "androidStatusBar": {
-      "backgroundColor": "#000000"
+      "backgroundColor": "#F9F5E8",
+      "barStyle": "dark-content"
     },
     "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "cover",
-      "backgroundColor": "#ffffff"
+      "image": "./assets/brand/splash-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F9F5E8"
     },
     "platforms": [
       "ios",
@@ -22,24 +23,24 @@
       "web"
     ],
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/brand/app-icon.png",
     "assetBundlePatterns": [
       "**/*"
     ],
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {
       "splash": {
-        "image": "./assets/splash.png",
-        "resizeMode": "cover",
-        "backgroundColor": "#ffffff"
+        "image": "./assets/brand/splash-logo.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#F9F5E8"
       },
       "entitlements": {
         "com.apple.developer.networking.wifi-info": true
       },
       "supportsTablet": true,
-      "userInterfaceStyle": "automatic",
+      "userInterfaceStyle": "light",
       "bundleIdentifier": "com.enatega.multivendor",
-      "icon": "./assets/icon.png",
+      "icon": "./assets/brand/app-icon.png",
       "config": {
         "googleMapsApiKey": "AIzaSyA3erJMO2OuIYFfs7QHHMALVmk4RtIJRhs"
       },
@@ -63,20 +64,20 @@
     },
     "notification": {
       "iosDisplayInForeground": true,
-      "color": "#90E36D",
-      "icon": "./assets/not-icon.png",
+      "color": "#006B64",
+      "icon": "./assets/brand/notification-icon.png",
       "androidMode": "default",
       "androidCollapsedTitle": "B Burgers"
     },
     "android": {
       "versionCode": 97,
       "package": "com.enatega.multivendor",
-      "userInterfaceStyle": "automatic",
+      "userInterfaceStyle": "light",
       "googleServicesFile": "./google-services.json",
       "splash": {
-        "image": "./assets/splash.png",
-        "resizeMode": "cover",
-        "backgroundColor": "#ffffff"
+        "image": "./assets/brand/splash-logo.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#F9F5E8"
       },
       "config": {
         "googleMaps": {
@@ -110,8 +111,8 @@
         }
       ],
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#FA4D09"
+        "foregroundImage": "./assets/brand/adaptive-icon.png",
+        "backgroundColor": "#006B64"
       }
     },
     "plugins": [
@@ -137,6 +138,15 @@
         "expo-tracking-transparency",
         {
           "userTrackingPermission": "Allow this app to collect app-related data that can be used for tracking you or your device."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/brand/splash-logo.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#F9F5E8"
         }
       ]
     ],
