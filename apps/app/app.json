@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "BTB",
+    "name": "B Burgers",
     "scheme": "enategamultivendor",
     "version": "1.0.98",
-    "description": "BTB customer app for ordering food.",
+    "description": "B Burgers app for ordering food.",
     "slug": "enategamultivendor",
     "experiments": {
       "buildCacheProvider": "eas"
@@ -66,7 +66,7 @@
       "color": "#90E36D",
       "icon": "./assets/not-icon.png",
       "androidMode": "default",
-      "androidCollapsedTitle": "BTB"
+      "androidCollapsedTitle": "B Burgers"
     },
     "android": {
       "versionCode": 97,
@@ -125,7 +125,7 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Allow BTB to use your location."
+          "locationAlwaysAndWhenInUsePermission": "Allow B Burgers to use your location."
         }
       ],
       "expo-font",
