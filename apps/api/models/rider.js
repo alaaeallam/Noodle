@@ -55,6 +55,8 @@ const riderSchema = new Schema(
     currentWalletAmount: { type: Number, default: 0 },
     totalWalletAmount: { type: Number, default: 0 },
     withdrawnWalletAmount: { type: Number, default: 0 },
+    codCashInHand: { type: Number, default: 0 },
+    codCashLimit: { type: Number, default: 5000 },
     bussinessDetails: {
       bankName: { type: String },
       accountName: { type: String },

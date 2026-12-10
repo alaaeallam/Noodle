@@ -9,6 +9,7 @@ const Rider = require('../models/rider')
 const Coupon = require('../models/coupon')
 const IntegrationEvent = require('../models/integrationEvent')
 const ReconciliationReport = require('../models/reconciliationReport')
+const CodLedger = require('../models/codLedger')
 const { isSupportAuth, normalizePhoneVariants } = require('../middleware/is-support-auth')
 const {
   TERMINAL_STATUSES,
@@ -42,6 +43,15 @@ const {
   backfillMissingDeliveredEvents,
   reconcileDate
 } = require('../helpers/erpReconciliation')
+const { createPaymobClient } = require('../helpers/paymobClient')
+const {
+  recordCodHandover,
+  getRiderCodSummary
+} = require('../helpers/codLedger')
+const {
+  buildEtaReceiptPayload,
+  validateEtaReceiptPayload
+} = require('../helpers/etaReceipt')
 
 const router = express.Router()
 
@@ -142,6 +152,14 @@ const formatSupportOrder = (
     base.customerPhone = order.customerPhone || null
     base.deliveryAddress = order.deliveryAddress || null
     base.items = order.items || []
+    if (order.proofOfDelivery) {
+      base.proofOfDelivery = {
+        otpRequired: Boolean(order.proofOfDelivery.otpRequired),
+        otpCode: order.proofOfDelivery.otpCode || null,
+        verifiedAt: order.proofOfDelivery.verifiedAt || null,
+        photoUrl: order.proofOfDelivery.photoUrl || null
+      }
+    }
   }
 
   return base
@@ -653,12 +671,226 @@ const handleCheckErpSetup = async(req, res) => {
   }
 }
 
+const handleRefundOrder = async(req, res) => {
+  try {
+    const order = await findOrderByIdOrOrderId(req.params.id)
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found' })
+    }
+    if (order.paymentStatus === 'REFUNDED') {
+      return res.status(409).json({ error: 'Order is already refunded' })
+    }
+    if (order.paymentStatus !== 'PAID') {
+      return res.status(400).json({ error: 'Only PAID orders can be refunded' })
+    }
+
+    const amount = Number(req.body?.amount || order.orderAmount || 0)
+    if (!(amount > 0) || amount > Number(order.orderAmount || 0) + 0.01) {
+      return res.status(400).json({ error: 'Invalid refund amount' })
+    }
+
+    if (order.paymentMethod === 'PAYMOB') {
+      if (!config.PAYMOB_SECRET_KEY) {
+        return res.status(503).json({ error: 'PAYMOB_SECRET_KEY is not configured' })
+      }
+      const txId = order.paymentGateway?.transactionId
+      if (!txId) {
+        return res.status(400).json({ error: 'Order has no Paymob transactionId' })
+      }
+      const paymob = createPaymobClient()
+      const refundRes = await paymob.refundTransaction({
+        transactionId: txId,
+        amountCents: Math.round(amount * 100)
+      })
+      order.paymentGateway = {
+        ...(order.paymentGateway || {}),
+        provider: 'PAYMOB',
+        refundId: refundRes?.id ? String(refundRes.id) : null,
+        refundedAt: new Date()
+      }
+    }
+
+    order.paymentStatus = 'REFUNDED'
+    await order.save()
+
+    await recordIntegrationEvent({
+      idempotencyKey: `refund_issued:${String(order._id || order.orderId)}`,
+      eventType: 'REFUND_ISSUED',
+      entityType: 'Order',
+      entityId: String(order._id || order.orderId),
+      orderId: order.orderId,
+      payload: {
+        orderId: order.orderId,
+        paymentMethod: order.paymentMethod,
+        amount,
+        currency: order.currency || 'EGP',
+        reason: req.body?.reason || 'Support refund'
+      }
+    })
+
+    await recordAuditLog({
+      req,
+      actorType: req.supportActor?.actorType || 'ADMIN',
+      actorId: req.supportActor?.actorId || null,
+      action: 'SUPPORT_REFUND_ORDER',
+      targetType: 'Order',
+      targetId: String(order._id),
+      changes: {
+        orderId: order.orderId,
+        amount,
+        paymentMethod: order.paymentMethod,
+        reason: req.body?.reason || 'Support refund'
+      }
+    })
+
+    return res.json({
+      ok: true,
+      orderId: order.orderId,
+      paymentStatus: order.paymentStatus,
+      refundId: order.paymentGateway?.refundId || null
+    })
+  } catch (err) {
+    console.error('[support] refundOrder error:', err)
+    return res.status(500).json({ error: err.message || 'Internal server error' })
+  }
+}
+
+const handleListRiderCodBalances = async(req, res) => {
+  try {
+    const riders = await Rider.find(
+      { isActive: true },
+      'name username phone codCashInHand codCashLimit currentWalletAmount'
+    ).sort({ codCashInHand: -1 })
+
+    const items = riders.map(r => {
+      const cash = +Number(r.codCashInHand || 0).toFixed(2)
+      const limit = +Number(
+        r.codCashLimit !== undefined && r.codCashLimit !== null
+          ? r.codCashLimit
+          : 5000
+      ).toFixed(2)
+      return {
+        _id: String(r._id),
+        name: r.name,
+        username: r.username,
+        phone: r.phone || null,
+        codCashInHand: cash,
+        codCashLimit: limit,
+        overLimit: cash >= limit,
+        tipWalletBalance: +Number(r.currentWalletAmount || 0).toFixed(2)
+      }
+    })
+
+    const totalCashInHand = +items
+      .reduce((sum, r) => sum + r.codCashInHand, 0)
+      .toFixed(2)
+
+    return res.json({ count: items.length, totalCashInHand, riders: items })
+  } catch (err) {
+    console.error('[support] listRiderCodBalances error:', err)
+    return res.status(500).json({ error: 'Internal server error' })
+  }
+}
+
+const handleGetRiderCodLedger = async(req, res) => {
+  try {
+    const limit = Math.min(100, Math.max(1, Number(req.query?.limit) || 25))
+    const summary = await getRiderCodSummary({
+      riderId: req.params.id,
+      limit,
+      CodLedgerModel: CodLedger,
+      RiderModel: Rider
+    })
+    return res.json(summary)
+  } catch (err) {
+    if (err.statusCode === 404) {
+      return res.status(404).json({ error: err.message })
+    }
+    console.error('[support] getRiderCodLedger error:', err)
+    return res.status(500).json({ error: 'Internal server error' })
+  }
+}
+
+const handleRecordRiderCodHandover = async(req, res) => {
+  try {
+    const { amount, reference, note, allowOverpay } = req.body || {}
+    const result = await recordCodHandover({
+      riderId: req.params.id,
+      amount,
+      reference,
+      note,
+      allowOverpay: Boolean(allowOverpay),
+      actor: {
+        actorType: req.supportActor?.actorType || 'ADMIN',
+        actorId: req.supportActor?.actorId || null
+      },
+      CodLedgerModel: CodLedger,
+      RiderModel: Rider
+    })
+
+    await recordAuditLog({
+      req,
+      actorType: req.supportActor?.actorType || 'ADMIN',
+      actorId: req.supportActor?.actorId || null,
+      action: 'RIDER_COD_HANDOVER',
+      targetType: 'Rider',
+      targetId: String(req.params.id),
+      changes: { amount, reference: reference || null }
+    })
+
+    return res.json({
+      ok: true,
+      alreadyRecorded: result.alreadyRecorded,
+      codCashInHand: +Number(result.rider?.codCashInHand || 0).toFixed(2),
+      entry: result.entry
+    })
+  } catch (err) {
+    if (err.statusCode === 404 || err.statusCode === 409) {
+      return res.status(err.statusCode).json({ error: err.message })
+    }
+    if (err.message && err.message.includes('Handover amount')) {
+      return res.status(400).json({ error: err.message })
+    }
+    console.error('[support] recordRiderCodHandover error:', err)
+    return res.status(500).json({ error: 'Internal server error' })
+  }
+}
+
+const handleGetOrderEtaReceipt = async(req, res) => {
+  try {
+    const order = await findOrderByIdOrOrderId(req.params.id)
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found' })
+    }
+    const restaurant = order.restaurant
+      ? await Restaurant.findById(order.restaurant)
+      : null
+    const receipt = buildEtaReceiptPayload({ order, restaurant })
+    const validation = validateEtaReceiptPayload(receipt)
+    return res.json({
+      orderId: order.orderId,
+      etaEnabled: config.ETA_ENABLED,
+      etaStatus: order.etaReceipt || null,
+      validation,
+      receipt
+    })
+  } catch (err) {
+    console.error('[support] getOrderEtaReceipt error:', err)
+    return res.status(500).json({ error: 'Internal server error' })
+  }
+}
+
 router.use(isSupportAuth)
 router.get('/customers/by-phone', handleGetCustomerByPhone)
 router.get('/orders/by-number/:orderId', handleGetOrderByNumber)
 router.get('/orders/:id/timeline', handleGetOrderTimeline)
+router.get('/orders/:id/eta-receipt', handleGetOrderEtaReceipt)
 router.post('/orders/:id/cancel', handleCancelOrder)
+router.post('/orders/:id/refund', handleRefundOrder)
 router.post('/orders/:id/compensation-coupon', handleCreateCompensationCoupon)
+router.get('/riders/cod-balances', handleListRiderCodBalances)
+router.get('/riders/:id/cod-ledger', handleGetRiderCodLedger)
+router.post('/riders/:id/cod-handover', handleRecordRiderCodHandover)
 router.get('/erp/events', handleListErpEvents)
 router.post('/erp/events/:id/retry', handleRetryErpEvent)
 router.get('/erp/reconciliation', handleListReconciliationReports)
@@ -670,8 +902,13 @@ router.handlers = {
   handleGetCustomerByPhone,
   handleGetOrderByNumber,
   handleGetOrderTimeline,
+  handleGetOrderEtaReceipt,
   handleCancelOrder,
+  handleRefundOrder,
   handleCreateCompensationCoupon,
+  handleListRiderCodBalances,
+  handleGetRiderCodLedger,
+  handleRecordRiderCodHandover,
   handleListErpEvents,
   handleRetryErpEvent,
   handleRunWatchers,

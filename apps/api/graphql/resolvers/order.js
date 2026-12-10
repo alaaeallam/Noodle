@@ -11,6 +11,7 @@ const Restaurant = require('../../models/restaurant')
 const Configuration = require('../../models/configuration')
 const Paypal = require('../../models/paypal')
 const Stripe = require('../../models/stripe')
+const Paymob = require('../../models/paymob')
 const { transformOrder } = require('./merge')
 const { requireRole, requireRestaurantAccess, requireOrderAccess, ADMIN_ROLES } = require('../../helpers/guards')
 const { recordAuditLog } = require('../../helpers/auditLog')
@@ -618,6 +619,10 @@ module.exports = {
           const stripe = new Stripe(orderObj)
           result = await stripe.save()
           console.log(result)
+        } else if (args.paymentMethod === 'PAYMOB') {
+          orderObj.paymentMethod = args.paymentMethod
+          const paymob = new Paymob(orderObj)
+          result = await paymob.save()
         } else {
           throw new Error('Invalid Payment Method')
         }

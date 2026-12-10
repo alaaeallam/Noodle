@@ -10,7 +10,7 @@ const integrationEventSchema = new Schema(
     },
     target: {
       type: String,
-      enum: ['ERPNEXT', 'CHATWOOT'],
+      enum: ['ERPNEXT', 'CHATWOOT', 'ETA'],
       default: 'ERPNEXT',
       required: true
     },
@@ -20,13 +20,15 @@ const integrationEventSchema = new Schema(
         'ORDER_DELIVERED',
         'ORDER_CANCELLED_PAID',
         'PAYOUT_TRANSFERRED',
-        'REFUND_ISSUED'
+        'REFUND_ISSUED',
+        'COD_HANDOVER',
+        'ETA_ERECEIPT'
       ],
       required: true
     },
     entityType: {
       type: String,
-      enum: ['Order', 'WithdrawRequest'],
+      enum: ['Order', 'WithdrawRequest', 'CodLedger'],
       required: true
     },
     entityId: {

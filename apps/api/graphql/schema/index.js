@@ -129,6 +129,8 @@ const typeDefs = gql`
     currentWalletAmount: Float
     totalWalletAmount: Float
     withdrawnWalletAmount: Float
+    codCashInHand: Float
+    codCashLimit: Float
     bussinessDetails: BussinessDetails
     unique_restaurant_id: String
   }
@@ -229,6 +231,8 @@ const typeDefs = gql`
     currentWalletAmount: Float
     totalWalletAmount: Float
     withdrawnWalletAmount: Float
+    codCashInHand: Float
+    codCashLimit: Float
     vehicleType: String
     assigned: [String]
     bussinessDetails: BussinessDetails
@@ -383,6 +387,7 @@ const typeDefs = gql`
     COD
     PAYPAL
     STRIPE
+    PAYMOB
   }
   input WalletPaginationInput {
     pageSize: Int
@@ -489,6 +494,14 @@ const typeDefs = gql`
     reason: String
     at: String!
   }
+  type ProofOfDelivery {
+    otpCode: String
+    otpRequired: Boolean
+    verifiedAt: String
+    verifiedBy: String
+    photoUrl: String
+    note: String
+  }
   type Order {
     _id: ID!
     orderId: String!
@@ -520,6 +533,7 @@ const typeDefs = gql`
     commissionRate: Float
     currency: String
     statusHistory: [OrderStatusHistory!]
+    proofOfDelivery: ProofOfDelivery
     rider: Rider
     review: Review
     zone: Zone
@@ -1921,7 +1935,12 @@ const typeDefs = gql`
       password: String
       notificationToken: String
     ): AuthData!
-    updateOrderStatusRider(id: String!, status: String!): Order!
+    updateOrderStatusRider(
+      id: String!
+      status: String!
+      deliveryOtp: String
+      deliveryPhotoUrl: String
+    ): Order!
     updatePaymentStatus(id: String, status: String): Order!
     createOptions(optionInput: CreateOptionInput): Restaurant!
     editOption(optionInput: editOptionInput): Restaurant!

@@ -49,5 +49,35 @@ module.exports = {
   ),
   NO_RIDER_ALERT_MIN: Number(process.env.NO_RIDER_ALERT_MIN || 15),
   LATE_DELIVERY_GRACE_MIN: Number(process.env.LATE_DELIVERY_GRACE_MIN || 10),
-  STRIPE_ORPHAN_MIN: Number(process.env.STRIPE_ORPHAN_MIN || 5)
+  STRIPE_ORPHAN_MIN: Number(process.env.STRIPE_ORPHAN_MIN || 5),
+  PAYMOB_ENABLED: process.env.PAYMOB_ENABLED === 'true',
+  PAYMOB_BASE_URL: (
+    process.env.PAYMOB_BASE_URL || 'https://accept.paymob.com'
+  ).replace(/\/+$/, ''),
+  PAYMOB_SECRET_KEY: process.env.PAYMOB_SECRET_KEY || '',
+  PAYMOB_PUBLIC_KEY: process.env.PAYMOB_PUBLIC_KEY || '',
+  PAYMOB_HMAC_SECRET: process.env.PAYMOB_HMAC_SECRET || '',
+  PAYMOB_INTEGRATION_IDS: (process.env.PAYMOB_INTEGRATION_IDS || '')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean)
+    .map(v => (/^\d+$/.test(v) ? Number(v) : v)),
+  POD_OTP_REQUIRED: process.env.POD_OTP_REQUIRED === 'true',
+  ETA_ENABLED: process.env.ETA_ENABLED === 'true',
+  ETA_ENV: process.env.ETA_ENV || 'preprod',
+  ETA_CLIENT_ID: process.env.ETA_CLIENT_ID || '',
+  ETA_CLIENT_SECRET: process.env.ETA_CLIENT_SECRET || '',
+  ETA_POS_SERIAL: process.env.ETA_POS_SERIAL || 'NOODLE-POS-001',
+  ETA_POS_OS_VERSION: process.env.ETA_POS_OS_VERSION || 'Linux',
+  ETA_SELLER: {
+    rin: process.env.ETA_SELLER_RIN || '',
+    companyTradeName: process.env.ETA_SELLER_NAME || 'BTB',
+    branchCode: process.env.ETA_BRANCH_CODE || '0',
+    activityCode: process.env.ETA_ACTIVITY_CODE || '5610',
+    country: 'EG',
+    governate: process.env.ETA_BRANCH_GOVERNATE || 'Cairo',
+    regionCity: process.env.ETA_BRANCH_CITY || 'Cairo',
+    street: process.env.ETA_BRANCH_STREET || 'Mokattam',
+    buildingNumber: process.env.ETA_BRANCH_BUILDING || '1'
+  }
 }

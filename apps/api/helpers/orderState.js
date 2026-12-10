@@ -1,5 +1,8 @@
 const { order_status } = require('./enum')
 const { computeDeliveredEarnings } = require('./orderPricing')
+const config = require('../config')
+const { recordCodCollection } = require('./codLedger')
+const { buildEtaReceiptPayload } = require('./etaReceipt')
 
 const TERMINAL_STATUSES = new Set(['DELIVERED', 'CANCELLED', 'COMPLETED'])
 
@@ -77,6 +80,7 @@ const settleDeliveredOrder = async({
   RestaurantModel = require('../models/restaurant'),
   RiderModel = require('../models/rider'),
   TransactionModel = require('../models/transaction'),
+  CodLedgerModel = null,
   recordEvent = null
 }) => {
   const restaurant = order.restaurant
@@ -132,6 +136,19 @@ const settleDeliveredOrder = async({
   }
 
   try {
+    const mongoose = require('mongoose')
+    if (CodLedgerModel || mongoose.connection.readyState === 1) {
+      await recordCodCollection({
+        order,
+        CodLedgerModel: CodLedgerModel || require('../models/codLedger'),
+        RiderModel
+      })
+    }
+  } catch (err) {
+    console.error('[codLedger] Failed to record COD collection:', err)
+  }
+
+  try {
     const emitEvent =
       recordEvent || require('../queue/erpSync').recordIntegrationEvent
     const entityId = String(order._id || order.id || order.orderId)
@@ -152,6 +169,18 @@ const settleDeliveredOrder = async({
         ...earningData
       }
     })
+    if (config.ETA_ENABLED) {
+      const receipt = buildEtaReceiptPayload({ order, restaurant })
+      await emitEvent({
+        idempotencyKey: `eta_ereceipt:${entityId}`,
+        target: 'ETA',
+        eventType: 'ETA_ERECEIPT',
+        entityType: 'Order',
+        entityId,
+        orderId: order.orderId,
+        payload: receipt
+      })
+    }
   } catch (err) {
     console.error('[erpSync] Failed to record ORDER_DELIVERED event:', err)
   }

@@ -9,6 +9,7 @@ const typeDefs = require('./graphql/schema/index')
 const resolvers = require('./graphql/resolvers/index')
 const paypal = require('./routes/paypal')
 const stripe = require('./routes/stripe')
+const paymob = require('./routes/paymob')
 const support = require('./routes/support')
 const isAuthenticated = require('./middleware/is-auth')
 const Sentry = require('@sentry/node')
@@ -181,6 +182,7 @@ async function startApolloServer() {
   app.use(express.static('public'))
   app.use('/paypal', paypal)
   app.use('/stripe', stripe)
+  app.use('/paymob', paymob)
   app.use('/support', support)
 
   // Make sure to call listen on httpServer, NOT on app.

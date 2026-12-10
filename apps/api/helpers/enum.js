@@ -3,7 +3,7 @@
 // e.g variables: const PENDING='PENDING'
 //               const PAID='PAID'
 // all of them, except months
-exports.payment_status = ['PENDING', 'PAID']
+exports.payment_status = ['PENDING', 'PAID', 'REFUNDED']
 exports.order_status = [
   'PENDING', // 0
   'ACCEPTED', // 1
@@ -14,7 +14,7 @@ exports.order_status = [
   'ASSIGNED' // 6
 ] // TODO: i think we dont need COMPLETED anymore
 exports.size = ['SMALL', 'MEDIUM', 'LARGE']
-exports.payment_method = ['COD', 'PAYPAL', 'STRIPE']
+exports.payment_method = ['COD', 'PAYPAL', 'STRIPE', 'PAYMOB']
 exports.months = [
   'Jan',
   'Feb',

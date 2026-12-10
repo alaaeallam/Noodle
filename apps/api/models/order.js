@@ -174,6 +174,31 @@ const orderSchema = new Schema(
       pendingWarnedAt: { type: Date, default: null },
       noRiderAlertedAt: { type: Date, default: null },
       lateAlertedAt: { type: Date, default: null }
+    },
+    paymentGateway: {
+      provider: { type: String, default: null },
+      intentionId: { type: String, default: null },
+      transactionId: { type: String, default: null },
+      refundId: { type: String, default: null },
+      refundedAt: { type: Date, default: null }
+    },
+    proofOfDelivery: {
+      otpCode: { type: String, default: null },
+      otpRequired: { type: Boolean, default: false },
+      verifiedAt: { type: Date, default: null },
+      verifiedBy: { type: String, default: null },
+      photoUrl: { type: String, default: null },
+      note: { type: String, default: null }
+    },
+    etaReceipt: {
+      uuid: { type: String, default: null },
+      status: {
+        type: String,
+        enum: ['PENDING', 'SUBMITTED', 'VALID', 'INVALID', 'FAILED', null],
+        default: null
+      },
+      submittedAt: { type: Date, default: null },
+      lastError: { type: String, default: null }
     }
   },
   { timestamps: true }

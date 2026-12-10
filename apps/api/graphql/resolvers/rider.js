@@ -35,6 +35,10 @@ const {
   appendStatusHistory,
   settleDeliveredOrder
 } = require('../../helpers/orderState')
+const {
+  attachDeliveryOtp,
+  verifyProofOfDelivery
+} = require('../../helpers/proofOfDelivery')
 
 // Same unsigned Cloudinary preset the admin panel already uploads
 // restaurant/cuisine images through (apps/admin/.env.production) --
@@ -372,8 +376,14 @@ module.exports = {
         if (args.status === 'PICKED') {
           order.completionTime = new Date(Date.now() + 15 * 60 * 1000)
           order.pickedAt = new Date()
+          attachDeliveryOtp(order)
         }
         if (args.status === 'DELIVERED') {
+          verifyProofOfDelivery(order, {
+            otpCode: args.deliveryOtp,
+            photoUrl: args.deliveryPhotoUrl,
+            actorId: req.userId
+          })
           order.deliveredAt = new Date()
         }
         appendStatusHistory(order, {
