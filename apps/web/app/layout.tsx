@@ -3,11 +3,11 @@ import { ThemeProvider } from "@/lib/providers/ThemeProvider";
 import { DirectionHandler } from "@/lib/ui/layouts/global/rtl/DirectionHandler";
 // import InstallPWA from "@/lib/ui/pwa/InstallPWA";
 import { NextIntlClientProvider } from "next-intl";
-import { anton, archivo } from "@/lib/config/fonts";
+import { cairo, montserrat } from "@/lib/config/fonts";
 import { getLocale, getMessages } from "next-intl/server";
 
 export const metadata = {
-  title: "BTB",
+  title: "B Burgers",
   manifest: "/manifest.json",
 };
 
@@ -32,7 +32,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={dir}
-      className={`${archivo.variable} ${anton.variable}`}
+      className={`${montserrat.variable} ${cairo.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -41,7 +41,7 @@ export default async function RootLayout({
         {/* Microsoft Clarity */}
 
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#FF1D02" />
+        <meta name="theme-color" content="#006B64" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 

@@ -156,8 +156,8 @@ export default function AddressesMain() {
         <div className="flex justify-center mt-16">
           <CustomIconButton
             title={t('Add_new_address_title')}
-            iconColor="black"
-            classNames="bg-[#FF1D02]  w-[content] px-4"
+            iconColor="white"
+            classNames="bg-[#006B64] text-white border-transparent w-[content] px-4"
             Icon={faPlus}
             loading={false}
             handleClick={() => {

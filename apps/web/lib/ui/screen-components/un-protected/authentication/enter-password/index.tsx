@@ -96,7 +96,7 @@ export default function EnterPassword({
               <h3 className="text-xl md:text-2xl font-semibold text-gray-800 dark:text-white">
                 {t("good_to_see_you_again")}
               </h3>
-              <p className="text-gray-600  mt-1 text-sm sm:text-base">
+              <p className="text-gray-600 mt-1 text-sm sm:text-base">
                 {t("enter_password_to_login")}
               </p>
             </div>
@@ -114,7 +114,7 @@ export default function EnterPassword({
             <div className="flex justify-end w-full">
               <span
                 onClick={() => handleChangePanel(8)}
-                className="text-[#FF1D02] hover:underline text-sm font-medium cursor-pointer"
+                className="text-[#006B64] hover:underline text-sm font-medium cursor-pointer"
               >
                 {t("forgot_password_label")}
               </span>
@@ -123,14 +123,14 @@ export default function EnterPassword({
             <CustomButton
               label={t("continue_label")}
               loading={isLoading}
-              className="bg-[#FF1D02] w-full rounded-full border border-gray-300 p-3"
+              className="bg-[#006B64] w-full rounded-full border border-gray-300 p-3"
               onClick={handleSubmit}
             />
 
             <button
               type="button"
               onClick={() => handleChangePanel(0)}
-              className="flex items-center justify-center gap-2 py-2 px-4 text-sm font-medium text-gray-700 dark:text-gray-300  dark:bg-gray-500 dark:hover:bg-gray-600 hover:bg-gray-100 rounded-full transition-colors duration-200 w-full"
+              className="flex items-center justify-center gap-2 py-2 px-4 text-sm font-medium text-gray-700 dark:text-gray-300 dark:bg-gray-500 dark:hover:bg-gray-600 hover:bg-gray-100 rounded-full transition-colors duration-200 w-full"
             >
               <FcGoogle className="text-xl" />
               {t("continue_with_google_instead_label")}

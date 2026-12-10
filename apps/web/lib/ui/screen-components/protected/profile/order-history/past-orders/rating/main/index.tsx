@@ -113,12 +113,12 @@ export default function RatingModal({
         </p>
 
         {/* Modal Title */}
-        <h2 className="md:text-2xl text-xl font-bold  text-black dark:text-white">
+        <h2 className="md:text-2xl text-xl font-bold text-black dark:text-white">
           {t("how_was_the_delivery_title")}
         </h2>
 
         {/* Modal Description */}
-        <p className="text-gray-600  dark:text-gray-400  text-center md:text-lg text-base">
+        <p className="text-gray-600 dark:text-gray-400 text-center md:text-lg text-base">
           {t("rating_modal_description")}
         </p>
 

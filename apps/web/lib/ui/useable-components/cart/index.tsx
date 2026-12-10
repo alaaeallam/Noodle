@@ -105,7 +105,7 @@ export default function Cart({ onClose }: CartProps) {
 
               router.push("/discovery", { scroll: true });
             }}
-            className="bg-[#FF1D02] text-black px-6 py-2 rounded-full font-medium"
+            className="bg-[#006B64] text-white px-6 py-2 rounded-full font-medium"
             type="button"
           >
             {t("browse_restaurant")}
@@ -218,7 +218,7 @@ export default function Cart({ onClose }: CartProps) {
                       <h3 className="font-inter font-semibold text-sm text-gray-700 dark:text-white ">
                         {item.foodTitle || item.title || t("food_item_label")}
                       </h3>
-                      <p className="text-[#FF1D02] font-semibold text-sm">
+                      <p className="text-[#006B64] font-semibold text-sm">
                         {CURRENCY_SYMBOL}
                         {item.price || 0}
                       </p>
@@ -249,7 +249,7 @@ export default function Cart({ onClose }: CartProps) {
                     <FontAwesomeIcon icon={faMinus} size="xs" />
                   </button>
 
-                  <span className="text-gray-900 dark:text-white  w-6 text-center">
+                  <span className="text-gray-900 dark:text-white w-6 text-center">
                     {item.quantity}
                   </span>
 
@@ -259,7 +259,7 @@ export default function Cart({ onClose }: CartProps) {
                       e.stopPropagation();
                       updateItemQuantity(item.key, 1);
                     }}
-                    className="bg-[#FF1D02] text-white rounded-full w-6 h-6 flex items-center justify-center"
+                    className="bg-[#006B64] text-white rounded-full w-6 h-6 flex items-center justify-center"
                     type="button"
                   >
                     <FontAwesomeIcon icon={faPlus} size="xs" />
@@ -272,7 +272,7 @@ export default function Cart({ onClose }: CartProps) {
           {/* Recommended for You Section */}
           {slicedRelatedItems.length > 0 && (
             <div className="p-4 bg-gray-50 dark:bg-gray-800 ">
-              <h2 className="font-inter font-semibold text-base  text-gray-900 dark:text-white mb-3">
+              <h2 className="font-inter font-semibold text-base text-gray-900 dark:text-white mb-3">
                 {t("recommended_for_you_label")}
               </h2>
               <div className="flex flex-wrap gap-3">
@@ -290,7 +290,7 @@ export default function Cart({ onClose }: CartProps) {
                       // onClick={() => handleAddRelatedItem(id)}
                       onClick={() => handleOpenFoodModal(food)}
                       className="flex-grow basis-[calc(50%-0.75rem)] bg-white dark:bg-gray-800 rounded-lg overflow-hidden relative 
-                    transition-all duration-300 ease-in-out transform hover:scale-105 hover:shadow-lg cursor-pointer group"
+ transition-all duration-300 ease-in-out transform hover:scale-105 hover:shadow-lg cursor-pointer group"
                     >
                       {food.image && (
                         <Image
@@ -305,7 +305,7 @@ export default function Cart({ onClose }: CartProps) {
                         <p className="text-sm font-semibold text-gray-700 dark:text-white truncate">
                           {food.title}
                         </p>
-                        <p className="text-[#FF1D02] text-sm font-semibold">
+                        <p className="text-[#006B64] text-sm font-semibold">
                           {CURRENCY_SYMBOL}
                           {food.variations[0].price}
                         </p>
@@ -319,14 +319,14 @@ export default function Cart({ onClose }: CartProps) {
 
           {/* Add Comment Section */}
           <div className="p-4 bg-whitedark:bg-gray-800 ">
-            <div className="bg-gray-50 dark:bg-gray-800  rounded-lg p-3">
-              <h2 className="font-inter font-semibold text-base text-gray-900 dark:text-white  mb-2">
+            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
+              <h2 className="font-inter font-semibold text-base text-gray-900 dark:text-white mb-2">
                 {t("add_comment_for_restaurant_label")}{" "}
                 {getshopTypeTranslated()}
               </h2>
               <textarea
                 id="instructions"
-                className="w-full h-20 p-2 bg-white dark:bg-gray-800 border border-gray-300 rounded-md resize-none focus:border-[#FF1D02] focus:outline-none text-sm"
+                className="w-full h-20 p-2 bg-white dark:bg-gray-800 border border-gray-300 rounded-md resize-none focus:border-[#006B64] focus:outline-none text-sm"
                 placeholder={t("special_requests_placeholder")}
                 onChange={({ target: { value } }) => {
                   if (value?.length > 500) return;
@@ -351,7 +351,7 @@ export default function Cart({ onClose }: CartProps) {
         {/* Fixed Checkout Button */}
         <div className="p-4 flex flex-col justify-center items-center border-t bg-white dark:bg-gray-800 ">
           <button
-            className="flex justify-between items-center w-full bg-[#FF1D02] text-black rounded-full px-4 py-3"
+            className="flex justify-between items-center w-full bg-[#006B64] text-white rounded-full px-4 py-3"
             onClick={() => {
               router.push("/order/checkout");
               if (onClose) onClose();
@@ -359,7 +359,7 @@ export default function Cart({ onClose }: CartProps) {
             type="button"
           >
             <div className="flex items-center">
-              <span className="bg-black text-[#FF1D02] rounded-full w-6 h-6 flex items-center justify-center mr-2 rtl:ml-2 text-sm font-medium">
+              <span className="bg-black text-[#006B64] rounded-full w-6 h-6 flex items-center justify-center mr-2 rtl:ml-2 text-sm font-medium">
                 {cartCount}
               </span>
               <span className="text-black text-base font-medium">
@@ -373,7 +373,7 @@ export default function Cart({ onClose }: CartProps) {
           {/* Clear Cart */}
           <button
             onClick={handleClearCart}
-            className="mt-3  w-full flex items-center justify-center gap-2 rounded-full px-4 py-3 border border-red-500 text-red-500 hover:bg-red-50 dark:hover:border-red-700 dark:hover:bg-inherit transition-colors"
+            className="mt-3 w-full flex items-center justify-center gap-2 rounded-full px-4 py-3 border border-red-500 text-red-500 hover:bg-red-50 dark:hover:border-red-700 dark:hover:bg-inherit transition-colors"
             type="button"
           >
             <span className="text-base font-medium">

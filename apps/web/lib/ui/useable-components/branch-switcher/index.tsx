@@ -95,10 +95,10 @@ export default function BranchSwitcher({
                   type="button"
                   onClick={() => pick(branch)}
                   className={`flex w-full flex-col items-start gap-0.5 border-b border-gray-100 px-2 py-3 text-start dark:border-gray-800 ${
-                    active ? "text-primary-color" : "text-gray-900 dark:text-white"
+ active ? "text-primary-color" : "text-gray-900 dark:text-white"
                   }`}
                 >
-                  <span className="font-semibold uppercase">{branch.name.trim()}</span>
+                  <span className="font-semibold ">{branch.name.trim()}</span>
                   <span className="text-sm text-gray-500 dark:text-gray-400">
                     {[
                       branch.address,

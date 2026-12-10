@@ -319,7 +319,7 @@ const getStatusMessage = () => {
             >
               <div
                 className={`h-full rounded-full transition-all duration-500 ${
-                  status === "completed" ? "bg-green-500"
+ status === "completed" ? "bg-green-500"
                   : status === "active" ? "bg-green-500 animate-pulse"
                   : "bg-gray-200 dark:bg-gray-700"
                 }`}
@@ -350,7 +350,7 @@ const getStatusMessage = () => {
                 Share this 4-digit code with your rider upon delivery
               </div>
             </div>
-            <div className="font-mono text-lg font-bold tracking-[0.25em] px-3 py-1 rounded bg-white dark:bg-gray-900 border border-indigo-200 dark:border-indigo-700 text-indigo-900 dark:text-indigo-100 shrink-0">
+            <div className="font-mono text-lg font-bold px-3 py-1 rounded bg-white dark:bg-gray-900 border border-indigo-200 dark:border-indigo-700 text-indigo-900 dark:text-indigo-100 shrink-0">
               {orderTrackingDetails.proofOfDelivery.otpCode}
             </div>
           </div>

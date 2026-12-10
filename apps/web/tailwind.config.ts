@@ -25,47 +25,54 @@ const config = {
         // Customize or disable transition properties
         none: "none",
       },
-      // BTB brand (same palette as the mobile apps): red accent, near-black
-      // chrome/text, cream surfaces, warm grey borders. The stock template's
-      // accent palettes (sky/blue) are remapped onto BTB red so links and
-      // highlights follow the brand; green stays green for success states.
+      // B Burgers palette (mirrors the mobile apps' tokens). The stock
+      // template's sky/blue accent scales are remapped onto turquoise so links
+      // and highlights follow the brand; green stays green for success.
       colors: {
-        "primary-color": "#FF1D02",
-        "secondary-color": "#F4F2EF",
-        "secondary-border-color": "#0A0A0A",
-        btb: {
-          red: "#FF1D02",
-          "red-dark": "#E01800",
-          black: "#0A0A0A",
-          cream: "#F4F2EF",
-          border: "#E4E1DD",
-          grey: "#6B6B6B",
+        "primary-color": "#006B64",
+        "secondary-color": "#F9F5E8",
+        "secondary-border-color": "#1D1B19",
+        brand: {
+          turquoise: "#2B9E96",
+          "deep-turquoise": "#006B64",
+          "deep-turquoise-dark": "#005A54",
+          papyrus: "#E7DCBD",
+          cream: "#F9F5E8",
+          kohl: "#1D1B19",
+          carnelian: "#B5482E",
+          ochre: "#E8A93A",
+          "egyptian-blue": "#1E4FA0",
+          malachite: "#1F6A4F",
+          sandstone: "#D7B37D",
+          gold: "#C29A45",
+          border: "#D8D0BE",
+          muted: "#6B655C",
         },
         sky: {
-          50: "#FFF1EF",
-          100: "#FFE0DB",
-          200: "#FFC2B8",
-          300: "#FF9585",
-          400: "#FF5A42",
-          500: "#FF1D02",
-          600: "#E01800",
-          700: "#B81400",
-          800: "#8F1000",
-          900: "#6B0C00",
-          950: "#3D0700",
+          50: "#EEF7F6",
+          100: "#DDEEEA",
+          200: "#B5DDD8",
+          300: "#7FC4BE",
+          400: "#45A9A1",
+          500: "#2B9E96",
+          600: "#006B64",
+          700: "#005A54",
+          800: "#004A45",
+          900: "#003A36",
+          950: "#002623",
         },
         blue: {
-          50: "#FFF1EF",
-          100: "#FFE0DB",
-          200: "#FFC2B8",
-          300: "#FF9585",
-          400: "#FF5A42",
-          500: "#FF1D02",
-          600: "#E01800",
-          700: "#B81400",
-          800: "#8F1000",
-          900: "#6B0C00",
-          950: "#3D0700",
+          50: "#EEF7F6",
+          100: "#DDEEEA",
+          200: "#B5DDD8",
+          300: "#7FC4BE",
+          400: "#45A9A1",
+          500: "#2B9E96",
+          600: "#006B64",
+          700: "#005A54",
+          800: "#004A45",
+          900: "#003A36",
+          950: "#002623",
         },
       },
       width: {
@@ -82,24 +89,13 @@ const config = {
         "card-h2": "",
         "btn-h": "",
       },
+      // --font-body / --font-display switch order with `dir` (global.css).
       fontFamily: {
-        sans: ["var(--font-archivo)", "Archivo", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)"],
         // `font-inter` is used all over the stock markup - point it at the
         // brand body face instead of an unloaded Inter.
-        inter: ["var(--font-archivo)", "Archivo", "system-ui", "sans-serif"],
-        display: ["var(--font-anton)", "Anton", "Impact", "sans-serif"],
-      },
-      // Square corners everywhere, like the mobile apps. `full` is kept for
-      // genuinely round things (spinners, avatars, count badges).
-      borderRadius: {
-        none: "0",
-        sm: "0",
-        DEFAULT: "0",
-        md: "0",
-        lg: "0",
-        xl: "0",
-        "2xl": "0",
-        "3xl": "0",
+        inter: ["var(--font-body)"],
+        display: ["var(--font-body)"],
       },
       scale: {
         102: '1.02',

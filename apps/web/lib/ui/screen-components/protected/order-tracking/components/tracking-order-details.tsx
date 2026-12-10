@@ -168,7 +168,7 @@ function TrackingOrderDetails({
         <h2 className="font-semibold text-gray-900 dark:text-gray-100 text-base sm:text-lg md:text-[16px] lg:text-[18px] mb-4">
           {t("order_details_instruction_label")}
         </h2>
-        <p className="text-gray-500 dark:text-gray-300 mb-4 leading-5 sm:leading-5 tracking-normal font-inter text-xs sm:text-sm md:text-sm align-middle">
+        <p className="text-gray-500 dark:text-gray-300 mb-4 leading-5 sm:leading-5 font-inter text-xs sm:text-sm md:text-sm align-middle">
           {orderInstructions}
         </p>
       </div>
@@ -261,7 +261,7 @@ function TrackingOrderDetails({
         <div className="text-center">
           <button
             onClick={() => setIsCancelModalVisible(true)}
-            className="w-full border border-red-500 text-red-500 px-6 py-2 rounded-full hover:bg-red-50 dark:hover:bg-red-500 dark:hover:text-red-200  transition"
+            className="w-full border border-red-500 text-red-500 px-6 py-2 rounded-full hover:bg-red-50 dark:hover:bg-red-500 dark:hover:text-red-200 transition"
           >
             {t("order_details_cancel_order_button")}
           </button>

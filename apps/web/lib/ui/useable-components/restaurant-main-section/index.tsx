@@ -60,14 +60,14 @@ function MainSection({
   return (
     <div className="mb-20">
       <div className="mx-[6px] flex items-center gap-0 justify-between">
-        <span className="font-inter font-bold text-xl sm:text-2xl leading-8 tracking-normal text-gray-900 dark:text-white">
+        <span className="font-inter font-bold text-xl sm:text-2xl leading-8 text-gray-900 dark:text-white">
           {title}
         </span>
         {search && (
           <CustomButton
             label={t("see_all")}
             onClick={onSeeAllClick}
-            className="text-[#FF1D02] dark:text-[#FF1D02] transition-colors duration-200 text-sm md:text-base"
+            className="text-[#006B64] dark:text-[#006B64] transition-colors duration-200 text-sm md:text-base"
           />
         )}
       </div>
@@ -76,8 +76,8 @@ function MainSection({
         <>
           <div
             className={`grid grid-cols-1 gap-2 mt-4 items-center ${
-              isSearchFocused
-                ? "sm:grid-cols-2 lg:grid-cols-3"
+ isSearchFocused
+ ? "sm:grid-cols-2 lg:grid-cols-3"
                 : "md:grid-cols-2 lg:grid-cols-4"
             }`}
           >

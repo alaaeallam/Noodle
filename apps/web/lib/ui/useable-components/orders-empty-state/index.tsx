@@ -39,7 +39,7 @@ const EmptyState: FC<EmptyStateProps> = ({
       {actionLabel && actionLink && (
         <Link
           href={actionLink}
-          className="inline-flex items-center justify-center px-6 py-3 bg-[#F4F2EF] dark:bg-gray-700 dark:hover:bg-[#FF1D02] text-black dark:text-white hover:text-white font-medium rounded-full transition-colors hover:bg-[#FF1D02] focus:outline-none focus:ring-2 focus:ring-[#FF1D02] focus:ring-offset-2"
+          className="inline-flex items-center justify-center px-6 py-3 bg-[#F9F5E8] dark:bg-gray-700 dark:hover:bg-[#006B64] text-black dark:text-white hover:text-white font-medium rounded-full transition-colors hover:bg-[#006B64] focus:outline-none focus:ring-2 focus:ring-[#006B64] focus:ring-offset-2"
         >
           {t("explore_store")}
         </Link>

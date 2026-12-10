@@ -97,8 +97,8 @@ export default function LoginWithEmail({
             placeholder="example@domain.com"
             onChange={(e) => handleChange(e.target.value)}
             className={`pl-10 w-full py-2 px-3 rounded-md border ${
-              isValid ? "border-gray-300" : "border-red-500"
-            } focus:outline-none focus:ring-2 focus:ring-[#FF1D02] dark:bg-gray-900 dark:border-gray-700 dark:text-gray-300`}
+ isValid ? "border-gray-300" : "border-red-500"
+            } focus:outline-none focus:ring-2 focus:ring-[#006B64] dark:bg-gray-900 dark:border-gray-700 dark:text-gray-300`}
           />
         </div>
 
@@ -127,7 +127,7 @@ export default function LoginWithEmail({
         label={t("Continue_with_mail")}
         loading={isLoading}
         onClick={handleSubmit}
-        className={`bg-[#FF1D02] flex items-center justify-center gap-x-4 px-3 rounded-full border border-gray-300 p-3 mt-6 w-full md:w-72 self-center`}
+        className={`bg-[#006B64] flex items-center justify-center gap-x-4 px-3 rounded-full border border-gray-300 p-3 mt-6 w-full md:w-72 self-center`}
       />
     </div>
   );

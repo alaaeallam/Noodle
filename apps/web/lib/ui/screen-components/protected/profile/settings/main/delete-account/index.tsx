@@ -57,7 +57,7 @@ export default function DeleteAccountDialog({
           <LaptopSvg
             height={screenWidth < 768 ? 300 : 380}
             width={screenWidth < 768 ? 300 : 380}
-            color="#FFE0DB"
+            color="#DDEEEA"
           />
         </div>
 
@@ -85,7 +85,7 @@ export default function DeleteAccountDialog({
         bg-white dark:bg-gray-800 
         text-gray-700 dark:text-gray-300 
         rounded-md 
-        focus:ring-2 focus:ring-[#FF1D02] focus:border-[#FF1D02]
+        focus:ring-2 focus:ring-[#006B64] focus:border-[#006B64]
       `,
     },
     input: {
@@ -111,8 +111,8 @@ export default function DeleteAccountDialog({
         hover:bg-gray-100 dark:hover:bg-gray-700 
         transition-colors duration-150
 
-        [&.p-highlight]:bg-[#FF1D02] [&.p-highlight]:text-white 
-        dark:[&.p-highlight]:bg-[#FF1D02] dark:[&.p-highlight]:text-white 
+        [&.p-highlight]:bg-[#006B64] [&.p-highlight]:text-white 
+        dark:[&.p-highlight]:bg-[#006B64] dark:[&.p-highlight]:text-white 
 
         [&.p-focus]:bg-gray-100 dark:[&.p-focus]:bg-gray-700
       `,

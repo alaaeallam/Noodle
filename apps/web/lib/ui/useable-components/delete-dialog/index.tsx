@@ -60,7 +60,7 @@ const CustomDialog = ({
         label={secondaryButtonLabel}
         icon={secondaryButtonIcon}
         onClick={onHide}
-        className={`h-9 rounded border border-gray-300  dark:text-white px-5 ${secondaryButtonBGColor} ${secondaryButtonTextColor}`}
+        className={`h-9 rounded border border-gray-300 dark:text-white px-5 ${secondaryButtonBGColor} ${secondaryButtonTextColor}`}
       />
       <CustomButton
         loading={loading}

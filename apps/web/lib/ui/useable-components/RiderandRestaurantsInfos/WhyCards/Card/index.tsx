@@ -5,7 +5,7 @@ import Image from "next/image";
 const Card: React.FC<Cards> = ({ image, heading, text }) => {
   return (
     <div
-      className={`bg-[#f7fbfe]  dark:bg-gray-800 flex items-center justify-center flex-col  rounded-2xl p-4`}
+      className={`bg-[#f7fbfe] dark:bg-gray-800 flex items-center justify-center flex-col rounded-2xl p-4`}
     >
       <div className="relative w-[300px] h-[300px] flex items-center justify-center ">
         <Image src={image} alt="img" className="object-cover" />

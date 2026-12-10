@@ -144,7 +144,7 @@ const VerificationPhone = ({
               onChange={(e) => handleChange(e, index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
               onPaste={index === 0 ? handlePaste : undefined}
-              className="w-10 h-12 sm:w-12 sm:h-14 md:w-14 md:h-16 text-xl text-center border dark:bg-gray-800 border-gray-300 rounded-lg focus:outline-none focus:border-[#FF1D02] focus:ring-2 focus:ring-[#FF1D02] focus:ring-opacity-20"
+              className="w-10 h-12 sm:w-12 sm:h-14 md:w-14 md:h-16 text-xl text-center border dark:bg-gray-800 border-gray-300 rounded-lg focus:outline-none focus:border-[#006B64] focus:ring-2 focus:ring-[#006B64] focus:ring-opacity-20"
               autoFocus={index === 0}
             />
           ))}
@@ -157,14 +157,14 @@ const VerificationPhone = ({
 
       {/* <CustomButton
     label={"Continue"}
-    className="bg-[#FF1D02] text-white flex items-center justify-center rounded-full p-3 w-full mb-4 h-12 sm:h-14 text-md lg:text-lg sm:text-md font-medium"
+    className="bg-[#006B64] text-white flex items-center justify-center rounded-full p-3 w-full mb-4 h-12 sm:h-14 text-md lg:text-lg sm:text-md font-medium"
     onClick={handleSubmit}
   /> */}
       <button
         onClick={handleSubmit}
         disabled={loading}
-        className={`bg-[#FF1D02] text-white flex items-center justify-center rounded-full p-3 w-full mb-4 h-12 sm:h-14 text-md lg:text-lg sm:text-md font-medium ${
-          loading ? "opacity-70 cursor-not-allowed" : ""
+        className={`bg-[#006B64] text-white flex items-center justify-center rounded-full p-3 w-full mb-4 h-12 sm:h-14 text-md lg:text-lg sm:text-md font-medium ${
+ loading ? "opacity-70 cursor-not-allowed" : ""
         }`}
       >
         {loading ? (

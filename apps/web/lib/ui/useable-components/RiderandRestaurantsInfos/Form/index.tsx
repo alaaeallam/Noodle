@@ -164,7 +164,7 @@ const EmailForm: React.FC<formProps> = ({ heading, role }) => {
               <ErrorMessage
                 name="phoneNumber"
                 component="small"
-                className="p-error text-sm  "
+                className="p-error text-sm "
               />
             </div>
 
@@ -246,7 +246,7 @@ const EmailForm: React.FC<formProps> = ({ heading, role }) => {
                 type="submit"
                 label={t("register_label")}
                 loading={isSubmitting}
-                className="mt-4 bg-[#FF1D02] text-[16px] font-medium w-[200px] p-2 rounded-full text-white  hover:bg-[#FF1D02] transition-all"
+                className="mt-4 bg-[#006B64] text-[16px] font-medium w-[200px] p-2 rounded-full text-white hover:bg-[#006B64] transition-all"
               />
             </div>
           </Form>

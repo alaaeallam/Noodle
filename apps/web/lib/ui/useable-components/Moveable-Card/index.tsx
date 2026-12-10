@@ -49,7 +49,7 @@ const MoveableCard: React.FC<MoveableProps> = ({
 
       {middle == false ? (
         <div
-          className={`absolute inset-0 flex items-start justify-between  flex-col p-5  ${styles.textContainer}`}
+          className={`absolute inset-0 flex items-start justify-between flex-col p-5 ${styles.textContainer}`}
         >
           <div>
             <h1 className="text-white text-2xl md:3xl lg:text-4xl font-extrabold mb-3">
@@ -62,9 +62,9 @@ const MoveableCard: React.FC<MoveableProps> = ({
       ) : (
         <div>
           <div
-            className={`absolute inset-0 flex items-center justify-center  flex-col p-5  ${styles.textContainer}`}
+            className={`absolute inset-0 flex items-center justify-center flex-col p-5 ${styles.textContainer}`}
           >
-            <div className="  ">
+            <div className=" ">
               <h1 className="text-white text-2xl font-bold mb-3 text-center">
                 {heading}
               </h1>

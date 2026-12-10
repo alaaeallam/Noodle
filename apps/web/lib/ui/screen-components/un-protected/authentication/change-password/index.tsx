@@ -48,7 +48,7 @@ export default function ChangePassword({
 
   }
   return (
-    <div className="flex flex-col items-start justify-between w-full h-full mt-4 dark:bg-gray-900  dark:text-white">
+    <div className="flex flex-col items-start justify-between w-full h-full mt-4 dark:bg-gray-900 dark:text-white">
       <h1>{t('update_password_title')}</h1>
       <div className="flex flex-col gap-y-1 my-3 w-full">
         <CustomPasswordTextField
@@ -63,7 +63,7 @@ export default function ChangePassword({
       <CustomButton
         label={t("continue_label")}
         loading={isLoading}
-        className={`bg-[#FF1D02] flex items-center justify-center gap-x-4 px-3 rounded-full border border-gray-300 p-3 m-auto w-72`}
+        className={`bg-[#006B64] flex items-center justify-center gap-x-4 px-3 rounded-full border border-gray-300 p-3 m-auto w-72`}
         onClick={handleSubmit}
       />
     </div>

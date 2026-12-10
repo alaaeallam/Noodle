@@ -107,7 +107,7 @@ export default function GetHelpMain() {
                 window.$chatwoot?.toggle("open");
               }
             }}
-            className="shrink-0 rounded-lg bg-[#FF1D02] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#e01902]"
+            className="shrink-0 rounded-lg bg-[#006B64] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#e01902]"
           >
             {isAr ? "تحدث مع خدمة العملاء مباشرة" : "Chat with Live Support"}
           </button>

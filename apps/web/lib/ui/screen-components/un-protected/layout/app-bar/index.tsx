@@ -278,7 +278,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
               {t("you_recently_searched")}
             </span>
             <span
-              className="text-sm font-normal mb-2 text-sky-500 hover:cursor-pointer dark:text-[#FF1D02]"
+              className="text-sm font-normal mb-2 text-sky-500 hover:cursor-pointer dark:text-[#006B64]"
               onClick={() => {
                 deleteSearchedKeywords();
                 setSearchedKeywords([]);
@@ -351,7 +351,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                     className="text-xl font-bold text-gray-900 dark:text-white"
                   >
                     <Logo
-                      className="w-32 h-auto"
+                      className="h-14 w-auto"
                       fillColor="#000000"
                       darkmode="#FFFFFFFF"
                     />
@@ -367,7 +367,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                       <LocationSvg width={22} height={22} />
                     </div>
 
-                    <span className="hidden md:inline text-xs sm:text-sm md:text-base text-[#FF1D02] font-inter font-normal leading-6 tracking-normal mr-2 truncate">
+                    <span className="hidden md:inline text-xs sm:text-sm md:text-base text-[#006B64] font-inter font-normal leading-6 mr-2 truncate">
                       {fittedAddress(userAddress?.deliveryAddress)}
                     </span>
 
@@ -376,7 +376,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                         icon={faChevronDown}
                         width={12}
                         hanging={12}
-                        color="#FF1D02"
+                        color="#006B64"
                       />
                     </div>
                   </div>
@@ -394,7 +394,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
               <div className="flex items-center justify-end gap-2 flex-shrink-0">
                 {!authToken && !isSearchFocused ? (
                   <button
-                    className="w-auto min-w-[64px] h-fit py-2 md:py-3 px-4 bg-[#FF1D02] rounded text-sm lg:text-[16px] md:text-md flex items-center justify-center"
+                    className="w-auto min-w-[64px] h-fit py-2 md:py-3 px-4 bg-[#006B64] rounded text-sm lg:text-[16px] md:text-md flex items-center justify-center"
                     onClick={handleModalToggle}
                   >
                     <span className="text-white font-semibold text-xs md:text-[16px] whitespace-nowrap">
@@ -409,8 +409,8 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                     aria-haspopup
                   >
                     <div
-                      className="h-6 w-6 md:w-8 md:h-8 rounded-full flex items-center justify-center text-white font-semibold select-none uppercase"
-                      style={{ backgroundColor: "#FF1D02" }}
+                      className="h-6 w-6 md:w-8 md:h-8 rounded-full flex items-center justify-center text-white font-semibold select-none "
+                      style={{ backgroundColor: "#006B64" }}
                     >
                       {profile?.name
                         ?.trim()
@@ -430,21 +430,21 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                       icon={faChevronDown}
                       width={12}
                       hanging={12}
-                      color="#FF1D02"
+                      color="#006B64"
                     />
                     <Menu
                       className="
-                     dark:bg-gray-800
-                     dark:text-white
-                     
-                     "
+ dark:bg-gray-800
+ dark:text-white
+ 
+ "
                       model={[
                         {
                           label: t("ProfileSection.profile_label"),
                           template(item) {
                             return (
                               <div
-                                className="text-gray-600 hover:bg-gray-300 dark:text-white dark:hover:bg-gray-600  p-2 cursor-pointer"
+                                className="text-gray-600 hover:bg-gray-300 dark:text-white dark:hover:bg-gray-600 p-2 cursor-pointer"
                                 onClick={() => router.push("/profile")}
                               >
                                 {item.label}
@@ -457,7 +457,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                           template(item) {
                             return (
                               <div
-                                className="text-gray-500 hover:bg-gray-300  dark:text-white dark:hover:bg-gray-600 p-2  cursor-pointer"
+                                className="text-gray-500 hover:bg-gray-300 dark:text-white dark:hover:bg-gray-600 p-2 cursor-pointer"
                                 onClick={() => router.push("/profile/getHelp")}
                               >
                                 {item.label}
@@ -470,7 +470,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                           template(item) {
                             return (
                               <div
-                                className="text-gray-500 hover:bg-gray-300 dark:text-white dark:hover:bg-gray-600 p-2  cursor-pointer"
+                                className="text-gray-500 hover:bg-gray-300 dark:text-white dark:hover:bg-gray-600 p-2 cursor-pointer"
                                 onClick={() =>
                                   setLogoutConfirmationVisible(true)
                                 }
@@ -512,7 +512,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                           template(item) {
                             return (
                               <div
-                                className={`${currentLocale === "en" ? "bg-[#FF1D02]" : ""} p-2 cursor-pointer`}
+                                className={`${currentLocale === "en" ? "bg-[#006B64] text-white" : ""} p-2 cursor-pointer rounded-md`}
                                 onClick={() => onLocaleChange("en")}
                               >
                                 {" "}
@@ -529,7 +529,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                           template(item) {
                             return (
                               <div
-                                className={`${currentLocale === "ar" ? "bg-[#FF1D02]" : ""} p-2 cursor-pointer`}
+                                className={`${currentLocale === "ar" ? "bg-[#006B64] text-white" : ""} p-2 cursor-pointer rounded-md`}
                                 onClick={() => onLocaleChange("ar")}
                               >
                                 {" "}
@@ -546,7 +546,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                           template(item) {
                             return (
                               <div
-                                className={`${currentLocale === "fr" ? "bg-[#FF1D02]" : ""} p-2 cursor-pointer`}
+                                className={`${currentLocale === "fr" ? "bg-[#006B64] text-white" : ""} p-2 cursor-pointer rounded-md`}
                                 onClick={() => onLocaleChange("fr")}
                               >
                                 {" "}
@@ -570,7 +570,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                 <div className="p-1 cursor-pointer">
                   {cartCount > 0 && !isSearchFocused && (
                     <div
-                      className="hidden lg:flex items-center justify-between bg-[#FF1D02] rounded-lg px-4 py-3 w-64 cursor-pointer"
+                      className="hidden lg:flex items-center justify-between bg-[#006B64] rounded-lg px-4 py-3 w-64 cursor-pointer"
                       onClick={() => {
                         if (!authToken) {
                           setIsAuthModalVisible(true); // ⬅️ Show login/signup modal
@@ -580,7 +580,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                       }}
                     >
                       <div className="flex items-center gap-2">
-                        <div className="bg-white text-[#FF1D02] rounded-full w-5 h-5 flex items-center justify-center text-[10px] sm:text-[12px]">
+                        <div className="bg-white text-[#006B64] rounded-full w-5 h-5 flex items-center justify-center text-[10px] sm:text-[12px]">
                           {cartCount}
                         </div>
                         <span className="ml-2 text-white text-[14px] font-semibold sm:text-[14px]">
@@ -614,7 +614,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                         <CartSvg color="black" width={22} height={22} />
                       </div>
                       {cartCount > 0 && authToken && (
-                        <div className="absolute -top-1 -right-1 bg-black text-[#FF1D02] text-[10px] w-5 h-5 rounded-full flex items-center justify-center">
+                        <div className="absolute -top-1 -right-1 bg-black text-[#006B64] text-[10px] w-5 h-5 rounded-full flex items-center justify-center">
                           {cartCount}
                         </div>
                       )}
@@ -636,13 +636,13 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                       exit={{ opacity: 0, y: -20 }}
                       transition={{ duration: 0.3 }}
                       className="
-                      w-full h-[10%] mt-2 max-h-[60vh] 
-                      bg-white dark:bg-gray-800 
-                      overflow-y-auto 
-                      scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100
-                      dark:scrollbar-thumb-gray-600 dark:scrollbar-track-gray-700
-                      rounded-md
-                    "
+ w-full h-[10%] mt-2 max-h-[60vh] 
+ bg-white dark:bg-gray-800 
+ overflow-y-auto 
+ scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100
+ dark:scrollbar-thumb-gray-600 dark:scrollbar-track-gray-700
+ rounded-md
+ "
                     >
                       {renderSearchResults()}
                     </motion.div>
@@ -658,7 +658,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
               >
                 <div className="flex gap-4">
                   <LocationSvg width={22} height={22} />
-                  <p className="text-[14px] text-[#FF1D02]">
+                  <p className="text-[14px] text-[#006B64]">
                     {userAddress?.deliveryAddress}
                   </p>
                   <div className="sm:flex items-center">
@@ -666,7 +666,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
                       icon={faChevronDown}
                       width={12}
                       hanging={12}
-                      color="#FF1D02"
+                      color="#006B64"
                     />
                   </div>
                 </div>
@@ -720,7 +720,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
         className="w-[95%] sm:w-[80%] md:w-[60%] lg:w-1/3 rounded-xl px-8 bg-white dark:bg-gray-800 dark:text-white"
         header={
           <div className="w-full flex justify-center">
-            <span className="font-inter font-bold text-lg text-gray-800  dark:text-white ">
+            <span className="font-inter font-bold text-lg text-gray-800 dark:text-white ">
               {t("Are_you_sure_you_want_to_log_out?")}
             </span>
           </div>
@@ -739,7 +739,7 @@ const AppTopbar = ({ handleModalToggle }: IAppBarProps) => {
             />
 
             <button
-              className="w-1/2 h-fit flex items-center justify-center gap-2 bg-[#FF1D02] text-white py-2 rounded-full text-sm font-medium"
+              className="w-1/2 h-fit flex items-center justify-center gap-2 bg-[#006B64] text-white py-2 rounded-full text-sm font-medium"
               onClick={onLogout}
             >
               <FontAwesomeIcon icon={faSignOutAlt} />

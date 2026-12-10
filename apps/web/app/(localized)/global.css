@@ -13,20 +13,29 @@
 }
 
 :root {
-  /* BTB brand tokens (mirrors tailwind.config.ts `btb.*`) */
-  --btb-red: #ff1d02;
-  --btb-red-dark: #e01800;
-  --btb-black: #0a0a0a;
-  --btb-cream: #f4f2ef;
-  --btb-border: #e4e1dd;
-  --primary-color: var(--btb-red);
+  /* B Burgers brand tokens (mirrors tailwind.config.ts `brand.*`) */
+  --brand-primary: #006b64; /* Deep Turquoise */
+  --brand-primary-dark: #005a54;
+  --brand-turquoise: #2b9e96;
+  --brand-kohl: #1d1b19;
+  --brand-cream: #f9f5e8;
+  --brand-border: #d8d0be;
+  --brand-muted: #6b655c;
+  --brand-carnelian: #b5482e;
+  --primary-color: var(--brand-primary);
   --primary-color-text: #ffffff;
-  --secondary-color: var(--btb-cream);
-  --border-radius: 0;
-  --font-family: var(--font-archivo), Archivo, system-ui, sans-serif;
-  --foreground-rgb: 0, 0, 0;
+  --secondary-color: var(--brand-cream);
+  --border-radius: 10px;
+  /* Montserrat leads for Latin pages, Cairo for Arabic (see [dir="rtl"]). */
+  --font-body: var(--font-montserrat), var(--font-cairo), system-ui, sans-serif;
+  --font-family: var(--font-body);
+  --foreground-rgb: 29, 27, 25;
   --background-start-rgb: 255, 255, 255;
   --background-end-rgb: 255, 255, 255;
+}
+
+[dir="rtl"] {
+  --font-body: var(--font-cairo), var(--font-montserrat), system-ui, sans-serif;
 }
 
 html,
@@ -49,8 +58,8 @@ body,
 }
 
 body {
-  font-family: var(--font-archivo), Archivo, system-ui, sans-serif;
-  color: var(--btb-black);
+  font-family: var(--font-body);
+  color: var(--brand-kohl);
   background: linear-gradient(
       to bottom,
       transparent,
@@ -409,8 +418,8 @@ body {
 }
 
 .p-datatable-table .p-checkbox.p-highlight .p-checkbox-box {
-  background-color: #FF1D02 !important;
-  border-color: #FF1D02 !important;
+  background-color: #006B64 !important;
+  border-color: #006B64 !important;
 }
 
 .p-datatable-tbody tr td {
@@ -846,7 +855,7 @@ Discovery Caurousal
 
 .p-panelmenu .p-panelmenu-header.p-highlight .p-menuitem-text,
 .p-panelmenu .p-panelmenu-header.p-highlight .p-panelmenu-header-link {
-  color: #FF1D02 !important;
+  color: #006B64 !important;
 }
 
 /* Remove background color on hover for menu items */
@@ -1044,18 +1053,15 @@ input:-webkit-autofill:active {
 
 
 /* ------------------------------------------------------------------ */
-/* BTB brand layer                                                     */
+/* B Burgers brand layer                                               */
 /* ------------------------------------------------------------------ */
 
-/* Headlines: Anton, uppercase - same treatment as the mobile apps'
-   H1-H3 text styles. */
+/* Headlines: bold brand face, sentence case (brand guide: no all-caps). */
 h1,
 h2,
 h3 {
-  font-family: var(--font-anton), Anton, Impact, sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  font-family: var(--font-body);
+  font-weight: 700;
 }
 
 /* PrimeReact's Lara theme ships compiled blue/cyan values and rounded
@@ -1064,21 +1070,21 @@ h3 {
 .p-inputtext,
 .p-dropdown-label,
 .p-dialog .p-dialog-header .p-dialog-title {
-  font-family: var(--font-archivo), Archivo, system-ui, sans-serif;
+  font-family: var(--font-body);
 }
 .p-button {
-  background: var(--btb-red);
-  border-color: var(--btb-red);
-  border-radius: 0;
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  border-radius: 10px;
 }
 .p-button:enabled:hover {
-  background: var(--btb-red-dark);
-  border-color: var(--btb-red-dark);
+  background: var(--brand-primary-dark);
+  border-color: var(--brand-primary-dark);
 }
 .p-button.p-button-outlined,
 .p-button.p-button-text {
   background: transparent;
-  color: var(--btb-red);
+  color: var(--brand-primary);
 }
 .p-inputtext,
 .p-dropdown,
@@ -1092,30 +1098,39 @@ h3 {
 .p-accordion .p-accordion-header-link,
 .p-accordion .p-accordion-content,
 .p-skeleton {
-  border-radius: 0;
+  border-radius: 10px;
 }
+.p-dialog,
+.p-dialog .p-dialog-header,
+.p-sidebar {
+  border-radius: 16px;
+}
+.p-dialog .p-dialog-header { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.p-dialog .p-dialog-content { border-radius: 0; }
+.p-dialog .p-dialog-content:last-child,
+.p-dialog .p-dialog-footer { border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
 .p-inputtext:enabled:focus,
 .p-dropdown:not(.p-disabled).p-focus,
 .p-button:focus,
 .p-checkbox .p-checkbox-box.p-focus,
 .p-radiobutton .p-radiobutton-box.p-focus {
-  border-color: var(--btb-black);
-  box-shadow: 0 0 0 2px rgba(255, 29, 2, 0.25);
+  border-color: var(--brand-kohl);
+  box-shadow: 0 0 0 3px rgba(43, 158, 150, 0.35);
 }
 .p-checkbox .p-checkbox-box.p-highlight,
 .p-radiobutton .p-radiobutton-box.p-highlight,
 .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
-  background: var(--btb-red);
-  border-color: var(--btb-red);
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
 }
 .p-progress-spinner-circle {
-  stroke: var(--btb-red) !important;
+  stroke: var(--brand-primary) !important;
   animation: p-progress-spinner-dash 1.5s ease-in-out infinite !important;
 }
 .p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link {
-  color: var(--btb-black);
+  color: var(--brand-kohl);
 }
 .p-menu .p-menuitem > .p-menuitem-content .p-menuitem-link .p-menuitem-text,
 .p-menu .p-menuitem > .p-menuitem-content .p-menuitem-link .p-menuitem-icon {
-  color: var(--btb-black);
+  color: var(--brand-kohl);
 }
