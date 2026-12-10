@@ -1,3 +1,4 @@
+import { I18nManager } from "react-native";
 import i18next from "i18next";
 
 // Brand typography (B Burgers guide p.5) — Montserrat (LTR) / Cairo (Arabic).
@@ -40,6 +41,9 @@ const ARABIC: Record<FontRole, string> = {
 };
 
 export const usesArabicScript = (): boolean => {
+  // The layout is right-to-left only for Arabic, and I18nManager knows that
+  // before any module loads, so module-level StyleSheets get Cairo too.
+  if (I18nManager.isRTL) return true;
   try {
     return i18next.dir?.(i18next.language) === "rtl";
   } catch {
