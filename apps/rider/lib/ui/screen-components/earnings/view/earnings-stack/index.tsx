@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { useApptheme } from "@/lib/context/global/theme.context";
 import { Text, TouchableOpacity, View } from "react-native";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function EarningStack({
   date,
@@ -49,29 +50,27 @@ export default function EarningStack({
           justifyContent: "center",
         }}
       >
-        <Text style={{ color: appTheme.fontMainColor, fontFamily: "Anton", fontSize: 13 }}>
+        <Text style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 13 }}>
           RUN
         </Text>
       </View>
       <View className="flex-1 gap-0.5">
         <Text
-          style={{ color: appTheme.fontMainColor, fontFamily: "Archivo800", fontSize: 15 }}
+          style={{ color: appTheme.fontMainColor, fontFamily: font("button"), fontSize: 15 }}
         >
           {t("Total Earnings")}
         </Text>
         <Text
           style={{
             color: appTheme.fontSecondColor,
-            fontFamily: "Archivo700",
+            fontFamily: font("title"),
             fontSize: 12,
-            letterSpacing: 0.6,
-            textTransform: "uppercase",
           }}
         >
           {date}
         </Text>
       </View>
-      <Text style={{ color: appTheme.fontMainColor, fontFamily: "Anton", fontSize: 19 }}>
+      <Text style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 19 }}>
         {currency} {Number(earning ?? 0).toFixed(2)}
       </Text>
     </TouchableOpacity>

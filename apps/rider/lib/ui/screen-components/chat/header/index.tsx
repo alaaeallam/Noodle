@@ -14,6 +14,7 @@ import { useRoute } from "@react-navigation/native";
 import { useRouter } from "expo-router";
 import { useContext } from "react";
 import { useTranslation } from "react-i18next";
+import { font } from "@/lib/utils/constants/typography";
 
 // Trims a raw delivery address ("2872+RQQ, Street 75, Al Abageyah, ...")
 // down to the first human-readable segment, skipping plus-code prefixes.
@@ -53,7 +54,7 @@ export default function ChatHeader() {
   };
 
   return (
-    <View style={{ backgroundColor: appTheme.black }}>
+    <View style={{ backgroundColor: appTheme.headerBackground }}>
       <View className="flex-row items-center gap-x-3.5 px-5 pt-3 pb-3.5">
         <TouchableOpacity
           onPress={() => router.back()}
@@ -61,7 +62,7 @@ export default function ChatHeader() {
           style={{
             width: 34,
             height: 34,
-            borderWidth: 2,
+            borderWidth: 1, borderRadius: 10,
             borderColor: "rgba(255,255,255,0.34)",
           }}
         >
@@ -71,10 +72,8 @@ export default function ChatHeader() {
           className="flex-1 text-center"
           style={{
             color: appTheme.white,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 20,
-            letterSpacing: 0.4,
-            textTransform: "uppercase",
           }}
         >
           {t("Contact Customer")}
@@ -82,7 +81,7 @@ export default function ChatHeader() {
         <TouchableOpacity
           onPress={() => callNumber(phoneNumber ?? "")}
           className="items-center justify-center"
-          style={{ width: 34, height: 34, backgroundColor: appTheme.primary }}
+          style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: "rgba(255,255,255,0.14)" }}
         >
           <CallIcon color={appTheme.white} height={16} width={16} />
         </TouchableOpacity>
@@ -92,20 +91,18 @@ export default function ChatHeader() {
         <Text
           style={{
             color: appTheme.fontSecondColor,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 11,
-            letterSpacing: 1.4,
-            textTransform: "uppercase",
           }}
         >
           {t("Order")}
         </Text>
         <View
-          className="px-2.5 py-1.5"
-          style={{ backgroundColor: appTheme.primary }}
+          className="px-2.5 py-1.5 rounded-full"
+          style={{ backgroundColor: "rgba(255,255,255,0.14)" }}
         >
           <Text
-            style={{ color: appTheme.white, fontFamily: "Anton", fontSize: 14 }}
+            style={{ color: appTheme.white, fontFamily: font("title"), fontSize: 14 }}
           >
             {orderId ?? "-"}
           </Text>
@@ -114,16 +111,14 @@ export default function ChatHeader() {
           className="ml-auto"
           style={{
             color: appTheme.fontSecondColor,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 11,
-            letterSpacing: 1,
-            textTransform: "uppercase",
           }}
         >
           {t("Collect")}
         </Text>
         <Text
-          style={{ color: appTheme.white, fontFamily: "Anton", fontSize: 17 }}
+          style={{ color: appTheme.white, fontFamily: font("title"), fontSize: 17 }}
         >
           {configuration?.currencySymbol}{' '}
           {orderAmount ?? ""}
@@ -139,16 +134,14 @@ export default function ChatHeader() {
         }}
       >
         <View
-          style={{ width: 9, height: 9, backgroundColor: appTheme.primary }}
+          style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: appTheme.turquoise }}
         />
         <Text
           numberOfLines={1}
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 13,
-            letterSpacing: 0.4,
-            textTransform: "uppercase",
           }}
         >
           {customerName || t("Customer")}
@@ -159,10 +152,8 @@ export default function ChatHeader() {
             className="ml-auto"
             style={{
               color: appTheme.fontSecondColor,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 11,
-              letterSpacing: 1,
-              textTransform: "uppercase",
             }}
           >
             {[shortAddress(deliveryAddress), distanceKm ? `${distanceKm} km` : ""]

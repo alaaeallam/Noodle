@@ -1,5 +1,9 @@
 import { ColorSchemeName } from "react-native";
 import { app_theme } from "../types/theme";
+import { derived, palette } from "../constants/tokens";
+
+// Brand tokens (palette + derived blends) are spread into every theme.
+type BrandTokens = Record<keyof typeof palette | keyof typeof derived, string>;
 
 export interface AppThemeContext {
   currentTheme: ColorSchemeName;
@@ -7,7 +11,7 @@ export interface AppThemeContext {
   appTheme: AppTheme;
 }
 
-export interface AppTheme {
+export interface AppTheme extends BrandTokens {
   primary: string;
   themeBackground: string;
   iconColor: string;

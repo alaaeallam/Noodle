@@ -10,6 +10,7 @@ import { IWellDoneComponentProps } from "@/lib/utils/interfaces";
 import { useApptheme } from "@/lib/context/global/theme.context";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function WelldoneComponent({
   orderId = "",
@@ -36,16 +37,14 @@ export default function WelldoneComponent({
     >
       <View className="h-fit w-full bg-transparent items-center">
         <View
-          className="w-[95%] gap-1 px-5 py-4"
+          className="w-[95%] gap-1 px-5 py-4 rounded-lg"
           style={{ backgroundColor: appTheme.black }}
         >
           <Text
             style={{
               color: appTheme.white,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 18,
-              textTransform: "uppercase",
-              letterSpacing: 0.4,
             }}
           >
             {t("Well Done Rider")}

@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 // Core
 import { Text, View } from "react-native";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function RecentTransaction({
   transaction,
@@ -27,7 +28,7 @@ export default function RecentTransaction({
   const isCredit = ["TRANSFERRED", "PAID"].includes(transaction.status);
   return (
     <View
-      className={`flex flex-row items-center gap-3 px-5 py-[13px] w-full ${isLast && "mb-24"}`}
+      className={`flex flex-row items-center gap-3 px-5 py-[13px] w-full ${isLast &&"mb-24"}`}
       style={{ borderTopWidth: 2, borderColor: appTheme.borderLineColor }}
     >
       <View
@@ -59,7 +60,7 @@ export default function RecentTransaction({
         <Text
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 15,
           }}
         >
@@ -68,10 +69,8 @@ export default function RecentTransaction({
         <Text
           style={{
             color: appTheme.fontSecondColor,
-            fontFamily: "Archivo700",
+            fontFamily: font("title"),
             fontSize: 12,
-            letterSpacing: 0.6,
-            textTransform: "uppercase",
           }}
         >
           {date.toDateString()}
@@ -80,7 +79,7 @@ export default function RecentTransaction({
       <Text
         style={{
           color: isCredit ? appTheme.primary : appTheme.fontMainColor,
-          fontFamily: "Anton",
+          fontFamily: font("title"),
           fontSize: 19,
         }}
       >

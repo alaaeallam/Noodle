@@ -17,6 +17,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function EarningDetailsHeader() {
   // Hooks
@@ -82,9 +83,8 @@ export default function EarningDetailsHeader() {
         className="px-5"
         style={{
           color: appTheme.fontMainColor,
-          fontFamily: "Anton",
+          fontFamily: font("title"),
           fontSize: 20,
-          textTransform: "uppercase",
         }}
       >
         {t("Summary")}
@@ -94,15 +94,13 @@ export default function EarningDetailsHeader() {
           <Text
             style={{
               color: appTheme.fontSecondColor,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 11,
-              letterSpacing: 1,
-              textTransform: "uppercase",
             }}
           >
             {t("Total Earnings")}
           </Text>
-          <Text style={{ color: appTheme.primary, fontFamily: "Anton", fontSize: 20 }}>
+          <Text style={{ color: appTheme.primary, fontFamily: font("title"), fontSize: 20 }}>
             {currency} {Number(riderEarningsGrandTotal.earnings).toFixed(2)}
           </Text>
         </View>
@@ -113,15 +111,13 @@ export default function EarningDetailsHeader() {
           <Text
             style={{
               color: appTheme.fontSecondColor,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 11,
-              letterSpacing: 1,
-              textTransform: "uppercase",
             }}
           >
             {t("Total Tips")}
           </Text>
-          <Text style={{ color: appTheme.fontMainColor, fontFamily: "Anton", fontSize: 20 }}>
+          <Text style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 20 }}>
             {currency} {Number(riderEarningsGrandTotal.tips).toFixed(2)}
           </Text>
         </View>
@@ -132,15 +128,13 @@ export default function EarningDetailsHeader() {
           <Text
             style={{
               color: appTheme.fontSecondColor,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 11,
-              letterSpacing: 1,
-              textTransform: "uppercase",
             }}
           >
             {t("Total Deliveries")}
           </Text>
-          <Text style={{ color: appTheme.fontMainColor, fontFamily: "Anton", fontSize: 20 }}>
+          <Text style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 20 }}>
             {riderEarningsGrandTotal.totalDeliveries}
           </Text>
         </View>

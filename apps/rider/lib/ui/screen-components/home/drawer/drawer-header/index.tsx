@@ -13,6 +13,7 @@ import { MutationTuple, useMutation } from "@apollo/client";
 import { useEffect, useState } from "react";
 import { showMessage } from "react-native-flash-message";
 import { isBoolean } from "lodash";
+import { font } from "@/lib/utils/constants/typography";
 
 const CustomDrawerHeader = () => {
   // Hook
@@ -57,14 +58,14 @@ const CustomDrawerHeader = () => {
     >
       <View className="flex-row items-start justify-between">
         <View
-          className="w-[54px] h-[54px] items-center justify-center"
+          className="w-[54px] h-[54px] items-center justify-center rounded-full"
           style={{ backgroundColor: appTheme.black }}
         >
           <Text
             className="text-[20px]"
             style={{
               color: appTheme.white,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
             }}
           >
             {dataProfile?.name
@@ -85,11 +86,10 @@ const CustomDrawerHeader = () => {
 
         <View className="items-end gap-1.5">
           <Text
-            className="text-[11px] uppercase"
+            className="text-[11px]"
             style={{
               color: appTheme.white,
-              fontFamily: "Archivo800",
-              letterSpacing: 1.4,
+              fontFamily: font("button"),
             }}
           >
             {t("Availability")}
@@ -121,11 +121,10 @@ const CustomDrawerHeader = () => {
             />
           )}
           <Text
-            className="text-[11px] uppercase"
+            className="text-[11px]"
             style={{
               color: appTheme.white,
-              fontFamily: "Archivo800",
-              letterSpacing: 1,
+              fontFamily: font("button"),
             }}
           >
             {isBoolean(dataProfile?.available)
@@ -143,9 +142,8 @@ const CustomDrawerHeader = () => {
           ellipsizeMode="tail"
           style={{
             color: appTheme.white,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 26,
-            textTransform: "uppercase",
             lineHeight: 30,
           }}
         >
@@ -156,9 +154,8 @@ const CustomDrawerHeader = () => {
           ellipsizeMode="tail"
           style={{
             color: appTheme.white,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 13,
-            letterSpacing: 1,
             opacity: 0.85,
           }}
         >

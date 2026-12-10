@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 
 // Core
 import { Image, Text, View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function LanguageMain() {
   // States
@@ -83,7 +84,7 @@ export default function LanguageMain() {
                 />
               </View>
               <Text
-                style={{ color: appTheme.fontMainColor, fontFamily: "Archivo800", fontSize: 15 }}
+                style={{ color: appTheme.fontMainColor, fontFamily: font("button"), fontSize: 15 }}
               >
                 {lng.value}
               </Text>

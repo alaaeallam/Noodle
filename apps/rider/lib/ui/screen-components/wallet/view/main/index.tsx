@@ -42,6 +42,7 @@ import { Alert, ScrollView, Text, View } from "react-native";
 import { useApptheme } from "@/lib/context/global/theme.context";
 import { WalletScreenMainLoading } from "@/lib/ui/skeletons";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function WalletMain() {
   // Hooks
@@ -197,7 +198,7 @@ export default function WalletMain() {
   if (isLoading) return <WalletScreenMainLoading />;
   return (
     <View
-      className="flex flex-col justify-between  w-[100%] h-full "
+      className="flex flex-col justify-between w-[100%] h-full"
       style={{ backgroundColor: appTheme.screenBackground }}
     >
       {!isLoading && (
@@ -208,10 +209,8 @@ export default function WalletMain() {
           <Text
             style={{
               color: appTheme.white,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 11,
-              letterSpacing: 1.4,
-              textTransform: "uppercase",
               opacity: 0.9,
             }}
           >
@@ -220,7 +219,7 @@ export default function WalletMain() {
           <Text
             style={{
               color: appTheme.white,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 46,
               lineHeight: 48,
             }}
@@ -240,7 +239,7 @@ export default function WalletMain() {
         <CustomContinueButton
           title={t("Withdraw Now")}
           onPress={() => setIsBottomModalOpen((prev) => !prev)}
-          style={{ backgroundColor: appTheme.black, marginTop: 0 }}
+          style={{ marginTop: 0 }}
         />
       </View>
       {riderCurrentWithdrawRequestData?.riderCurrentWithdrawRequest
@@ -257,9 +256,8 @@ export default function WalletMain() {
               className="px-5 pt-4"
               style={{
                 color: appTheme.fontMainColor,
-                fontFamily: "Anton",
+                fontFamily: font("title"),
                 fontSize: 18,
-                textTransform: "uppercase",
               }}
             >
               {t("Pending Request")}
@@ -295,9 +293,8 @@ export default function WalletMain() {
         <Text
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 20,
-            textTransform: "uppercase",
           }}
         >
           {t("Recent Transactions")}

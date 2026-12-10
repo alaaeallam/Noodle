@@ -43,6 +43,7 @@ import { useApptheme } from "@/lib/context/global/theme.context";
 import { useUserContext } from "@/lib/context/global/user.context";
 import { useMutation } from "@apollo/client";
 import { useTranslation } from "react-i18next";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function VehiclePlateForm({
   setIsFormOpened,
@@ -184,11 +185,11 @@ export default function VehiclePlateForm({
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View className="flex flex-col justify-between w-full p-2 h-[90%] mt-0 ">
+        <View className="flex flex-col justify-between w-full p-2 h-[90%] mt-0">
           <FormHeader title={t("Vehicle Plate")} />
           <View>
             <View className="flex flex-col w-full my-2">
-              <Text style={{ color: appTheme.fontSecondColor, fontFamily: "Archivo800", fontSize: 11, letterSpacing: 1, textTransform: "uppercase" }}>
+              <Text style={{ color: appTheme.fontSecondColor, fontFamily: font("button"), fontSize: 11 }}>
                 {t("Plate No")}
               </Text>
               <TextInput
@@ -197,7 +198,7 @@ export default function VehiclePlateForm({
                   handleInputChange("number", licenseNo)
                 }
                 style={{
-                  borderWidth: 2,
+                  borderWidth: 1, borderRadius: 10,
                   borderColor: appTheme.borderLineColor,
                   color: appTheme.fontMainColor,
                 }}
@@ -205,13 +206,13 @@ export default function VehiclePlateForm({
               />
             </View>
             <View className="flex flex-col w-full my-2">
-              <Text style={{ color: appTheme.fontSecondColor, fontFamily: "Archivo800", fontSize: 11, letterSpacing: 1, textTransform: "uppercase" }}>
+              <Text style={{ color: appTheme.fontSecondColor, fontFamily: font("button"), fontSize: 11 }}>
                 {t("Add Registration Document")}
               </Text>
               {!uploadedImageUrl || !formData.image ? (
                 <TouchableOpacity
                   className="w-full p-3 h-28 items-center justify-center"
-                  style={{ borderWidth: 2, borderStyle: "dashed", borderColor: appTheme.borderLineColor }}
+                  style={{ borderWidth: 1, borderRadius: 10, borderStyle: "dashed", borderColor: appTheme.borderLineColor }}
                   onPress={pickImage}
                 >
                   {isLoading.isUploading ? (
@@ -227,11 +228,11 @@ export default function VehiclePlateForm({
                   )}
                 </TouchableOpacity>
               ) : (
-                <View className="flex flex-row justify-between p-4 my-2" style={{ borderWidth: 2, borderColor: appTheme.borderLineColor }}>
+                <View className="flex flex-row justify-between p-4 my-2" style={{ borderWidth: 1, borderRadius: 10, borderColor: appTheme.borderLineColor }}>
                   <View className="flex flex-row gap-2">
-                    <Ionicons name="image" size={20} color="#3F51B5" />
+                    <Ionicons name="image" size={20} color="#1E4FA0" />
                     <Text
-                      className="text-[#3F51B5] border-b-2 border-b-[#3F51B5]"
+                      className="text-[#1E4FA0] border-b-2 border-b-[#1E4FA0]"
                       style={{ color: appTheme.fontSecondColor }}
                     >
                       vehicle_image.jpg
@@ -243,7 +244,7 @@ export default function VehiclePlateForm({
                       href={uploadedImageUrl ?? formData.image}
                       className="text-[#9CA3AF] text-xs"
                     >
-                      <Ionicons size={18} name="download" color="#6B7280" />
+                      <Ionicons size={18} name="download" color="#6B655C" />
                     </Link>
                   </View>
                 </View>

@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 
 // Core
 import { Text, View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function NoRecordFound({
   msg = "No record found",
@@ -22,9 +23,8 @@ export default function NoRecordFound({
       <Text
         style={{
           color: appTheme.fontMainColor,
-          fontFamily: "Anton",
+          fontFamily: font("title"),
           fontSize: 18,
-          textTransform: "uppercase",
           textAlign: "center",
         }}
       >

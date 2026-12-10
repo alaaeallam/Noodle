@@ -31,7 +31,7 @@ export default function EarningsDetailStacks({
       style={{ height: "55%" }}
       ListEmptyComponent={
         <Text
-          className="block mx-auto font-bold text-center w-full my-12 "
+          className="block mx-auto font-bold text-center w-full my-12"
           style={{ color: appTheme.fontSecondColor }}
         >
           {t("No record found")}

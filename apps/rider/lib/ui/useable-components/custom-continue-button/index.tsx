@@ -1,6 +1,7 @@
 import { useApptheme } from "@/lib/context/global/theme.context";
 import { Text, TouchableOpacity } from "react-native";
 import { TouchableOpacityProps } from "react-native-gesture-handler";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function CustomContinueButton({
   title,
@@ -12,7 +13,7 @@ export default function CustomContinueButton({
   return (
     <TouchableOpacity
       {...props}
-      className={`h-[58px] w-full items-center justify-center my-auto mt-8 ${props.className}`}
+      className={`h-[52px] w-full items-center justify-center my-auto mt-8 rounded-md ${props.className}`}
       style={[
         { backgroundColor: appTheme.primary },
         props.disabled ? { opacity: 0.5 } : null,
@@ -22,10 +23,8 @@ export default function CustomContinueButton({
       <Text
         style={{
           color: appTheme.white,
-          fontFamily: "Anton",
+          fontFamily: font("title"),
           fontSize: 19,
-          letterSpacing: 0.4,
-          textTransform: "uppercase",
         }}
       >
         {title}

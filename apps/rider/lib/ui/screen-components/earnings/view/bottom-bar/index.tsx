@@ -18,6 +18,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 // React Native Modal
 import ReactNativeModal from "react-native-modal";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function EarningBottomBar({
   totalEarnings,
@@ -73,9 +74,8 @@ export default function EarningBottomBar({
         className="w-full py-5 text-center"
         style={{
           color: appTheme.fontMainColor,
-          fontFamily: "Anton",
+          fontFamily: font("title"),
           fontSize: 20,
-          textTransform: "uppercase",
         }}
       >
         {t("Earnings")}
@@ -102,10 +102,10 @@ export default function EarningBottomBar({
           className="flex flex-row justify-between items-center p-5"
           style={{ borderTopWidth: 2, borderColor: appTheme.borderLineColor }}
         >
-          <Text style={{ color: appTheme.fontMainColor, fontFamily: "Archivo800", fontSize: 15 }}>
+          <Text style={{ color: appTheme.fontMainColor, fontFamily: font("button"), fontSize: 15 }}>
             {t("Total Earnings")}
           </Text>
-          <Text style={{ color: appTheme.fontMainColor, fontFamily: "Anton", fontSize: 18 }}>
+          <Text style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 18 }}>
             {currency} {totalEarnings}
           </Text>
         </View>
@@ -113,10 +113,10 @@ export default function EarningBottomBar({
           className="flex flex-row justify-between items-center p-5"
           style={{ borderTopWidth: 2, borderColor: appTheme.borderLineColor }}
         >
-          <Text style={{ color: appTheme.fontMainColor, fontFamily: "Archivo800", fontSize: 15 }}>
+          <Text style={{ color: appTheme.fontMainColor, fontFamily: font("button"), fontSize: 15 }}>
             {t("Tips")}
           </Text>
-          <Text style={{ color: appTheme.primary, fontFamily: "Anton", fontSize: 18 }}>
+          <Text style={{ color: appTheme.primary, fontFamily: font("title"), fontSize: 18 }}>
             {currency} {totalTips}
           </Text>
         </View>
@@ -142,15 +142,14 @@ export default function EarningBottomBar({
           <Text
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 15,
-              textTransform: "uppercase",
             }}
           >
             {t("Deliveries")} ({totalDeliveries})
           </Text>
           <View className="flex-row items-center gap-2">
-            <Text style={{ color: appTheme.primary, fontFamily: "Anton", fontSize: 18 }}>
+            <Text style={{ color: appTheme.primary, fontFamily: font("title"), fontSize: 18 }}>
               {currency} {totalEarnings - totalTips}
             </Text>
             <Ionicons name="arrow-forward" size={20} color={appTheme.primary} />

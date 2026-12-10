@@ -12,7 +12,7 @@ export default function EarningSummaryHeader() {
   const { t } = useTranslation();
   return (
     <MotiView
-      className="flex flex-col gap-3 p-3 w-full "
+      className="flex flex-col gap-3 p-3 w-full"
       style={{ backgroundColor: appTheme.themeBackground }}
     >
       <MotiView>
@@ -29,7 +29,7 @@ export default function EarningSummaryHeader() {
       <MotiView className="flex flex-row justify-between w-[95%]">
         <MotiView className="flex flex-col gap-2 items-center">
           <MotiText
-            className="text-lg "
+            className="text-lg"
             style={{ color: appTheme.fontSecondColor }}
           >
             {t("Total Earnings")}
@@ -42,7 +42,7 @@ export default function EarningSummaryHeader() {
         </MotiView>
         <MotiView className="flex flex-col gap-2 items-center">
           <MotiText
-            className="text-lg "
+            className="text-lg"
             style={{ color: appTheme.fontSecondColor }}
           >
             {t("Total Tips")}
@@ -55,7 +55,7 @@ export default function EarningSummaryHeader() {
         </MotiView>
         <MotiView className="flex flex-col gap-2 items-center">
           <MotiText
-            className="text-lg "
+            className="text-lg"
             style={{ color: appTheme.fontSecondColor }}
           >
             {t("Total Deliveries")}

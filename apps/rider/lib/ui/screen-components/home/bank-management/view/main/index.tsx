@@ -20,6 +20,7 @@ import {
   View,
 } from "react-native";
 import { showMessage } from "react-native-flash-message";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function BankManagementMain() {
   // Hooks
@@ -154,10 +155,8 @@ export default function BankManagementMain() {
             <Text
               style={{
                 color: appTheme.fontSecondColor,
-                fontFamily: "Archivo800",
+                fontFamily: font("button"),
                 fontSize: 11,
-                letterSpacing: 1,
-                textTransform: "uppercase",
               }}
             >
               {t("Bank Name")}
@@ -166,7 +165,7 @@ export default function BankManagementMain() {
               className="min-w-[100%] p-3 my-2"
               style={{
                 color: appTheme.fontMainColor,
-                borderWidth: 2,
+                borderWidth: 1, borderRadius: 10,
                 borderColor: isError.field === "bankName" ? appTheme.textErrorColor : appTheme.borderLineColor,
               }}
               value={formData.bankName}
@@ -182,10 +181,8 @@ export default function BankManagementMain() {
             <Text
               style={{
                 color: appTheme.fontSecondColor,
-                fontFamily: "Archivo800",
+                fontFamily: font("button"),
                 fontSize: 11,
-                letterSpacing: 1,
-                textTransform: "uppercase",
               }}
             >
               {t("Account holder name")}
@@ -194,7 +191,7 @@ export default function BankManagementMain() {
               className="min-w-[100%] p-3 my-2"
               style={{
                 color: appTheme.fontMainColor,
-                borderWidth: 2,
+                borderWidth: 1, borderRadius: 10,
                 borderColor: isError.field === "accountName" ? appTheme.textErrorColor : appTheme.borderLineColor,
               }}
               value={formData.accountName}
@@ -210,10 +207,8 @@ export default function BankManagementMain() {
             <Text
               style={{
                 color: appTheme.fontSecondColor,
-                fontFamily: "Archivo800",
+                fontFamily: font("button"),
                 fontSize: 11,
-                letterSpacing: 1,
-                textTransform: "uppercase",
               }}
             >
               IBAN / Swift / BSB
@@ -222,7 +217,7 @@ export default function BankManagementMain() {
               className="min-w-[100%] p-3 my-2"
               style={{
                 color: appTheme.fontMainColor,
-                borderWidth: 2,
+                borderWidth: 1, borderRadius: 10,
                 borderColor: isError.field === "accountCode" ? appTheme.textErrorColor : appTheme.borderLineColor,
               }}
               value={formData.accountCode}
@@ -238,10 +233,8 @@ export default function BankManagementMain() {
             <Text
               style={{
                 color: appTheme.fontSecondColor,
-                fontFamily: "Archivo800",
+                fontFamily: font("button"),
                 fontSize: 11,
-                letterSpacing: 1,
-                textTransform: "uppercase",
               }}
             >
               {t("Account Number")}
@@ -250,7 +243,7 @@ export default function BankManagementMain() {
               className="min-w-[100%] p-3 my-2"
               style={{
                 color: appTheme.fontMainColor,
-                borderWidth: 2,
+                borderWidth: 1, borderRadius: 10,
                 borderColor: isError.field === "accountNumber" ? appTheme.textErrorColor : appTheme.borderLineColor,
               }}
               value={formData.accountNumber}

@@ -23,6 +23,7 @@ import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native-gesture-handler";
 import { useUserContext } from "@/lib/context/global/user.context";
 import SpinnerComponent from "@/lib/ui/useable-components/spinner";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function CustomDrawerContent(
   props: DrawerContentComponentProps
@@ -88,7 +89,7 @@ export default function CustomDrawerContent(
                     className="text-[15px]"
                     style={{
                       color: appTheme.fontMainColor,
-                      fontFamily: "Archivo800",
+                      fontFamily: font("button"),
                     }}
                   >
                     {t("Profile")}
@@ -132,7 +133,7 @@ export default function CustomDrawerContent(
                     className="text-[15px]"
                     style={{
                       color: isFocused ? appTheme.primary : appTheme.fontMainColor,
-                      fontFamily: "Archivo800",
+                      fontFamily: font("button"),
                     }}
                   >
                     {(options.drawerLabel as string) ?? route.name}
@@ -165,7 +166,7 @@ export default function CustomDrawerContent(
               className="text-[15px]"
               style={{
                 color: appTheme.fontMainColor,
-                fontFamily: "Archivo800",
+                fontFamily: font("button"),
               }}
             >
               {t("Logout")}

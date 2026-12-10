@@ -1,21 +1,21 @@
 {
   "expo": {
-    "name": "BTB-Rider",
+    "name": "B Burgers Rider",
     "description": "BTB rider app for delivering orders.",
     "version": "1.1.64",
     "slug": "food-delivery-rider-multivendor",
     "orientation": "portrait",
     "splash": {
-      "image": "./lib/assets/images/black.png",
-      "resizeMode": "cover",
-      "backgroundColor": "#000000"
+      "image": "./assets/brand/splash-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F9F5E8"
     },
-    "icon": "./lib/assets/images/icon.png",
+    "icon": "./assets/brand/app-icon.png",
     "assetBundlePatterns": [
       "**/*"
     ],
     "scheme": "myapp",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "runtimeVersion": "1.1.64",
     "updates": {
@@ -47,6 +47,15 @@
           "supportsBackgroundPlayback": true,
           "supportsPictureInPicture": true
         }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/brand/splash-logo.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#F9F5E8"
+        }
       ]
     ],
     "platforms": [
@@ -59,7 +68,6 @@
       "config": {
         "googleMapsApiKey": "YOUR_IOS_GOOGLE_MAPS_API_KEY"
       },
-      "icon": "./lib/assets/images/icon.png",
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "$(PRODUCT_NAME) uses your location for features like finding orders nearby and tracking customer orders!",
         "UIBackgroundModes": [
@@ -68,7 +76,8 @@
           "remote-notification"
         ],
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "userInterfaceStyle": "light"
     },
     "android": {
       "versionCode": 63,
@@ -84,11 +93,11 @@
         }
       },
       "package": "com.enatega.multirider",
-      "icon": "./lib/assets/images/icon.png",
       "adaptiveIcon": {
-        "foregroundImage": "./lib/assets/images/appIcon.png",
-        "backgroundColor": "#FA4D09"
-      }
+        "foregroundImage": "./assets/brand/adaptive-icon.png",
+        "backgroundColor": "#006B64"
+      },
+      "userInterfaceStyle": "light"
     },
     "experiments": {
       "typedRoutes": true
@@ -99,6 +108,10 @@
         "projectId": "057c7dbf-5a2b-4216-b4cc-99ee16251e5e"
       }
     },
-    "owner": "alaaeallam"
+    "owner": "alaaeallam",
+    "androidStatusBar": {
+      "backgroundColor": "#F9F5E8",
+      "barStyle": "dark-content"
+    }
   }
 }

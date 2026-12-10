@@ -4,6 +4,7 @@ import { ScrollView, Text, TouchableOpacity } from "react-native";
 // Hooks
 import { useApptheme } from "@/lib/context/global/theme.context";
 import { useTranslation } from "react-i18next";
+import { font } from "@/lib/utils/constants/typography";
 
 const QUICK_REPLIES = ["On my way", "Outside", "Cash?"];
 
@@ -27,15 +28,13 @@ export default function QuickReplies({
           key={reply}
           onPress={() => onSelect(t(reply))}
           className="px-3 py-2"
-          style={{ borderWidth: 2, borderColor: appTheme.black }}
+          style={{ borderWidth: 1, borderRadius: 10, borderColor: appTheme.black }}
         >
           <Text
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 12,
-              letterSpacing: 0.5,
-              textTransform: "uppercase",
             }}
           >
             {t(reply)}

@@ -14,6 +14,7 @@ import {
 import { useApptheme } from "@/lib/context/global/theme.context";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { font } from "@/lib/utils/constants/typography";
 
 const RootLayout = () => {
   // States
@@ -35,25 +36,25 @@ const RootLayout = () => {
       key={tabKey}
       screenOptions={{
         tabBarActiveTintColor: appTheme.primary,
-        tabBarInactiveTintColor: "#7A7A7A",
+        tabBarInactiveTintColor: appTheme.mutedText,
         tabBarLabelStyle: {
-          fontFamily: "Archivo800",
+          fontFamily: font("button"),
           fontSize: 11,
-          letterSpacing: 0.6,
-          textTransform: "uppercase",
         },
         headerShown: false,
         tabBarButton: HapticTab,
         tabBarStyle: Platform.select({
           ios: {
             backgroundColor: appTheme.tabNaviatorBackground,
-            borderTopWidth: 0,
+            borderTopWidth: 1,
+            borderTopColor: appTheme.border,
             paddingTop: 8,
           },
           android: {
             backgroundColor: appTheme.tabNaviatorBackground,
             display: pathName.startsWith("/wallet/success") ? "none" : "flex",
-            borderTopWidth: 0,
+            borderTopWidth: 1,
+            borderTopColor: appTheme.border,
             paddingTop: 8,
             elevation: 0,
           },

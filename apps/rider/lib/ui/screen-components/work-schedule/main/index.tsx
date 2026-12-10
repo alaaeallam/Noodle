@@ -21,6 +21,7 @@ import {
   View,
 } from "react-native";
 import { Switch } from "react-native-switch";
+import { font } from "@/lib/utils/constants/typography";
 
 const { width } = Dimensions.get("window");
 
@@ -313,7 +314,7 @@ export default function ScheduleScreen() {
                   className="p-4 mb-3"
                   style={{
                     backgroundColor: appTheme.white,
-                    borderWidth: 2,
+                    borderWidth: 1, borderRadius: 10,
                     borderColor: appTheme.borderLineColor,
                   }}
                 >
@@ -322,9 +323,8 @@ export default function ScheduleScreen() {
                     <Text
                       style={{
                         color: appTheme.fontMainColor,
-                        fontFamily: "Anton",
+                        fontFamily: font("title"),
                         fontSize: 16,
-                        textTransform: "uppercase",
                       }}
                     >
                       {t(item.day)}
@@ -409,9 +409,9 @@ export default function ScheduleScreen() {
                               <TouchableOpacity
                                 onPress={() => removeSlot(index, slotIndex)}
                                 className="w-8 h-8 justify-center items-center border"
-                                style={{ borderWidth: 2, borderColor: appTheme.textErrorColor }}
+                                style={{ borderWidth: 1, borderRadius: 10, borderColor: appTheme.textErrorColor }}
                               >
-                                <Text style={{ color: appTheme.textErrorColor, fontFamily: "Archivo900" }}>
+                                <Text style={{ color: appTheme.textErrorColor, fontFamily: font("hero") }}>
                                   −
                                 </Text>
                               </TouchableOpacity>
@@ -422,7 +422,7 @@ export default function ScheduleScreen() {
                               <TouchableOpacity
                                 onPress={() => addSlot(index)}
                                 className="w-8 h-8 justify-center items-center"
-                                style={{ borderWidth: 2, borderColor: appTheme.primary }}
+                                style={{ borderWidth: 1, borderRadius: 10, borderColor: appTheme.primary }}
                               >
                                 <Text
                                   className="font-bold text-center"
@@ -446,7 +446,7 @@ export default function ScheduleScreen() {
 
       {!loadingProfile && <TouchableOpacity
         className="items-center justify-center"
-        style={{ width: width * 0.9, height: 56, backgroundColor: appTheme.primary }}
+        style={{ width: width * 0.9, height: 52, borderRadius: 10, backgroundColor: appTheme.primary }}
         onPress={onHandlerSubmit}
       >
         {isUpatingSchedule ? (
@@ -455,10 +455,8 @@ export default function ScheduleScreen() {
           <Text
             style={{
               color: appTheme.white,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 18,
-              textTransform: "uppercase",
-              letterSpacing: 0.4,
             }}
           >
             {t("Update Schedule")}
@@ -511,7 +509,7 @@ export default function ScheduleScreen() {
             }}
           >
             <Text
-              className="font-[Inter] text-lg font-bold mb-2"
+              className="font-body text-lg font-bold mb-2"
               style={{ color: appTheme.fontMainColor }}
             >
               {t("Select Time Slot")}
@@ -538,7 +536,7 @@ export default function ScheduleScreen() {
                   }
                   className="p-2 border-b border-gray-300"
                 >
-                  <Text className="font-[Inter] text-center text-lg">
+                  <Text className="font-body text-center text-lg">
                     {time}
                   </Text>
                 </TouchableOpacity>
@@ -563,7 +561,7 @@ export default function ScheduleScreen() {
   //           renderItem={({ item, index }) => {
   //             return (
   //               <View
-  //                 className=" border p-4 mb-3 rounded-lg"
+  //                 className="border p-4 mb-3 rounded-lg"
   //                 style={{
   //                   backgroundColor: appTheme.themeBackground,
   //                   borderColor: appTheme.borderLineColor,
@@ -668,7 +666,7 @@ export default function ScheduleScreen() {
   //                               style={{ borderColor: appTheme.primary }}
   //                             >
   //                               <Text
-  //                                 className=" font-bold text-center"
+  //                                 className="font-bold text-center"
   //                                 style={{ color: appTheme.primary }}
   //                               >
   //                                 +
@@ -694,7 +692,7 @@ export default function ScheduleScreen() {
   //           <SpinnerComponent />
   //         ) : (
   //           <Text
-  //             className="text-center  text-lg font-medium"
+  //             className="text-center text-lg font-medium"
   //             style={{ color: appTheme.fontMainColor }}
   //           >
   //             {t("Update Schedule")}
@@ -732,7 +730,7 @@ export default function ScheduleScreen() {
   //           }}
   //         >
   //           <Text
-  //             className="font-[Inter] text-lg font-bold mb-2"
+  //             className="font-body text-lg font-bold mb-2"
   //             style={{ color: appTheme.fontMainColor }}
   //           >
   //             {t("Select Time Slot")}
@@ -758,7 +756,7 @@ export default function ScheduleScreen() {
   //                 }
   //                 className="p-2 border-b border-gray-300"
   //               >
-  //                 <Text className="font-[Inter] text-center text-lg">
+  //                 <Text className="font-body text-center text-lg">
   //                   {time}
   //                 </Text>
   //               </TouchableOpacity>
@@ -775,7 +773,7 @@ export default function ScheduleScreen() {
 const style = StyleSheet.create({
   slot: {
     borderWidth: 1,
-    borderColor: "#d1d5db",
+    borderColor: "#D8D0BE",
   },
   tappedSlot: {
     borderWidth: 1,

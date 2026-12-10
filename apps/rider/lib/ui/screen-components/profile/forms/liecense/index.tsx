@@ -49,6 +49,7 @@ import { RIDER_PROFILE } from "@/lib/apollo/queries";
 // Interfaces
 import { useApptheme } from "@/lib/context/global/theme.context";
 import { TRiderProfileBottomBarBit } from "@/lib/utils/types/rider";
+import { font } from "@/lib/utils/constants/typography";
 
 type IOSMode = "date" | "time" | "datetime" | "countdown";
 type AndroidMode = "date" | "time";
@@ -272,7 +273,7 @@ export default function DrivingLicenseForm({
             <FormHeader title={t("Driving License")} />
             <View>
               <View className="flex flex-col w-full mb-2">
-                <Text style={{ color: appTheme.fontSecondColor, fontFamily: "Archivo800", fontSize: 11, letterSpacing: 1, textTransform: "uppercase" }}>
+                <Text style={{ color: appTheme.fontSecondColor, fontFamily: font("button"), fontSize: 11 }}>
                   {t("License No")}
                 </Text>
                 <TextInput
@@ -283,7 +284,7 @@ export default function DrivingLicenseForm({
                   className="w-full p-3 my-2"
                   style={{
                     color: appTheme.fontMainColor,
-                    borderWidth: 2,
+                    borderWidth: 1, borderRadius: 10,
                     borderColor: error.field === "number" && error.message ? appTheme.textErrorColor : appTheme.borderLineColor,
                   }}
                 />
@@ -292,7 +293,7 @@ export default function DrivingLicenseForm({
                 )}
               </View>
               <View className="flex flex-col w-full my-2">
-                <Text style={{ color: appTheme.fontSecondColor, fontFamily: "Archivo800", fontSize: 11, letterSpacing: 1, textTransform: "uppercase" }}>
+                <Text style={{ color: appTheme.fontSecondColor, fontFamily: font("button"), fontSize: 11 }}>
                   {t("License Expiry Date")}
                 </Text>
                 <TouchableOpacity
@@ -306,7 +307,7 @@ export default function DrivingLicenseForm({
                   }}
                   className="w-full p-3 my-2"
                   style={{
-                    borderWidth: 2,
+                    borderWidth: 1, borderRadius: 10,
                     borderColor: error.field === "expiryDate" && error.message ? appTheme.textErrorColor : appTheme.borderLineColor,
                   }}
                 >
@@ -335,14 +336,14 @@ export default function DrivingLicenseForm({
                 )}
               </View>
               <View className="flex flex-col w-full my-2">
-                <Text style={{ color: appTheme.fontSecondColor, fontFamily: "Archivo800", fontSize: 11, letterSpacing: 1, textTransform: "uppercase" }}>
+                <Text style={{ color: appTheme.fontSecondColor, fontFamily: font("button"), fontSize: 11 }}>
                   {t("Add License Document")}
                 </Text>
                 {!uploadedImageUrl || !formData.image ? (
                   <TouchableOpacity
                     className="w-full p-3 h-28 items-center justify-center"
                     style={{
-                      borderWidth: 2,
+                      borderWidth: 1, borderRadius: 10,
                       borderStyle: "dashed",
                       borderColor: error.field === "image" && error.message ? appTheme.textErrorColor : appTheme.borderLineColor,
                     }}
@@ -360,10 +361,10 @@ export default function DrivingLicenseForm({
                     )}
                   </TouchableOpacity>
                 ) : (
-                  <View className="flex flex-row justify-between p-4 my-2" style={{ borderWidth: 2, borderColor: appTheme.borderLineColor }}>
+                  <View className="flex flex-row justify-between p-4 my-2" style={{ borderWidth: 1, borderRadius: 10, borderColor: appTheme.borderLineColor }}>
                     <View className="flex flex-row gap-2">
-                      <Ionicons name="image" size={20} color="#3F51B5" />
-                      <Text className="text-[#3F51B5] border-b-2 border-b-[#3F51B5]">
+                      <Ionicons name="image" size={20} color="#1E4FA0" />
+                      <Text className="text-[#1E4FA0] border-b-2 border-b-[#1E4FA0]">
                         license_image.jpg
                       </Text>
                     </View>
@@ -373,7 +374,7 @@ export default function DrivingLicenseForm({
                         href={uploadedImageUrl ?? formData.image}
                         className="text-[#9CA3AF] text-xs"
                       >
-                        <Ionicons size={18} name="download" color="#6B7280" />
+                        <Ionicons size={18} name="download" color="#6B655C" />
                       </Link>
                     </View>
                   </View>

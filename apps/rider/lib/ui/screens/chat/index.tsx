@@ -13,7 +13,7 @@ export default function Chat() {
   const { appTheme } = useApptheme();
   return (
     <SafeAreaView
-      className="flex-1  gap-y-3"
+      className="flex-1 gap-y-3"
       style={{ backgroundColor: appTheme.themeBackground }}
     >
       <ChatHeader />

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, TouchableOpacity, View } from "react-native";
 import { MaterialIcons } from '@expo/vector-icons'
+import { font } from "@/lib/utils/constants/typography";
 
 
 type AccordionItemPros = PropsWithChildren<{
@@ -32,10 +33,8 @@ export default function AccordionItem({
         <Text
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 16,
-            textTransform: "uppercase",
-            letterSpacing: 0.4,
           }}
         >
           {t(title)}

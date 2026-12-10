@@ -26,6 +26,7 @@ import { DrawerActions } from "@react-navigation/native";
 import { AppTheme } from "@/lib/utils/interfaces/app-theme";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
+import { font } from "@/lib/utils/constants/typography";
 
 
 const DrawerMain = ({
@@ -46,16 +47,14 @@ const DrawerMain = ({
         swipeEnabled: false,
         lazy: true,
         headerStyle: {
-          backgroundColor: appTheme.black,
+          backgroundColor: appTheme.headerBackground,
           shadowOpacity: 0,
           elevation: 0,
         },
         headerTitleStyle: {
           color: appTheme.white,
-          fontFamily: "Anton",
+          fontFamily: font("title"),
           fontSize: 20,
-          textTransform: "uppercase",
-          letterSpacing: 0.4,
         },
         headerLeft: () => {
           return (
@@ -65,9 +64,10 @@ const DrawerMain = ({
               }}
               style={{
                 marginLeft: 22,
-                width: 38,
-                height: 38,
-                backgroundColor: appTheme.primary,
+                width: 40,
+                height: 40,
+                borderRadius: 10,
+                backgroundColor: "rgba(255,255,255,0.14)",
                 alignItems: "center",
                 justifyContent: "center",
               }}
@@ -83,7 +83,7 @@ const DrawerMain = ({
         headerTitleAlign: "left",
         drawerStatusBarAnimation: "slide",
         drawerItemStyle: {
-          borderRadius: 0,
+          borderRadius: 10,
         },
         drawerStyle: {
           backgroundColor: appTheme?.white,

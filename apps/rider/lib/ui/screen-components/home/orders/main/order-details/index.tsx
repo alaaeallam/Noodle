@@ -57,6 +57,8 @@ import { CustomMapStyles } from "@/lib/utils/constants/map";
 import { map_styles } from "@/lib/utils/constants/order-details";
 import { IOrder } from "@/lib/utils/interfaces/order.interface";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { font } from "@/lib/utils/constants/typography";
+import { BrandLogo } from "@/lib/ui/useable-components/brand";
 
 const { height } = Dimensions.get("window");
 
@@ -428,7 +430,7 @@ export default function OrderDetailScreen() {
                     destination={restaurantAddressPin?.location}
                     apikey={GOOGLE_MAPS_KEY}
                     strokeWidth={2}
-                    strokeColor={"#f95509"}
+                    strokeColor={"#006B64"}
                     precision="low"
                     resetOnChange={false} // Prevents unnecessary recalculations
                     onReady={(results) => {
@@ -462,7 +464,7 @@ export default function OrderDetailScreen() {
                     destination={deliveryAddressPin?.location}
                     apikey={GOOGLE_MAPS_KEY}
                     strokeWidth={2}
-                    strokeColor={"#f95509"}
+                    strokeColor={"#006B64"}
                     precision="low"
                     resetOnChange={false}
                     optimizeWaypoints={true}
@@ -495,7 +497,7 @@ export default function OrderDetailScreen() {
                     apikey={GOOGLE_MAPS_KEY ?? ""}
                     strokeWidth={2}
                     precision="low"
-                    strokeColor={"#f95509"}
+                    strokeColor={"#006B64"}
                     resetOnChange={false}
                     optimizeWaypoints={true}
                     onReady={(result) => {
@@ -522,7 +524,7 @@ export default function OrderDetailScreen() {
             <View className="flex-1 justify-center items-center gap-y-3">
               <Text className="text-3xl">{t("Map not loaded.")}</Text>
               <Text
-                className="text-lg "
+                className="text-lg"
                 style={{ color: appTheme.fontSecondColor }}
               >
                 {t("Please check for permissions.")}
@@ -548,7 +550,7 @@ export default function OrderDetailScreen() {
             className="flex-1 p-2"
             style={{
               backgroundColor: appTheme.white,
-              borderWidth: 2,
+              borderWidth: 1, borderRadius: 10,
               borderColor: appTheme.borderLineColor,
             }}
           >
@@ -562,10 +564,8 @@ export default function OrderDetailScreen() {
                 <Text
                   style={{
                     color: appTheme.fontSecondColor,
-                    fontFamily: "Archivo800",
+                    fontFamily: font("button"),
                     fontSize: 12,
-                    letterSpacing: 1,
-                    textTransform: "uppercase",
                   }}
                 >
                   {t("Order ID")}
@@ -573,9 +573,8 @@ export default function OrderDetailScreen() {
                 <Text
                   style={{
                     color: appTheme.fontMainColor,
-                    fontFamily: "Anton",
+                    fontFamily: font("title"),
                     fontSize: 20,
-                    letterSpacing: 0.4,
                   }}
                 >
                   #{localOrder?.orderId ?? "-"}
@@ -598,9 +597,7 @@ export default function OrderDetailScreen() {
                       style={{ width: 44, height: 44 }}
                     />
                   ) : (
-                    <Text style={{ color: appTheme.white, fontFamily: "Anton", fontSize: 14 }}>
-                      BTB
-                    </Text>
+                    <BrandLogo variant="light" symbol size={28} />
                   )}
                 </View>
 
@@ -608,9 +605,8 @@ export default function OrderDetailScreen() {
                   <Text
                     style={{
                       color: appTheme.fontMainColor,
-                      fontFamily: "Archivo900",
+                      fontFamily: font("hero"),
                       fontSize: 17,
-                      textTransform: "uppercase",
                     }}
                   >
                     {localOrder?.restaurant?.name}
@@ -645,7 +641,7 @@ export default function OrderDetailScreen() {
                               width: 14,
                               height: 14,
                               backgroundColor: dotColor,
-                              borderWidth: 2,
+                              borderWidth: 1, borderRadius: 10,
                               borderColor: dotBorder,
                             }}
                           />
@@ -657,18 +653,16 @@ export default function OrderDetailScreen() {
                           <Text
                             style={{
                               color: appTheme.fontSecondColor,
-                              fontFamily: "Archivo800",
+                              fontFamily: font("button"),
                               fontSize: 11,
-                              letterSpacing: 1,
-                              textTransform: "uppercase",
                             }}
                           >
                             {step.kicker}
                           </Text>
                           <Text
                             style={{
-                              color: done || now ? appTheme.fontMainColor : "#9A9A9A",
-                              fontFamily: "Archivo800",
+                              color: done || now ? appTheme.fontMainColor : "#6B655C",
+                              fontFamily: font("button"),
                               fontSize: 14,
                             }}
                             numberOfLines={2}
@@ -695,10 +689,8 @@ export default function OrderDetailScreen() {
                   <Text
                     style={{
                       color: appTheme.fontSecondColor,
-                      fontFamily: "Archivo800",
+                      fontFamily: font("button"),
                       fontSize: 11,
-                      letterSpacing: 1,
-                      textTransform: "uppercase",
                     }}
                   >
                     {t("Pickup Order")}
@@ -706,7 +698,7 @@ export default function OrderDetailScreen() {
                   <Text
                     style={{
                       color: appTheme.fontMainColor,
-                      fontFamily: "Archivo800",
+                      fontFamily: font("button"),
                       fontSize: 14,
                     }}
                   >
@@ -724,10 +716,8 @@ export default function OrderDetailScreen() {
                   <Text
                     style={{
                       color: appTheme.fontSecondColor,
-                      fontFamily: "Archivo800",
+                      fontFamily: font("button"),
                       fontSize: 11,
-                      letterSpacing: 1,
-                      textTransform: "uppercase",
                     }}
                   >
                     {t("Instructions")}
@@ -735,7 +725,7 @@ export default function OrderDetailScreen() {
                   <Text
                     style={{
                       color: appTheme.fontMainColor,
-                      fontFamily: "Archivo800",
+                      fontFamily: font("button"),
                       fontSize: 14,
                     }}
                   >
@@ -752,9 +742,8 @@ export default function OrderDetailScreen() {
                 <Text
                   style={{
                     color: appTheme.fontMainColor,
-                    fontFamily: "Archivo900",
+                    fontFamily: font("hero"),
                     fontSize: 15,
-                    textTransform: "uppercase",
                   }}
                 >
                   {localOrder?.paymentMethod}
@@ -770,7 +759,7 @@ export default function OrderDetailScreen() {
                 <Text
                   style={{
                     color: appTheme.fontMainColor,
-                    fontFamily: "Anton",
+                    fontFamily: font("title"),
                     fontSize: 18,
                   }}
                 >
@@ -798,9 +787,8 @@ export default function OrderDetailScreen() {
                       color: localOrder.isReadyToPickUp
                         ? appTheme.primary
                         : appTheme.fontSecondColor,
-                      fontFamily: "Archivo800",
+                      fontFamily: font("button"),
                       fontSize: 13,
-                      letterSpacing: 0.4,
                     }}
                   >
                     {localOrder.isReadyToPickUp
@@ -809,7 +797,7 @@ export default function OrderDetailScreen() {
                   </Text>
                   <TouchableOpacity
                     className="w-full mt-4 mb-10 items-center justify-center"
-                    style={{ height: 56, backgroundColor: appTheme.primary }}
+                    style={{ height: 52, borderRadius: 10, backgroundColor: appTheme.primary }}
                     disabled={loadingOrderStatus}
                     onPress={() =>
                       mutateOrderStatus({
@@ -823,10 +811,8 @@ export default function OrderDetailScreen() {
                       <Text
                         style={{
                           color: appTheme.white,
-                          fontFamily: "Anton",
+                          fontFamily: font("title"),
                           fontSize: 18,
-                          letterSpacing: 0.4,
-                          textTransform: "uppercase",
                         }}
                       >
                         {t("Pick up")}
@@ -875,7 +861,6 @@ export default function OrderDetailScreen() {
                             paddingVertical: 10,
                             fontSize: 18,
                             fontWeight: "700",
-                            letterSpacing: 8,
                             textAlign: "center",
                           }}
                         />
@@ -883,7 +868,7 @@ export default function OrderDetailScreen() {
                     )}
                   <TouchableOpacity
                     className="w-full mt-4 mb-10 items-center justify-center"
-                    style={{ height: 56, backgroundColor: appTheme.primary }}
+                    style={{ height: 52, borderRadius: 10, backgroundColor: appTheme.primary }}
                     disabled={loadingOrderStatus}
                     onPress={async () => {
                       const trimmedOtp = deliveryOtp.trim();
@@ -917,10 +902,8 @@ export default function OrderDetailScreen() {
                     <Text
                       style={{
                         color: appTheme.white,
-                        fontFamily: "Anton",
+                        fontFamily: font("title"),
                         fontSize: 18,
-                        letterSpacing: 0.4,
-                        textTransform: "uppercase",
                       }}
                     >
                       {t("Mark as Delivered")}

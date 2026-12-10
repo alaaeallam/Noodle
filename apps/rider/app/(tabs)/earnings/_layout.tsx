@@ -7,6 +7,7 @@ import { useApptheme } from "@/lib/context/global/theme.context";
 import EarningBottomBar from "@/lib/ui/screen-components/earnings/view/bottom-bar";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function StackLayout() {
   // Hooks
@@ -32,11 +33,10 @@ export default function StackLayout() {
             headerTintColor: appTheme.white,
             headerTitleStyle: {
               color: appTheme.white,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 20,
-              textTransform: "uppercase",
             },
-            headerStyle: { backgroundColor: appTheme.black },
+            headerStyle: { backgroundColor: appTheme.headerBackground },
             contentStyle: {
               backgroundColor: appTheme.screenBackground,
             },

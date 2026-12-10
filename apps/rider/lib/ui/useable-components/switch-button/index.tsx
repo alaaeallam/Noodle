@@ -10,19 +10,19 @@ const CustomSwitch = ({ value, onToggle, isDisabled }: CustomSwitchProps) => {
   return (
     <TouchableOpacity
       disabled={isDisabled}
-      className={`flex-row items-center ${isDisabled && "opacity-35"}`}
+      className={`flex-row items-center ${isDisabled &&"opacity-35"}`}
       onPress={() => onToggle(!value)}
       activeOpacity={0.8}
     >
       <View
-        className="w-16 h-8 flex-row items-center px-1"
+        className="w-14 h-8 flex-row items-center px-1 rounded-full"
         style={{
-          backgroundColor: appTheme.black,
+          backgroundColor: value ? appTheme.deepTurquoise : appTheme.textDisabled,
           justifyContent: value ? "flex-end" : "flex-start",
         }}
       >
         <View
-          className="h-[22px] w-[22px]"
+          className="h-[24px] w-[24px] rounded-full"
           style={{ backgroundColor: appTheme.white }}
         />
 
