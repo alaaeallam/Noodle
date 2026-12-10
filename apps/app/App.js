@@ -7,7 +7,7 @@ import * as Font from 'expo-font'
 import * as Notifications from 'expo-notifications'
 import * as Updates from 'expo-updates'
 import React, { useEffect, useMemo, useReducer, useRef, useState } from 'react'
-import { ActivityIndicator, BackHandler, I18nManager, LogBox, Platform, SafeAreaView, StatusBar, StyleSheet, Text, View, useColorScheme } from 'react-native'
+import { ActivityIndicator, BackHandler, I18nManager, LogBox, Platform, SafeAreaView, StatusBar, StyleSheet, Text, View } from 'react-native'
 import FlashMessage from 'react-native-flash-message'
 import 'react-native-gesture-handler'
 // import * as Sentry from '@sentry/react-native';
@@ -26,6 +26,7 @@ import ThemeReducer from './src/ui/ThemeReducer/ThemeReducer'
 import { exitAlert } from './src/utils/androidBackButton'
 import { NOTIFICATION_TYPES } from './src/utils/enums'
 import { theme as Theme } from './src/utils/themeColors'
+import { FONT_FILES } from './src/utils/typography'
 import { requestTrackingPermissions } from './src/utils/useAppTrackingTrasparency'
 import { useKeepAwake } from 'expo-keep-awake'
 import AnimatedSplashScreen from './src/components/Splash/AnimatedSplashScreen'
@@ -76,17 +77,9 @@ export default function App() {
   useKeepAwake()
   // useWatchLocation()
 
-  // Use system theme
-  const systemTheme = useColorScheme()
-  const [theme, themeSetter] = useReducer(ThemeReducer, systemTheme === 'dark' ? 'Dark' : 'Pink')
-  useEffect(() => {
-    try {
-      themeSetter({ type: systemTheme === 'dark' ? 'Dark' : 'Pink' })
-    } catch (error) {
-      // Error retrieving data
-      console.log('Theme Error : ', error.message)
-    }
-  }, [systemTheme])
+  // B Burgers is a single light theme (no dark-mode design in the brand guide),
+  // so the system color scheme is deliberately ignored.
+  const [theme, themeSetter] = useReducer(ThemeReducer, 'Pink')
 
   // For Fonts, etc
   useEffect(() => {
@@ -97,18 +90,8 @@ export default function App() {
       //   console.warn(e)
       // }
       // await i18n.initAsync()
-      await Font.loadAsync({
-        MuseoSans300: require('./src/assets/font/MuseoSans/MuseoSans300.ttf'),
-        MuseoSans500: require('./src/assets/font/MuseoSans/MuseoSans500.ttf'),
-        MuseoSans700: require('./src/assets/font/MuseoSans/MuseoSans700.ttf'),
-        Anton: require('./src/assets/font/Anton/Anton-Regular.ttf'),
-        Archivo400: require('./src/assets/font/Archivo/Archivo-Regular.ttf'),
-        Archivo500: require('./src/assets/font/Archivo/Archivo-Medium.ttf'),
-        Archivo600: require('./src/assets/font/Archivo/Archivo-SemiBold.ttf'),
-        Archivo700: require('./src/assets/font/Archivo/Archivo-Bold.ttf'),
-        Archivo800: require('./src/assets/font/Archivo/Archivo-ExtraBold.ttf'),
-        Archivo900: require('./src/assets/font/Archivo/Archivo-Black.ttf')
-      })
+      // Brand fonts: Montserrat (Latin) + Cairo (Arabic) — see src/utils/typography.js
+      await Font.loadAsync(FONT_FILES)
       // await permissionForPushNotificationsAsync()
       await getActiveLocation()
       // get stored theme

@@ -15,11 +15,8 @@ function TextDefault(props = {}, ref) {
     ...(theme?.[themeContext?.ThemeValue] ?? {}),
   }
 
-  const textColor = props?.textColor
-    ? props.textColor
-    : themeContext?.ThemeValue === 'Dark'
-      ? 'white'
-      : 'black'
+  // Single-theme brand: default text is always Kohl on the cream surfaces.
+  const textColor = props?.textColor ? props.textColor : currentTheme?.fontMainColor ?? '#1D1B19'
 
   const defaultStyle = StyleSheet.flatten([
     color(textColor).color,

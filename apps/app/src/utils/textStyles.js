@@ -1,53 +1,60 @@
 import { scale } from './scaling'
-import { fontStyles } from './fontStyles'
+import { font } from './typography'
+import { fontSize } from '../theme/tokens'
 
+// Sizes follow the brand type scale (Display 32 / H1 28 / H2 24 / H3 20 /
+// body 16 / small 14 / caption 12). The default `Normal` size is 14 (was 12)
+// and `H4` carries the 16pt body size, so existing layouts grow modestly
+// instead of jumping straight to 16.
+//
+// Font families are getters: they resolve to Montserrat or Cairo for the
+// active language each time a style is built.
 export const textStyles = {
-  // H1-H3 are the "headline" sizes — the BTB brand uses the condensed Anton
-  // display face for these regardless of bold/bolder, since Anton only ships
-  // one weight. H4 and below stay on Archivo (Regular/Bold/Bolder below) to
-  // match the mockup, which reserves Anton for actual headlines and uses
-  // Archivo (heavier weights, uppercase where needed) for item names/labels.
+  Display: {
+    fontSize: scale(fontSize.display),
+    get fontFamily () { return font('hero') }
+  },
   H1: {
-    fontSize: scale(35),
-    fontFamily: fontStyles.Anton,
-    textTransform: 'uppercase',
-    letterSpacing: 0.2
+    fontSize: scale(fontSize.h1),
+    get fontFamily () { return font('hero') }
   },
   H2: {
-    fontSize: scale(24),
-    fontFamily: fontStyles.Anton,
-    textTransform: 'uppercase',
-    letterSpacing: 0.2
+    fontSize: scale(fontSize.h2),
+    get fontFamily () { return font('title') }
   },
   H3: {
-    fontSize: scale(20),
-    fontFamily: fontStyles.Anton,
-    textTransform: 'uppercase',
-    letterSpacing: 0.2
+    fontSize: scale(fontSize.h3),
+    get fontFamily () { return font('title') }
   },
   H4: {
-    fontSize: scale(16)
+    fontSize: scale(fontSize.body)
   },
   H5: {
-    fontSize: scale(14)
+    fontSize: scale(fontSize.small)
   },
   Normal: {
-    fontSize: scale(12)
+    fontSize: scale(fontSize.small)
   },
   Small: {
-    fontSize: scale(10)
+    fontSize: scale(fontSize.caption)
   },
   Smaller: {
-    fontSize: scale(8)
+    fontSize: scale(10)
   },
   Regular: {
-    fontFamily: fontStyles.Archivo400
+    get fontFamily () { return font('body') }
+  },
+  Medium: {
+    get fontFamily () { return font('label') }
+  },
+  SemiBold: {
+    get fontFamily () { return font('button') }
   },
   Bold: {
-    fontFamily: fontStyles.Archivo700
+    get fontFamily () { return font('title') }
   },
   Bolder: {
-    fontFamily: fontStyles.Archivo900
+    get fontFamily () { return font('hero') }
   },
   Center: {
     textAlign: 'center'
@@ -67,10 +74,7 @@ export const textStyles = {
   B700: {
     fontWeight: '700'
   },
-
   TextItalic: {
-    fontStyle: 'italic',
+    fontStyle: 'italic'
   }
-
-
 }
