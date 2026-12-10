@@ -81,6 +81,10 @@ const ORDER_FIELDS = `
     name
     username
   }
+  proofOfDelivery {
+    otpRequired
+    verifiedAt
+  }
 `;
 
 export const ASSIGN_ORDER = gql`
@@ -92,8 +96,18 @@ export const ASSIGN_ORDER = gql`
 `;
 
 export const UPDATE_ORDER_STATUS_RIDER = gql`
-  mutation UpdateOrderStatusRider($id: String!, $status: String!) {
-    updateOrderStatusRider(id: $id, status: $status) {
+  mutation UpdateOrderStatusRider(
+    $id: String!
+    $status: String!
+    $deliveryOtp: String
+    $deliveryPhotoUrl: String
+  ) {
+    updateOrderStatusRider(
+      id: $id
+      status: $status
+      deliveryOtp: $deliveryOtp
+      deliveryPhotoUrl: $deliveryPhotoUrl
+    ) {
       ${ORDER_FIELDS}
     }
   }

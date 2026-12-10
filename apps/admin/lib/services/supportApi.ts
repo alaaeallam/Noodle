@@ -42,6 +42,12 @@ export interface SupportOrder {
     details?: string;
     label?: string;
   } | null;
+  proofOfDelivery?: {
+    otpCode?: string | null;
+    otpRequired?: boolean;
+    verifiedAt?: string | null;
+    photoUrl?: string | null;
+  } | null;
   items?: Array<{
     title?: string;
     quantity?: number;
@@ -254,6 +260,146 @@ export function retryErpEvent(id: string, tokenOverride?: string) {
   return supportFetch<{ retried: boolean; event: SupportErpEvent }>(
     `/support/erp/events/${encodeURIComponent(id)}/retry`,
     { method: 'POST' },
+    tokenOverride
+  );
+}
+
+export interface RiderCodBalanceItem {
+  _id: string;
+  name?: string | null;
+  username?: string | null;
+  phone?: string | null;
+  codCashInHand: number;
+  codCashLimit: number;
+  overLimit: boolean;
+  tipWalletBalance?: number;
+}
+
+export interface RiderCodBalancesResponse {
+  count: number;
+  totalCashInHand: number;
+  riders: RiderCodBalanceItem[];
+}
+
+export interface CodLedgerEntry {
+  _id: string;
+  entryType: 'COLLECTED' | 'HANDOVER' | 'ADJUSTMENT' | string;
+  amount: number;
+  currency?: string;
+  orderId?: string | null;
+  reference?: string | null;
+  note?: string | null;
+  recordedBy?: {
+    actorType?: string | null;
+    actorId?: string | null;
+  } | null;
+  settledAt?: string | null;
+  createdAt: string;
+}
+
+export interface RiderCodSummaryResponse {
+  rider: {
+    _id: string;
+    name?: string | null;
+    phone?: string | null;
+    codCashInHand: number;
+    codCashLimit: number;
+    overLimit: boolean;
+  };
+  totals: {
+    totalCollected: number;
+    totalHandedOver: number;
+    totalAdjustments: number;
+    ledgerBalance: number;
+  };
+  entries: CodLedgerEntry[];
+}
+
+export interface OrderEtaReceiptResponse {
+  orderId: string;
+  etaEnabled?: boolean;
+  etaStatus?: {
+    uuid?: string | null;
+    status?: string | null;
+    submittedAt?: string | null;
+    lastError?: string | null;
+  } | null;
+  validation: {
+    ok: boolean;
+    errors: string[];
+  };
+  receipt: Record<string, unknown>;
+}
+
+export function refundSupportOrder(
+  id: string,
+  payload: { amount?: number; reason?: string },
+  tokenOverride?: string
+) {
+  return supportFetch<{
+    ok: boolean;
+    orderId: string;
+    paymentStatus: string;
+    refundId?: string | null;
+  }>(
+    `/support/orders/${encodeURIComponent(id)}/refund`,
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
+    tokenOverride
+  );
+}
+
+export function fetchOrderEtaReceipt(id: string, tokenOverride?: string) {
+  return supportFetch<OrderEtaReceiptResponse>(
+    `/support/orders/${encodeURIComponent(id)}/eta-receipt`,
+    {},
+    tokenOverride
+  );
+}
+
+export function fetchRiderCodBalances(tokenOverride?: string) {
+  return supportFetch<RiderCodBalancesResponse>(
+    '/support/riders/cod-balances',
+    {},
+    tokenOverride
+  );
+}
+
+export function fetchRiderCodLedger(
+  id: string,
+  limit = 25,
+  tokenOverride?: string
+) {
+  return supportFetch<RiderCodSummaryResponse>(
+    `/support/riders/${encodeURIComponent(id)}/cod-ledger?limit=${limit}`,
+    {},
+    tokenOverride
+  );
+}
+
+export function recordRiderCodHandover(
+  id: string,
+  payload: {
+    amount: number;
+    reference?: string;
+    note?: string;
+    allowOverpay?: boolean;
+  },
+  tokenOverride?: string
+) {
+  return supportFetch<{
+    ok: boolean;
+    alreadyRecorded?: boolean;
+    codCashInHand: number;
+    entry: CodLedgerEntry;
+  }>(
+    `/support/riders/${encodeURIComponent(id)}/cod-handover`,
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
     tokenOverride
   );
 }

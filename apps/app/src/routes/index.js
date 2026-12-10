@@ -19,6 +19,7 @@ import Payment from '../screens/Payment/Payment'
 import Help from '../screens/Help/Help'
 import Paypal from '../screens/Paypal/Paypal'
 import StripeCheckout from '../screens/Stripe/StripeCheckout'
+import PaymobCheckout from '../screens/Paymob/PaymobCheckout'
 import Profile from '../screens/Profile/Profile'
 import Addresses from '../screens/Addresses/Addresses'
 import NewAddress from '../screens/NewAddress/NewAddress'
@@ -159,6 +160,7 @@ function MainNavigator() {
       <NavigationStack.Screen name='RateAndReview' component={RateAndReview} />
 
       <NavigationStack.Screen name='StripeCheckout' component={StripeCheckout} />
+      <NavigationStack.Screen name='PaymobCheckout' component={PaymobCheckout} />
 
       {/* Authentication Login */}
       <NavigationStack.Screen name='CreateAccount' component={CreateAccount} />

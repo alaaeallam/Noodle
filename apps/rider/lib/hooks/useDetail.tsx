@@ -134,7 +134,7 @@ const useDetails = (orderData: IOrder) => {
     if (networkError) message = "Internal Server Error";
     if (graphQLErrors) message = graphQLErrors.map((o) => o.message).join(", ");
     if (cause) message = cause.message;
-    // FlashMessageComponent({ message: message });
+    FlashMessageComponent({ message: message });
     console.log({ message });
   }
 

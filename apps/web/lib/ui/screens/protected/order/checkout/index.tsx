@@ -647,6 +647,10 @@ export default function OrderCheckoutScreen() {
 
     if (paymentMethod === "COD") {
       router.replace(`/order/${data.placeOrder._id}/tracking`);
+    } else if (paymentMethod === "PAYMOB") {
+      router.replace(
+        `${SERVER_URL}paymob/create-checkout-session?id=${data?.placeOrder?.orderId}&platform=web`
+      );
     } else if (paymentMethod === "PAYPAL") {
       router.replace(`/paypal?id=${data.placeOrder._id}`);
     } else if (paymentMethod === "STRIPE") {
@@ -753,7 +757,9 @@ export default function OrderCheckoutScreen() {
   // Filter PAYMENT_METHOD_LIST based on stripeDetailsSubmitted
   const filteredPaymentMethods = !finalRestaurantData?.restaurant
     ?.stripeDetailsSubmitted
-    ? PAYMENT_METHOD_LIST.filter((method) => method.value === "COD")
+    ? PAYMENT_METHOD_LIST.filter(
+        (method) => method.value === "COD" || method.value === "PAYMOB"
+      )
     : PAYMENT_METHOD_LIST;
 
   // Use Effect
@@ -1081,17 +1087,19 @@ export default function OrderCheckoutScreen() {
                   <div className="flex items-center justify-between mb-2">
                     <label
                       className="text-gray-600 dark:text-gray-300 flex items-center text-sm sm:text-base md:text-[12px] lg:text-[12px] xl:text-[14px]"
-                      htmlFor="card"
+                      htmlFor={`payment-${paymentMethodItem.value}`}
                     >
                       <FontAwesomeIcon
                         icon={paymentMethodItem.icon}
                         className="text-gray-900 mr-2 dark:text-gray-100 rtl:ml-2"
                       />
-                      {t(paymentMethodItem.label)}
+                      {paymentMethodItem.value === "PAYMOB"
+                        ? paymentMethodItem.label
+                        : t(paymentMethodItem.label)}
                     </label>
                     <input
                       className="mr-2"
-                      id="card"
+                      id={`payment-${paymentMethodItem.value}`}
                       name="payment"
                       type="radio"
                       checked={paymentMethod === paymentMethodItem.value}

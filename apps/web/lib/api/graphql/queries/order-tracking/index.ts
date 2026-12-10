@@ -86,6 +86,12 @@ export const ORDER_TRACKING = gql`query OrderDetails($orderDetailsId: String!) {
     pickedAt
     preparationTime
     instructions
+    proofOfDelivery {
+      otpCode
+      otpRequired
+      verifiedAt
+      __typename
+    }
     __typename
   }
 }`;

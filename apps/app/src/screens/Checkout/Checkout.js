@@ -368,6 +368,13 @@ function Checkout(props) {
         _id: data?.placeOrder.orderId,
         currency: configuration.currency
       })
+    } else if (paymentMode === 'PAYMOB') {
+      props?.navigation.replace('PaymobCheckout', {
+        _id: data?.placeOrder.orderId,
+        amount: data?.placeOrder.orderAmount,
+        email: data?.placeOrder.user.email,
+        currency: configuration.currency
+      })
     } else if (paymentMode === 'STRIPE') {
       props?.navigation.replace('StripeCheckout', {
         _id: data?.placeOrder.orderId,
@@ -744,6 +751,15 @@ function Checkout(props) {
                           theme={currentTheme}
                           onSelect={() => {
                             setPaymentMode('COD')
+                          }}
+                        />
+                        <PaymentModeOption
+                          title={'Paymob (Card / Meeza / Wallet)'}
+                          icon={'credit-card'}
+                          selected={paymentMode === 'PAYMOB'}
+                          theme={currentTheme}
+                          onSelect={() => {
+                            setPaymentMode('PAYMOB')
                           }}
                         />
                         {/* <PaymentModeOption

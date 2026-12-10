@@ -14,6 +14,7 @@ import {
   Linking,
   Platform,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -97,6 +98,7 @@ export default function OrderDetailScreen() {
   } = useOrderDetail();
   const { userId } = useUserContext();
   const [localOrder, setLocalOrder] = useState<IOrder>({} as IOrder);
+  const [deliveryOtp, setDeliveryOtp] = useState("");
   const { mutateAssignOrder, mutateOrderStatus, loadingOrderStatus } =
     useDetails(order);
 
@@ -835,13 +837,73 @@ export default function OrderDetailScreen() {
                 )}
 
               {tab == "processing" && localOrder.orderStatus === "PICKED" && (
-                <TouchableOpacity
-                  className="w-full mt-4 mb-10 items-center justify-center"
-                  style={{ height: 56, backgroundColor: appTheme.primary }}
-                  disabled={loadingOrderStatus}
-                  onPress={async () => {
-                    await mutateOrderStatus({
-                      variables: { id: localOrder?._id, status: "DELIVERED" },
+                <>
+                  {localOrder?.proofOfDelivery?.otpRequired &&
+                    !localOrder?.proofOfDelivery?.verifiedAt && (
+                      <View
+                        className="w-full mt-4 p-3 rounded-xl border"
+                        style={{
+                          borderColor: appTheme.borderLineColor,
+                          backgroundColor: appTheme.themeBackground,
+                        }}
+                      >
+                        <Text
+                          style={{
+                            color: appTheme.fontMainColor,
+                            fontSize: 13,
+                            fontWeight: "600",
+                            marginBottom: 6,
+                          }}
+                        >
+                          {t("Customer Delivery OTP (4 digits)")}
+                        </Text>
+                        <TextInput
+                          value={deliveryOtp}
+                          onChangeText={(val) =>
+                            setDeliveryOtp(val.replace(/\D/g, "").slice(0, 4))
+                          }
+                          keyboardType="number-pad"
+                          maxLength={4}
+                          placeholder="0000"
+                          placeholderTextColor={appTheme.fontSecondColor}
+                          style={{
+                            color: appTheme.fontMainColor,
+                            borderColor: appTheme.borderLineColor,
+                            borderWidth: 1,
+                            borderRadius: 8,
+                            paddingHorizontal: 12,
+                            paddingVertical: 10,
+                            fontSize: 18,
+                            fontWeight: "700",
+                            letterSpacing: 8,
+                            textAlign: "center",
+                          }}
+                        />
+                      </View>
+                    )}
+                  <TouchableOpacity
+                    className="w-full mt-4 mb-10 items-center justify-center"
+                    style={{ height: 56, backgroundColor: appTheme.primary }}
+                    disabled={loadingOrderStatus}
+                    onPress={async () => {
+                      const trimmedOtp = deliveryOtp.trim();
+                      if (
+                        localOrder?.proofOfDelivery?.otpRequired &&
+                        !localOrder?.proofOfDelivery?.verifiedAt &&
+                        trimmedOtp.length !== 4
+                      ) {
+                        Alert.alert(
+                          t("Delivery OTP Required"),
+                          t("Please enter the 4-digit code shown to the customer.")
+                        );
+                        return;
+                      }
+                      await mutateOrderStatus({
+                        variables: {
+                          id: localOrder?._id,
+                          status: "DELIVERED",
+                          ...(trimmedOtp ? { deliveryOtp: trimmedOtp } : {}),
+                        },
                       onCompleted: () => {
                         setOrderId(localOrder?.orderId);
                       },
@@ -864,7 +926,8 @@ export default function OrderDetailScreen() {
                       {t("Mark as Delivered")}
                     </Text>
                   )}
-                </TouchableOpacity>
+                  </TouchableOpacity>
+                </>
               )}
 
               {tab === "new_orders" &&

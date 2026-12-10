@@ -500,6 +500,11 @@ export const myOrders = `query Orders($offset:Int){
     cancelledAt
     assignedAt
     instructions
+    proofOfDelivery {
+      otpCode
+      otpRequired
+      verifiedAt
+    }
   }
 }
 `

@@ -337,6 +337,25 @@ const getStatusMessage = () => {
 
       <p className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm">{getStatusMessage()}</p>
 
+      {/* Delivery Handover OTP */}
+      {orderTrackingDetails.orderStatus === "PICKED" &&
+        orderTrackingDetails.proofOfDelivery?.otpCode &&
+        !orderTrackingDetails.proofOfDelivery?.verifiedAt && (
+          <div className="mt-3 p-3 rounded-lg border border-indigo-200 bg-indigo-50 dark:bg-indigo-950/40 dark:border-indigo-800 flex items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-semibold text-indigo-900 dark:text-indigo-200">
+                Delivery Handover OTP
+              </div>
+              <div className="text-[11px] text-indigo-700 dark:text-indigo-300">
+                Share this 4-digit code with your rider upon delivery
+              </div>
+            </div>
+            <div className="font-mono text-lg font-bold tracking-[0.25em] px-3 py-1 rounded bg-white dark:bg-gray-900 border border-indigo-200 dark:border-indigo-700 text-indigo-900 dark:text-indigo-100 shrink-0">
+              {orderTrackingDetails.proofOfDelivery.otpCode}
+            </div>
+          </div>
+        )}
+
       {/* Real-time update indicator */}
       {orderTrackingDetails.orderStatus !== "DELIVERED" &&
         orderTrackingDetails.orderStatus !== "COMPLETED" &&

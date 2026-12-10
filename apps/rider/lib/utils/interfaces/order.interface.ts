@@ -57,4 +57,8 @@ export interface IOrder {
   hasUnreadChatForRider?: boolean;
   rider: IRiderProfile;
   restaurant: IRestaurantProfile;
+  proofOfDelivery?: {
+    otpRequired?: boolean;
+    verifiedAt?: string | null;
+  } | null;
 }

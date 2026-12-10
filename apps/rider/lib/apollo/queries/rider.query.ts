@@ -207,6 +207,10 @@ export const RIDER_ORDERS = gql`
         name
         username
       }
+      proofOfDelivery {
+        otpRequired
+        verifiedAt
+      }
     }
   }
 `;

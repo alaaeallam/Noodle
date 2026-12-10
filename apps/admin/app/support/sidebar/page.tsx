@@ -2,7 +2,9 @@
 
 import '../support.css';
 import React, { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
+  OrderEtaReceiptResponse,
   SupportCustomerResponse,
   SupportOrder,
   SupportTimelineResponse,
@@ -10,7 +12,9 @@ import {
   createCompensationCoupon,
   fetchCustomerByPhone,
   fetchOrderByNumber,
+  fetchOrderEtaReceipt,
   fetchOrderTimeline,
+  refundSupportOrder,
   retryErpEvent,
 } from '@/lib/services/supportApi';
 import { getToken } from '@/lib/auth/token';
@@ -75,10 +79,17 @@ export default function SupportSidebarPage() {
   const [couponPercent, setCouponPercent] = useState(15);
   const [couponReason, setCouponReason] = useState('');
   const [issuedCoupon, setIssuedCoupon] = useState<string | null>(null);
+  const [refundAmount, setRefundAmount] = useState('');
+  const [refundReason, setRefundReason] = useState('');
+  const [etaReceipt, setEtaReceipt] = useState<OrderEtaReceiptResponse | null>(null);
+  const [etaLoading, setEtaLoading] = useState(false);
+  const [showEtaJson, setShowEtaJson] = useState(false);
 
   const loadTimeline = useCallback(
     async (orderIdOrMongoId: string, tokenArg?: string) => {
       setTimelineLoading(true);
+      setEtaReceipt(null);
+      setShowEtaJson(false);
       try {
         const tl = await fetchOrderTimeline(
           orderIdOrMongoId,
@@ -290,6 +301,63 @@ export default function SupportSidebarPage() {
     }
   };
 
+  const handleRefundOrder = async () => {
+    if (!selectedTimeline) return;
+    const parsedAmount = refundAmount.trim() ? Number(refundAmount.trim()) : undefined;
+    if (parsedAmount !== undefined && (!Number.isFinite(parsedAmount) || parsedAmount <= 0)) {
+      setError('Refund amount must be a positive number.');
+      return;
+    }
+    setActionLoading(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await refundSupportOrder(
+        selectedTimeline.order._id,
+        {
+          ...(parsedAmount !== undefined ? { amount: parsedAmount } : {}),
+          reason: refundReason.trim() || 'Refunded by support agent',
+        },
+        tokenOverride
+      );
+      setNotice(
+        `Refund processed for ${res.orderId} (${res.paymentStatus}${res.refundId ? ` · Ref: ${res.refundId}` : ''}).`
+      );
+      setRefundAmount('');
+      setRefundReason('');
+      await loadTimeline(selectedTimeline.order._id);
+      if (query) await runSearch(mode, query);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to refund order');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleToggleEtaReceipt = async () => {
+    if (!selectedTimeline) return;
+    if (etaReceipt) {
+      setShowEtaJson(s => !s);
+      return;
+    }
+    setEtaLoading(true);
+    setError(null);
+    try {
+      const res = await fetchOrderEtaReceipt(
+        selectedTimeline.order._id,
+        tokenOverride
+      );
+      setEtaReceipt(res);
+      setShowEtaJson(true);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Failed to load ETA e-Receipt preview'
+      );
+    } finally {
+      setEtaLoading(false);
+    }
+  };
+
   const hasToken = Boolean(tokenOverride.trim() || hasAdminSession);
   const allOrders: SupportOrder[] = customerData
     ? [
@@ -314,13 +382,21 @@ export default function SupportSidebarPage() {
                 Live order lookup, Chatwoot actions &amp; ERP sync
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setShowTokenBox(s => !s)}
-              className="px-2 py-1 rounded border border-slate-200 text-[11px] font-medium text-slate-600 hover:bg-slate-100"
-            >
-              {showTokenBox ? 'Hide Token' : 'Token'}
-            </button>
+            <div className="flex items-center gap-1.5">
+              <Link
+                href="/support/cod"
+                className="px-2 py-1 rounded border border-slate-200 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+              >
+                COD Ledger
+              </Link>
+              <button
+                type="button"
+                onClick={() => setShowTokenBox(s => !s)}
+                className="px-2 py-1 rounded border border-slate-200 text-[11px] font-medium text-slate-600 hover:bg-slate-100"
+              >
+                {showTokenBox ? 'Hide Token' : 'Token'}
+              </button>
+            </div>
           </div>
 
           {showTokenBox && (
@@ -546,6 +622,30 @@ export default function SupportSidebarPage() {
               </div>
             )}
 
+            {selectedTimeline.order.proofOfDelivery &&
+              (selectedTimeline.order.proofOfDelivery.otpCode ||
+                selectedTimeline.order.proofOfDelivery.verifiedAt) && (
+                <div className="bg-indigo-50 border border-indigo-200 rounded p-2 text-[11px] flex items-center justify-between">
+                  <div>
+                    <div className="font-semibold text-indigo-950">
+                      Proof of Delivery OTP
+                    </div>
+                    <div className="text-indigo-700">
+                      {selectedTimeline.order.proofOfDelivery.verifiedAt
+                        ? `Verified ${formatDate(selectedTimeline.order.proofOfDelivery.verifiedAt)}`
+                        : selectedTimeline.order.proofOfDelivery.otpRequired
+                          ? 'Required on delivery handover'
+                          : 'Optional handover code'}
+                    </div>
+                  </div>
+                  {selectedTimeline.order.proofOfDelivery.otpCode && (
+                    <span className="font-mono text-sm font-bold tracking-widest bg-white border border-indigo-200 text-indigo-900 px-2 py-0.5 rounded">
+                      {selectedTimeline.order.proofOfDelivery.otpCode}
+                    </span>
+                  )}
+                </div>
+              )}
+
             {/* Financials */}
             <div>
               <div className="text-[11px] font-semibold text-slate-500 uppercase mb-1">
@@ -667,6 +767,67 @@ export default function SupportSidebarPage() {
               )}
             </div>
 
+            {/* Egypt ETA e-Receipt v1.2 Preview */}
+            <div className="border-t border-slate-100 pt-2 space-y-1.5">
+              <div className="flex items-center justify-between">
+                <div className="text-[11px] font-semibold text-slate-500 uppercase">
+                  Egypt ETA e-Receipt (v1.2)
+                </div>
+                <button
+                  type="button"
+                  disabled={etaLoading}
+                  onClick={handleToggleEtaReceipt}
+                  className="px-2 py-1 rounded border border-slate-200 text-[11px] font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+                >
+                  {etaLoading
+                    ? 'Loading...'
+                    : showEtaJson
+                      ? 'Hide Preview'
+                      : 'Preview JSON'}
+                </button>
+              </div>
+              {showEtaJson && etaReceipt && (
+                <div className="bg-slate-50 border border-slate-200 rounded p-2 space-y-1.5 text-[11px]">
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                        etaReceipt.validation.ok
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-rose-100 text-rose-800'
+                      }`}
+                    >
+                      {etaReceipt.validation.ok ? 'VALID' : 'INVALID'}
+                      {etaReceipt.etaStatus?.status
+                        ? ` · ${etaReceipt.etaStatus.status}`
+                        : ''}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigator.clipboard?.writeText(
+                          JSON.stringify(etaReceipt.receipt, null, 2)
+                        )
+                      }
+                      className="text-blue-700 underline font-medium"
+                    >
+                      Copy JSON
+                    </button>
+                  </div>
+                  {!etaReceipt.validation.ok &&
+                    etaReceipt.validation.errors.length > 0 && (
+                      <ul className="list-disc pl-4 text-rose-700">
+                        {etaReceipt.validation.errors.map((errMsg, idx) => (
+                          <li key={idx}>{errMsg}</li>
+                        ))}
+                      </ul>
+                    )}
+                  <pre className="max-h-48 overflow-auto bg-slate-900 text-slate-100 p-2 rounded text-[10px] leading-relaxed">
+                    {JSON.stringify(etaReceipt.receipt, null, 2)}
+                  </pre>
+                </div>
+              )}
+            </div>
+
             {/* Agent Actions */}
             <div className="border-t border-slate-200 pt-2.5 space-y-2.5">
               <div className="text-[11px] font-semibold text-slate-500 uppercase">
@@ -692,6 +853,40 @@ export default function SupportSidebarPage() {
                     className="w-full py-1.5 rounded bg-rose-600 text-white font-semibold hover:bg-rose-700 disabled:opacity-50"
                   >
                     {actionLoading ? 'Working...' : 'Confirm Cancel Order'}
+                  </button>
+                </div>
+              )}
+
+              {selectedTimeline.order.paymentStatus === 'PAID' && (
+                <div className="space-y-1.5 bg-amber-50/70 border border-amber-200 rounded p-2">
+                  <div className="font-semibold text-amber-950">
+                    Refund Paid Order ({selectedTimeline.order.paymentMethod || 'PAID'})
+                  </div>
+                  <div className="flex gap-1.5">
+                    <input
+                      type="number"
+                      min={1}
+                      step="0.01"
+                      value={refundAmount}
+                      onChange={e => setRefundAmount(e.target.value)}
+                      placeholder={`Full (${selectedTimeline.financials.orderAmount} ${selectedTimeline.financials.currency})`}
+                      className="w-32 px-2 py-1 border border-amber-200 rounded bg-white text-xs"
+                    />
+                    <input
+                      type="text"
+                      value={refundReason}
+                      onChange={e => setRefundReason(e.target.value)}
+                      placeholder="Refund reason"
+                      className="flex-1 px-2 py-1 border border-amber-200 rounded bg-white text-xs"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    disabled={actionLoading}
+                    onClick={handleRefundOrder}
+                    className="w-full py-1.5 rounded bg-amber-600 text-white font-semibold hover:bg-amber-700 disabled:opacity-50"
+                  >
+                    {actionLoading ? 'Working...' : 'Issue Refund'}
                   </button>
                 </div>
               )}

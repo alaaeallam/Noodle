@@ -39,6 +39,12 @@ function Payment(props) {
       icon: 'dollar'
     },
     {
+      payment: 'PAYMOB',
+      label: 'Paymob (Card / Meeza / Wallet)',
+      index: 3,
+      icon: 'credit-card'
+    },
+    {
       payment: 'STRIPE',
       label: t('creditCart'),
       index: 0,

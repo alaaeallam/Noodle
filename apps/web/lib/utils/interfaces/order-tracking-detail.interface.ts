@@ -96,5 +96,11 @@ export interface IOrderTrackingDetail {
   acceptedAt: string;
   pickedAt: string;
   preparationTime: string;
+  proofOfDelivery?: {
+    otpCode?: string | null;
+    otpRequired?: boolean;
+    verifiedAt?: string | null;
+    __typename?: string;
+  } | null;
   __typename: string;
 }

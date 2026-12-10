@@ -65,6 +65,11 @@ export const PAYMENT_METHOD_LIST = [
     icon: faDollar,
   },
   {
+    label: "Paymob (Card / Meeza / Wallet)",
+    value: "PAYMOB",
+    icon: faCreditCard,
+  },
+  {
     label: "card",
     value: "STRIPE",
     icon: faCreditCard,

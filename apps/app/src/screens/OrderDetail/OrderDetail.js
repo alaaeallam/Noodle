@@ -6,6 +6,7 @@ import React, { useContext, useEffect, useState, useRef } from 'react'
 import Spinner from '../../components/Spinner/Spinner'
 import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps'
 import TextError from '../../components/Text/TextError/TextError'
+import TextDefault from '../../components/Text/TextDefault/TextDefault'
 import ConfigurationContext from '../../context/Configuration'
 import ThemeContext from '../../ui/ThemeContext/ThemeContext'
 import { theme } from '../../utils/themeColors'
@@ -243,6 +244,45 @@ function OrderDetail(props) {
           total={total}
           t={t}
         />
+        {order?.orderStatus === ORDER_STATUS_ENUM.PICKED && order?.proofOfDelivery?.otpCode && !order?.proofOfDelivery?.verifiedAt && (
+          <View
+            style={{
+              marginHorizontal: scale(15),
+              marginTop: scale(10),
+              padding: scale(12),
+              borderRadius: scale(10),
+              borderWidth: 1,
+              borderColor: '#C7D2FE',
+              backgroundColor: '#EEF2FF',
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between'
+            }}
+          >
+            <View style={{ flex: 1, paddingRight: scale(10) }}>
+              <TextDefault textColor='#1E1B4B' bolder small>
+                Delivery Handover OTP
+              </TextDefault>
+              <TextDefault textColor='#4338CA' small>
+                Share this 4-digit code with your rider
+              </TextDefault>
+            </View>
+            <View
+              style={{
+                backgroundColor: '#FFFFFF',
+                borderWidth: 1,
+                borderColor: '#A5B4FC',
+                borderRadius: scale(8),
+                paddingHorizontal: scale(12),
+                paddingVertical: scale(6)
+              }}
+            >
+              <TextDefault textColor='#1E1B4B' H4 bolder>
+                {order.proofOfDelivery.otpCode}
+              </TextDefault>
+            </View>
+          </View>
+        )}
         <Instructions title={'Instructions'} theme={currentTheme} message={order?.instructions} />
         <Detail navigation={props?.navigation} currencySymbol={configuration.currencySymbol} items={items} from={restaurant?.name} orderNo={order?.orderId} deliveryAddress={deliveryAddress?.deliveryAddress} subTotal={subTotal} tip={tip} tax={tax} deliveryCharges={deliveryCharges} total={total} theme={currentTheme} id={id} rider={order?.rider} orderStatus={order?.orderStatus} />
         <Taxes tax={tax} deliveryCharges={deliveryCharges} currency={configuration.currencySymbol} />
