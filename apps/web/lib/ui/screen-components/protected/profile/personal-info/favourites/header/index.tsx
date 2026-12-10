@@ -11,12 +11,12 @@ export const HeaderFavourite: React.FC<IHeaderFavourite> = ({ title, onSeeAllCli
   const t = useTranslations()
   return (
     <div className="flex justify-between items-center w-full">
-      <TextComponent text={title} className="text-xl md:text-2xl  font-medium"/>
+      <TextComponent text={title} className="text-xl md:text-2xl font-medium"/>
       {onSeeAllClick && (
         <CustomButton
           label={t("See_all")}
           onClick={onSeeAllClick}
-          className="text-[#FF1D02] transition-colors duration-200 text-base md:text-lg font-light"
+          className="text-[#006B64] transition-colors duration-200 text-base md:text-lg font-light"
         />
       )}
     </div>

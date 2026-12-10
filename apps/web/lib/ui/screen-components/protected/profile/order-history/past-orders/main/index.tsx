@@ -145,7 +145,7 @@ export default function PastOrders({
       <div className="space-y-4 py-4">
         <TextComponent
           text={t('past_orders_label')}
-          className="text-xl md:text-2xl  font-semibold mb-6"
+          className="text-xl md:text-2xl font-semibold mb-6"
         />
         <div className="space-y-4">
           {pastOrders?.map((order: IOrder) => (

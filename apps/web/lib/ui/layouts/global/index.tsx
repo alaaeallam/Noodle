@@ -60,15 +60,15 @@ const AppLayout = ({ children }: IProvider) => {
   const UI = (
     <div className="layout-main">
       <div className={`
-        layout-top-container transtion-all duration-300 ease-in-out h-[100px] md:h-[64px]
-        ${isScrolled ? '!fixed !top-0 left-0 shadow-lg' : ''}
-      `}>
+ layout-top-container transtion-all duration-300 ease-in-out h-[100px] md:h-[64px]
+ ${isScrolled ? '!fixed !top-0 left-0 shadow-lg' : ''}
+ `}>
         <AppTopbar handleModalToggle={handleModalToggle} />
       </div>
       <div className={`layout-main-container ${isSearchFocused && 'blur-md overflow-hidden h-screen '}`}>
         <div className="layout-main w-full min-h-screen dark:bg-gray-900">{children}</div>
       </div>
-      <div className="pb-[45px] md:pb-0 bg-[#141414]">
+      <div className="pb-[45px] md:pb-0 bg-[#006B64]">
         <AppFooter />
       </div>
       <AuthModal

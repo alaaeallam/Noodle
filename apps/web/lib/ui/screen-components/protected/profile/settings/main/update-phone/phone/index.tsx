@@ -47,8 +47,8 @@ const PhoneEntry = ({ handleChange, handleSubmit, user, handleUpdatePhoneModal, 
           showLabel={false}
           type="text"
           className="min-w-[22vw] w-full 
-          bg-white text-black border border-gray-300
-          dark:bg-gray-800 dark:text-white dark:border-gray-600"
+ bg-white text-black border border-gray-300
+ dark:bg-gray-800 dark:text-white dark:border-gray-600"
           value={userPhone}
           onChange={handleChange}
         />
@@ -65,8 +65,8 @@ const PhoneEntry = ({ handleChange, handleSubmit, user, handleUpdatePhoneModal, 
           onClick={handleSaveClick}
           disabled={loading}
           aria-label={loading ? t("update_phone_name_saving_aria") : t("update_phone_name_save_aria")}
-          className={`bg-[#FF1D02] text-white flex items-center justify-center rounded-full p-2 sm:p-3 w-full md:w-[268px] mb-4 text-sm sm:text-lg font-medium ${
-            loading ? "opacity-70 cursor-not-allowed" : ""
+          className={`bg-[#006B64] text-white flex items-center justify-center rounded-full p-2 sm:p-3 w-full md:w-[268px] mb-4 text-sm sm:text-lg font-medium ${
+ loading ? "opacity-70 cursor-not-allowed" : ""
           }`}
         >
           {loading ? (

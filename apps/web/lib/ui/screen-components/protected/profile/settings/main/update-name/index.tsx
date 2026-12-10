@@ -116,7 +116,7 @@ export default function NameUpdateModal({
       onHide={handleUpdateNameModal}
       width="600px"
     >
-      <div className="flex flex-col  items-center  p-4">
+      <div className="flex flex-col items-center p-4">
         <div className=" flex items-center justify-center">
           <LaptopSvg width={250} height={250} />
         </div>
@@ -140,7 +140,7 @@ export default function NameUpdateModal({
                 value={formData.lastName}
                 onChange={handleInputChange}
                 className="w-full p-3 border-2 border-gray-300 dark:border-gray-600 rounded-md 
-                     bg-white dark:bg-gray-800 text-black dark:text-white"
+ bg-white dark:bg-gray-800 text-black dark:text-white"
 
               />
               <label className="text-gray-600 dark:text-gray-300" htmlFor="lastName">{t("last_name_label")}</label>
@@ -148,7 +148,7 @@ export default function NameUpdateModal({
           </div>
         </div>
       </div>
-      <div className="flex flex-row w-full justify-between  gap-2 md:gap-0 px-4 ">
+      <div className="flex flex-row w-full justify-between gap-2 md:gap-0 px-4 ">
         <CustomButton
           label={t('cancel_label')}
           className="bg-white dark:bg-gray-800 flex items-center justify-center rounded-full border border-gray-300 dark:border-gray-600 dark:text-gray-200 p-3 w-full md:w-[268px] h-14 text-lg font-medium"
@@ -157,7 +157,7 @@ export default function NameUpdateModal({
 
         <CustomButton
           label={t('save_label')}
-          className="bg-[#FF1D02] text-white flex items-center justify-center rounded-full p-3 w-full md:w-[268px] mb-4 h-14 text-lg font-medium"
+          className="bg-[#006B64] text-white flex items-center justify-center rounded-full p-3 w-full md:w-[268px] mb-4 h-14 text-lg font-medium"
           onClick={handleSubmit}
         />
       </div>

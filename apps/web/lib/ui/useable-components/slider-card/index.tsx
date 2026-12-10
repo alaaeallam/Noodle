@@ -104,7 +104,7 @@ const SliderCard = <T,>({
     data?.length > 0 && (
       <div className={`mt-9 ${last && "mb-20"}`}>
         <div className="flex justify-between mx-[6px] ">
-          <span className="font-inter font-bold text-xl sm:text-2xl leading-8 tracking-normal text-gray-900 dark:text-white">
+          <span className="font-inter font-bold text-xl sm:text-2xl leading-8 text-gray-900 dark:text-white">
             {t(heading)}
           </span>
           <div className="flex items-center justify-end gap-x-2">
@@ -112,19 +112,19 @@ const SliderCard = <T,>({
             <CustomButton
               label={t("see_all")}
               onClick={onSeeAllClick}
-              className="text-[#FF1D02] transition-colors duration-200 text-sm md:text-base "
+              className="text-[#006B64] transition-colors duration-200 text-sm md:text-base "
             />
 
             {/* Navigation Buttons */}
             <div className="gap-x-2 hidden md:flex">
               <button
-                className="w-8 h-8 flex items-center justify-center  shadow-md  rounded-full dark:bg-gray-800"
+                className="w-8 h-8 flex items-center justify-center shadow-md rounded-full dark:bg-gray-800"
                 onClick={prev}
               >
                 {isRTL ? <FontAwesomeIcon className="dark:text-white" icon={faAngleRight} /> : <FontAwesomeIcon className="dark:text-white" icon={faAngleLeft} /> } 
               </button> 
               <button
-                className="w-8 h-8 flex items-center justify-center  shadow-md rounded-full dark:bg-gray-800"
+                className="w-8 h-8 flex items-center justify-center shadow-md rounded-full dark:bg-gray-800"
                 onClick={next}
               >
                  {isRTL ? <FontAwesomeIcon className="dark:text-white" icon={faAngleLeft} />  : <FontAwesomeIcon className="dark:text-white" icon={faAngleRight} /> }
@@ -135,7 +135,7 @@ const SliderCard = <T,>({
 
         <Carousel
           value={data}
-          className={`  w-["100%"] ${data?.length == 1 ? "md:w-[25%]" : "md:w-[100%]"} discovery-carousel ${isRTL ? "rtl-carousel" : ""}`} // Add RTL class
+          className={` w-["100%"] ${data?.length == 1 ? "md:w-[25%]" : "md:w-[100%]"} discovery-carousel ${isRTL ? "rtl-carousel" : ""}`} // Add RTL class
           itemTemplate={(item) => <Card item={item} isModalOpen={isModalOpen} handleUpdateIsModalOpen={handleUpdateIsModalOpen} />}
           numVisible={numVisible}
           numScroll={1}

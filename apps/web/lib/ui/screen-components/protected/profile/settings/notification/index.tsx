@@ -26,7 +26,7 @@ export default function NotificationSection() {
 
   return (
     <div className="w-full mx-auto">
-      <TextComponent text={t('NotificationSection_title')} className=" font-semibold text-gray-700 text-xl md:text-2xl   mb-4" />
+      <TextComponent text={t('NotificationSection_title')} className=" font-semibold text-gray-700 text-xl md:text-2xl mb-4" />
 
       {/* Push Notifications */}
       <div className="py-4 border-b">
@@ -43,7 +43,7 @@ export default function NotificationSection() {
       {/* Email Notifications */}
       <div className="py-4 border-b">
         <div className="flex justify-between items-center">
-        <TextComponent text={t('NotificationSection_email')} className="font-normal text-gray-700 text-base md:text-lg   " />
+        <TextComponent text={t('NotificationSection_email')} className="font-normal text-gray-700 text-base md:text-lg " />
           <CustomInputSwitch
             loading={false}
             isActive={emailNotifications}

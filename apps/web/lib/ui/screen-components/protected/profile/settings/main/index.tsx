@@ -154,7 +154,7 @@ export default function SettingsMain() {
           />
           <TextComponent
             text={profileData?.profile?.email}
-            className="font-medium text-gray-700 dark:text-gray-100  text-base md:text-lg "
+            className="font-medium text-gray-700 dark:text-gray-100 text-base md:text-lg "
           />
         </div>
       </div>
@@ -178,7 +178,7 @@ export default function SettingsMain() {
             <h1
               title={t("updatePhoneTitle")}
               onClick={handleUpdatePhoneModal}
-              className="font-medium text-blue-700 dark:text-blue-400 text-base md:text-lg  cursor-pointer"
+              className="font-medium text-blue-700 dark:text-blue-400 text-base md:text-lg cursor-pointer"
             >
               {profileData?.profile?.phone || "N/A"}
             </h1>
@@ -196,7 +196,7 @@ export default function SettingsMain() {
           <h1
             title={t("updateNameTitle")}
             onClick={handleUpdateNameModal}
-            className="font-medium text-blue-700 dark:text-blue-400 text-base md:text-lg  cursor-pointer"
+            className="font-medium text-blue-700 dark:text-blue-400 text-base md:text-lg cursor-pointer"
           >
             {profileData?.profile?.name || "N/A"}
           </h1>
@@ -212,7 +212,7 @@ export default function SettingsMain() {
           />
           <CustomButton
             label={t("deleteButton")}
-            className="text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-500 font-medium text-base md:text-lg  "
+            className="text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-500 font-medium text-base md:text-lg "
             onClick={handleDeleteAccount}
           />
         </div>
@@ -291,7 +291,7 @@ export default function SettingsMain() {
               />
 
               <button
-                className="w-1/2 h-fit flex items-center justify-center gap-2 bg-[#FF1D02] text-white py-2 rounded-full text-sm font-medium"
+                className="w-1/2 h-fit flex items-center justify-center gap-2 bg-[#006B64] text-white py-2 rounded-full text-sm font-medium"
                 onClick={handleLogout}
               >
                 <FontAwesomeIcon icon={faSignOutAlt} /> 

@@ -424,13 +424,13 @@ export default function UserAddressComponent(
     <div className="w-full space-y-4 flex flex-col items-center">
       {/* Header */}
       <div className="w-full">
-        <span className="font-inter font-bold text-[25px] tracking-normal">
+        <span className="font-inter font-bold text-[25px] ">
           {t("where_to_address_label")}
         </span>
       </div>
 
       <button
-        className="w-[90%] h-fit bg-[#FF1D02] mb-2 text-gray-900 py-2 space-x-2 rtl:space-x-reverse  rounded-full text-base lg:text-[14px]"
+        className="w-[90%] h-fit bg-[#006B64] mb-2 text-white py-2 space-x-2 rtl:space-x-reverse rounded-full text-base lg:text-[14px]"
         onClick={() => {
           getCurrentLocation(onSetUserLocation);
           onHide();
@@ -461,12 +461,12 @@ export default function UserAddressComponent(
                       height={18}
                       darkColor={
                         address.selected && !hasCurrentLocation
-                          ? "#FF1D02"
+                          ? "#006B64"
                           : "#ffffff"
                       }
                       color={
                         address.selected && !hasCurrentLocation
-                          ? "#FF1D02"
+                          ? "#006B64"
                           : undefined
                       }
                     />
@@ -476,12 +476,12 @@ export default function UserAddressComponent(
                       height={18}
                       darkColor={
                         address.selected && !hasCurrentLocation
-                          ? "#FF1D02"
+                          ? "#006B64"
                           : "#ffffff"
                       }
                       color={
                         address.selected && !hasCurrentLocation
-                          ? "#FF1D02"
+                          ? "#006B64"
                           : undefined
                       }
                     />
@@ -491,12 +491,12 @@ export default function UserAddressComponent(
                       height={18}
                       darkColor={
                         address.selected && !hasCurrentLocation
-                          ? "#FF1D02"
+                          ? "#006B64"
                           : "#ffffff"
                       }
                       color={
                         address.selected && !hasCurrentLocation
-                          ? "#FF1D02"
+                          ? "#006B64"
                           : undefined
                       }
                     />
@@ -506,12 +506,12 @@ export default function UserAddressComponent(
                       height={18}
                       darkColor={
                         address.selected && !hasCurrentLocation
-                          ? "#FF1D02"
+                          ? "#006B64"
                           : "#ffffff"
                       }
                       color={
                         address.selected && !hasCurrentLocation
-                          ? "#FF1D02"
+                          ? "#006B64"
                           : undefined
                       }
                     />
@@ -519,12 +519,12 @@ export default function UserAddressComponent(
                 </div>
                 <div className="w-full flex flex-col gap-y-[2px]">
                   <span
-                    className={`font-inter font-medium text-sm leading-5 tracking-normal ${address.selected && !hasCurrentLocation ? "text-sky-500" : "text-gray-500"}`}
+                    className={`font-inter font-medium text-sm leading-5 ${address.selected && !hasCurrentLocation ? "text-sky-500" : "text-gray-500"}`}
                   >
                     {address.label}
                   </span>
                   <span
-                    className={`font-inter font-normal text-xs leading-4 tracking-normal ${address.selected && !hasCurrentLocation ? "text-sky-400" : "text-gray-400"}`}
+                    className={`font-inter font-normal text-xs leading-4 ${address.selected && !hasCurrentLocation ? "text-sky-400" : "text-gray-400"}`}
                   >
                     {address.deliveryAddress}
                   </span>
@@ -546,7 +546,7 @@ export default function UserAddressComponent(
         )}
 
         <button
-          className="w-[90%] h-fit bg-[#FF1D02] text-gray-900 py-2 rounded-full text-base lg:text-[14px]"
+          className="w-[90%] h-fit bg-[#006B64] text-white py-2 rounded-full text-base lg:text-[14px]"
           onClick={() => paginate(1)}
         >
           <FontAwesomeIcon icon={faPlus} />{" "}
@@ -560,7 +560,7 @@ export default function UserAddressComponent(
     <div className="w-full space-y-2">
       {/* Header */}
       <div className="w-full">
-        <span className="font-inter font-semibold text-[18px] tracking-normal">
+        <span className="font-inter font-semibold text-[18px] ">
           {t("Add_new_address")}
         </span>
       </div>
@@ -678,7 +678,7 @@ export default function UserAddressComponent(
 
         <div className="w-full">
           <div className="w-full">
-            <span className="font-inter font-semibold text-[12px] tracking-normal dark:text-gray-300">
+            <span className="font-inter font-semibold text-[12px] dark:text-gray-300">
               {t("Location_Type")}
             </span>
           </div>
@@ -691,13 +691,13 @@ export default function UserAddressComponent(
               >
                 <div>
                   {item.icon(
-                    selectedLocationType === item.name ? "#FF1D02" : undefined,
-                    selectedLocationType === item.name ? "#FF1D02" : undefined
+                    selectedLocationType === item.name ? "#006B64" : undefined,
+                    selectedLocationType === item.name ? "#006B64" : undefined
                   )}
                 </div>
                 <div className="flex flex-col gap-y-[2px]">
                   <span
-                    className={`font-inter font-medium text-sm leading-5 tracking-normal ${selectedLocationType === item.name ? "text-sky-500" : "text-gray-500 dark:text-gray-300"}`}
+                    className={`font-inter font-medium text-sm leading-5 ${selectedLocationType === item.name ? "text-sky-500" : "text-gray-500 dark:text-gray-300"}`}
                   >
                     {item.translatedName}
                   </span>
@@ -729,7 +729,7 @@ export default function UserAddressComponent(
           </button>
           <button
             disabled={!isDragged && !selectedCity}
-            className={`w-full h-fit  ${!isDragged && !selectedCity ? "bg-[#429b1c6c] dark:bg-gray-700" : "bg-[#FF1D02]"} text-gray-900 py-2 rounded-full text-base lg:text-[14px]`}
+            className={`w-full h-fit ${!isDragged && !selectedCity ? "bg-gray-300 text-gray-700 dark:bg-gray-700" : "bg-[#006B64] text-white"} py-2 rounded-full text-base lg:text-[14px]`}
             onClick={() => onHandleCreateAddress()}
           >
             {modifyingAddressLoading ? (
@@ -750,7 +750,7 @@ export default function UserAddressComponent(
     <div className="w-full space-y-2">
       {/* Header */}
       <div className="w-full">
-        <span className="font-inter font-semibold text-[18px] tracking-normal">
+        <span className="font-inter font-semibold text-[18px] ">
           {t("Add_new_address")}
         </span>
       </div>
@@ -875,7 +875,7 @@ export default function UserAddressComponent(
 
         <div className="w-full">
           <div className="w-full">
-            <span className="font-inter font-semibold text-[12px] tracking-normal">
+            <span className="font-inter font-semibold text-[12px] ">
               {t("Location_Type")}
             </span>
           </div>
@@ -888,13 +888,13 @@ export default function UserAddressComponent(
               >
                 <div>
                   {item.icon(
-                    selectedLocationType === item.name ? "#FF1D02" : undefined,
-                    selectedLocationType === item.name ? "#FF1D02" : undefined
+                    selectedLocationType === item.name ? "#006B64" : undefined,
+                    selectedLocationType === item.name ? "#006B64" : undefined
                   )}
                 </div>
                 <div className="flex flex-col gap-y-[2px]">
                   <span
-                    className={`font-inter font-medium text-sm leading-5 tracking-normal ${selectedLocationType === item.name ? "text-sky-500" : "text-gray-500 dark:text-gray-300"}`}
+                    className={`font-inter font-medium text-sm leading-5 ${selectedLocationType === item.name ? "text-sky-500" : "text-gray-500 dark:text-gray-300"}`}
                   >
                     {item.translatedName}
                   </span>
@@ -906,7 +906,7 @@ export default function UserAddressComponent(
 
         <div className="w-full flex justify-between gap-x-2">
           <button
-            className="w-full  h-fit bg-transparent text-gray-900 dark:text-white py-2 border border-black dark:border-gray-600 rounded-full text-base lg:text-[14px]"
+            className="w-full h-fit bg-transparent text-gray-900 dark:text-white py-2 border border-black dark:border-gray-600 rounded-full text-base lg:text-[14px]"
             onClick={() => {
               const selectedAddress = profile?.addresses.find(
                 (address) => address.selected
@@ -925,7 +925,7 @@ export default function UserAddressComponent(
             <span>{t("cancel_address")}</span>
           </button>
           <button
-            className="w-full h-fit bg-[#FF1D02] text-gray-900 py-2 rounded-full text-base lg:text-[14px]"
+            className="w-full h-fit bg-[#006B64] text-white py-2 rounded-full text-base lg:text-[14px]"
             onClick={() => onHandleCreateAddress()}
           >
             {modifyingAddressLoading ? (
@@ -997,7 +997,7 @@ export default function UserAddressComponent(
         setIndex([0, 0]);
         onHide();
       }}
-      className={`w-[90%] lg:w-1/3 bg-white m-4  `}
+      className={`w-[90%] lg:w-1/3 bg-white m-4 `}
       headerClassName="dark:bg-gray-900 dark:text-white"
       contentClassName="dark:bg-gray-900 dark:text-white"
       header={

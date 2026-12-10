@@ -18,10 +18,10 @@ interface IChatSkeletonProps {
             <div 
               key={index}
               className={`p-3 rounded-lg max-w-[80%] ${
-                isAdmin 
-                  ? 'bg-green-200 text-white ml-auto rounded-tr-none' 
-                  : 'bg-gray-200 text-gray-800 mr-auto rounded-tl-none'
-              }`}
+ isAdmin 
+ ? 'bg-green-200 text-white ml-auto rounded-tr-none' 
+ : 'bg-gray-200 text-gray-800 mr-auto rounded-tl-none'
+ }`}
             >
               {/* Message content with random widths */}
               <div className="h-4 bg-gray-300 rounded-full w-full mb-2"></div>

@@ -62,8 +62,8 @@ export default function ProfileTabs({ className, tabs }: IProfileTabsProps & { t
               isActive={isActive}
               onClick={() => router.push(tab.path)}
               className={`py-1 text-sm font-medium whitespace-nowrap flex-shrink-0 mx-3 snap-center dark:text-gray-300 ${
-                isActive ? 'active-tab' : ''
-              }`}
+ isActive ? 'active-tab' : ''
+ }`}
             />
           );
         })}

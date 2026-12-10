@@ -1,36 +1,26 @@
-// BTB brand logo: the orange "BTB" square from the app icons plus a
-// "BURGERS" wordmark. Glyphs are DIN Alternate Bold outlines (same face as
-// the app icons), so the logo renders the same without the font installed.
+// B Burgers logo: the approved SVGs from the brand kit, served unchanged from
+// /public/brand (copied from apps/app/assets/brand). No redrawn glyphs.
 //
-// fillColor = wordmark colour in light mode, darkmode = wordmark colour in
-// dark mode. The square always keeps the brand orange.
+// Kept the old props so existing call sites still work: a white `fillColor`
+// picks the white logo (for dark/turquoise backgrounds), anything else the
+// primary deep-turquoise logo. `symbol` shows the standalone B.
 
-const BRAND_ORANGE = "#FA4D09";
-const BRAND_INK = "#1A1A1A";
+/* eslint-disable @next/next/no-img-element */
+const isWhite = (c?: string) => !!c && /^#?f{3,8}$/i.test(c.replace("#", "").trim());
 
-const BTB_PATH =
-  "M6.97 33.5H13.48Q15.3 33.5 16.52 32.01Q17.75 30.59 17.77 28.15Q17.77 26.68 17.16 25.42Q16.52 24.21 15.26 23.81V23.75Q15.92 23.37 16.38 22.89Q16.84 22.44 17.08 21.93Q17.56 20.87 17.53 19.71Q17.53 17.43 16.38 16.05Q15.23 14.68 12.96 14.66H6.97ZM12.91 25.14Q14.22 25.16 14.82 25.98Q15.43 26.8 15.43 27.97Q15.43 29.11 14.82 29.93Q14.22 30.77 12.91 30.8H9.31V25.14ZM12.69 17.2Q13.97 17.23 14.58 17.96Q15.19 18.75 15.19 19.89Q15.19 21.03 14.58 21.78Q13.97 22.59 12.69 22.59H9.31V17.2ZM22.82 33.5H25.18V17.2H29.41V14.66H18.59V17.2H22.82ZM31.06 33.5H37.57Q39.39 33.5 40.61 32.01Q41.84 30.59 41.86 28.15Q41.86 26.68 41.25 25.42Q40.61 24.21 39.35 23.81V23.75Q40.01 23.37 40.47 22.89Q40.93 22.44 41.17 21.93Q41.65 20.87 41.63 19.71Q41.63 17.43 40.47 16.05Q39.33 14.68 37.05 14.66H31.06ZM37 25.14Q38.31 25.16 38.91 25.98Q39.52 26.8 39.52 27.97Q39.52 29.11 38.91 29.93Q38.31 30.77 37 30.8H33.4V25.14ZM36.78 17.2Q38.06 17.23 38.67 17.96Q39.28 18.75 39.28 19.89Q39.28 21.03 38.67 21.78Q38.06 22.59 36.78 22.59H33.4V17.2Z";
-const BURGERS_PATH =
-  "M61.89 33H69.4Q71.51 33 72.92 31.59Q74.34 30.24 74.36 27.93Q74.36 26.53 73.67 25.35Q72.92 24.2 71.46 23.82V23.77Q72.23 23.4 72.76 22.95Q73.29 22.52 73.57 22.04Q74.12 21.04 74.09 19.93Q74.09 17.78 72.76 16.47Q71.44 15.17 68.8 15.15H61.89ZM68.76 25.08Q70.26 25.1 70.96 25.87Q71.66 26.66 71.66 27.76Q71.66 28.84 70.96 29.62Q70.26 30.42 68.76 30.44H64.59V25.08ZM68.5 17.56Q69.98 17.58 70.68 18.28Q71.39 19.03 71.39 20.11Q71.39 21.18 70.68 21.89Q69.98 22.67 68.5 22.67H64.59V17.56ZM78.05 26.95Q78.07 29.77 79.91 31.42Q81.71 33.12 84.39 33.15Q87.12 33.12 88.91 31.42Q90.69 29.77 90.73 26.95V15.15H88.03V26.66Q88 28.48 87 29.44Q85.97 30.44 84.39 30.44Q82.81 30.44 81.81 29.44Q80.78 28.48 80.76 26.66V15.15H78.05ZM98.08 17.56H102.32Q103.62 17.56 104.3 18.11Q105.17 18.73 105.2 20.13Q105.2 21.29 104.45 22.09Q103.69 22.95 102.17 22.97H98.08ZM95.38 33H98.08V25.37H101.53L105.22 33H108.44L104.3 25.08Q107.71 23.77 107.76 20.13Q107.68 17.66 105.98 16.32Q104.57 15.15 102.34 15.15H95.38ZM117.66 25.73H121.3V26.66Q121.27 28.33 120.24 29.36Q119.22 30.44 117.64 30.44Q116.68 30.44 116 30.04Q115.3 29.69 114.87 29.14Q114.34 28.57 114.17 27.64Q113.98 26.71 113.98 24.07Q113.98 21.44 114.17 20.49Q114.34 19.58 114.87 19Q115.3 18.45 116 18.09Q116.68 17.73 117.64 17.71Q118.93 17.73 119.84 18.45Q120.71 19.21 121.04 20.29H123.91Q123.48 18.05 121.85 16.53Q120.22 15.02 117.64 15Q115.53 15.02 114.12 16Q112.69 16.97 112.04 18.21Q111.64 18.86 111.44 19.91Q111.26 20.96 111.26 24.07Q111.26 27.13 111.44 28.21Q111.54 28.79 111.69 29.17Q111.84 29.53 112.04 29.94Q112.69 31.18 114.12 32.12Q115.53 33.1 117.64 33.15Q120.37 33.1 122.17 31.3Q123.96 29.49 124 26.8V23.17H117.66ZM128.36 33H139.76V30.44H131.07V25.2H138.49V22.8H131.07V17.71H139.76V15.15H128.36ZM146.22 17.56H150.45Q151.75 17.56 152.44 18.11Q153.31 18.73 153.33 20.13Q153.33 21.29 152.58 22.09Q151.82 22.95 150.31 22.97H146.22ZM143.51 33H146.22V25.37H149.67L153.36 33H156.58L152.44 25.08Q155.84 23.77 155.89 20.13Q155.82 17.66 154.11 16.32Q152.71 15.15 150.48 15.15H143.51ZM160.22 28.67 158.45 30.7Q161.3 33.15 165.27 33.15Q171.4 33.07 171.54 27.96Q171.54 26.06 170.35 24.62Q169.15 23.17 166.64 22.82Q165.37 22.67 164.63 22.54Q163.31 22.3 162.71 21.66Q162.11 21.04 162.11 20.27Q162.13 18.98 163 18.33Q163.84 17.71 165.09 17.71Q167.5 17.76 169.51 19.08L171.01 16.85Q168.55 15.07 165.22 15Q162.45 15.02 160.95 16.44Q159.39 17.88 159.39 20.22Q159.39 22.16 160.63 23.52Q161.83 24.84 164.13 25.22Q165.42 25.41 166.49 25.56Q168.84 25.96 168.82 27.96Q168.77 30.39 165.29 30.44Q162.36 30.42 160.22 28.67Z";
-
-const Logo = ({ className = "", fillColor = BRAND_INK, darkmode = "#FFFFFF" }) => (
-  <svg
-    width="174"
-    height="48"
-    viewBox="0 0 174 48"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    role="img"
-    aria-label="BTB Burgers"
-  >
-    <rect width="48" height="48" rx="6" fill={BRAND_ORANGE} />
-    <path d={BTB_PATH} fill={BRAND_INK} />
-    {/* light mode */}
-    <path className="block dark:hidden" d={BURGERS_PATH} fill={fillColor} />
-    {/* dark mode */}
-    <path className="hidden dark:block" d={BURGERS_PATH} fill={darkmode} />
-  </svg>
-);
+const Logo = ({
+  className = "",
+  fillColor,
+  symbol = false,
+}: {
+  className?: string;
+  fillColor?: string;
+  darkmode?: string;
+  symbol?: boolean;
+}) => {
+  const variant = isWhite(fillColor) ? "white" : "primary";
+  const src = symbol ? `/brand/logo-symbol-${variant}.svg` : `/brand/logo-${variant}.svg`;
+  return <img src={src} alt="B Burgers" className={className} draggable={false} />;
+};
 
 export default Logo;

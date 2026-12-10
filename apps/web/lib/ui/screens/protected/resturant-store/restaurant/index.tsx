@@ -580,7 +580,7 @@ export default function RestaurantDetailsScreen() {
         <PaddingContainer>
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             {/* Time */}
-            <span className="flex items-center gap-2 text-gray-600 dark:text-gray-300 font-inter font-normal text-sm sm:text-base md:text-lg leading-5 sm:leading-6 md:leading-7 tracking-[0px] align-middle">
+            <span className="flex items-center gap-2 text-gray-600 dark:text-gray-300 font-inter font-normal text-sm sm:text-base md:text-lg leading-5 sm:leading-6 md:leading-7 align-middle">
               <ClockSvg />
               {loading ? (
                 <Skeleton width="1rem" height="1.5rem" />
@@ -590,7 +590,7 @@ export default function RestaurantDetailsScreen() {
             </span>
 
             {/* Rating */}
-            <span className="flex items-center gap-2 text-gray-600 dark:text-gray-300  font-inter font-normal text-sm sm:text-base md:text-lg leading-5 sm:leading-6 md:leading-7 tracking-[0px] align-middle">
+            <span className="flex items-center gap-2 text-gray-600 dark:text-gray-300 font-inter font-normal text-sm sm:text-base md:text-lg leading-5 sm:leading-6 md:leading-7 align-middle">
               <RatingSvg />
               {loading ? (
                 <Skeleton width="1rem" height="1.5rem" />
@@ -601,7 +601,7 @@ export default function RestaurantDetailsScreen() {
 
             {/* Info Link */}
             <a
-              className="flex items-center gap-2 text-[#FF1D02] dark:text-sky-400 font-inter font-normal text-sm sm:text-base md:text-lg leading-5 sm:leading-6 md:leading-7 tracking-[0px] align-middle"
+              className="flex items-center gap-2 text-[#006B64] dark:text-sky-400 font-inter font-normal text-sm sm:text-base md:text-lg leading-5 sm:leading-6 md:leading-7 align-middle"
               href="#"
               onClick={(e) => {
                 e.preventDefault();
@@ -618,7 +618,7 @@ export default function RestaurantDetailsScreen() {
 
             {/* Review Link */}
             <a
-              className="flex items-center gap-2 text-[#FF1D02] dark:text-sky-400 font-inter font-normal text-sm sm:text-base md:text-lg leading-5 sm:leading-6 md:leading-7 tracking-[0px] align-middle"
+              className="flex items-center gap-2 text-[#006B64] dark:text-sky-400 font-inter font-normal text-sm sm:text-base md:text-lg leading-5 sm:leading-6 md:leading-7 align-middle"
               href="#"
               onClick={(e) => {
                 e.preventDefault();
@@ -637,7 +637,7 @@ export default function RestaurantDetailsScreen() {
             {!loading && data?.restaurant?._id && (
               <BranchSwitcher
                 currentBranchId={data.restaurant._id}
-                className="flex items-center gap-2 text-[#FF1D02] dark:text-sky-400 font-inter font-normal text-sm sm:text-base md:text-lg leading-5 sm:leading-6 md:leading-7 tracking-[0px] align-middle"
+                className="flex items-center gap-2 text-[#006B64] dark:text-sky-400 font-inter font-normal text-sm sm:text-base md:text-lg leading-5 sm:leading-6 md:leading-7 align-middle"
               />
             )}
           </div>
@@ -657,7 +657,7 @@ export default function RestaurantDetailsScreen() {
             <div className="relative w-full md:w-[80%]">
               <div
                 className="h-12 w-full overflow-x-auto overflow-y-hidden flex items-center 
-                  [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+ [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
               >
                 <ul className="flex space-x-4 items-center w-max flex-nowrap">
                   {(showAll ? deals : deals.slice(0, visibleItems)).map(
@@ -668,8 +668,8 @@ export default function RestaurantDetailsScreen() {
                           <button
                             type="button"
                             className={`${
-                              selectedCategory === _slug
-                                ? "bg-[#F4F2EF] text-[#FF1D02] dark:bg-[#2E3B23] dark:text-[#D2F29E]"
+ selectedCategory === _slug
+ ? "bg-[#F9F5E8] text-[#006B64] dark:bg-[#2E3B23] dark:text-[#D2F29E]"
                                 : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"
                             } rounded-full px-3 py-2 text-[10px] sm:text-sm md:text-base font-medium whitespace-nowrap`}
                             onClick={() => handleScroll(toSlug(category.title))}
@@ -740,7 +740,7 @@ export default function RestaurantDetailsScreen() {
                   categoryRefs.current[categorySlug] = el;
                 }}
               >
-                <h2 className="mb-4 font-inter text-gray-900 dark:text-gray-100 font-bold text-2xl sm:text-xl leading-snug tracking-tight">
+                <h2 className="mb-4 font-inter text-gray-900 dark:text-gray-100 font-bold text-2xl sm:text-xl leading-snug ">
                   {category.title}
                 </h2>
 
@@ -754,7 +754,7 @@ export default function RestaurantDetailsScreen() {
                       {/* Text Content */}
                       <div className="flex-grow text-left md:text-left space-y-2">
                         <div className="flex flex-col lg:flex-row justify-between flex-wrap">
-                          <h3 className="text-gray-900 dark:text-gray-100  text-lg font-semibold font-inter">
+                          <h3 className="text-gray-900 dark:text-gray-100 text-lg font-semibold font-inter">
                             {meal.title}
                           </h3>
                           {meal.isOutOfStock && (
@@ -769,7 +769,7 @@ export default function RestaurantDetailsScreen() {
                         </p>
 
                         <div className="flex items-center gap-2">
-                          <span className="text-[#FF1D02] dark:text-sky-400 text-lg font-semibold">
+                          <span className="text-[#006B64] dark:text-sky-400 text-lg font-semibold">
                             {CURRENCY_SYMBOL} {meal.variations[0].price}
                           </span>
                         </div>
@@ -791,7 +791,7 @@ export default function RestaurantDetailsScreen() {
                         className={`${direction === "rtl" ? "left-2" : "right-2"} absolute top-2`}
                       >
                         <button
-                          className="bg-[#FF1D02] rounded-full shadow-md w-6 h-6 flex items-center justify-center"
+                          className="bg-[#006B64] rounded-full shadow-md w-6 h-6 flex items-center justify-center"
                           onClick={(e) => {
                             e.stopPropagation(); // Prevent triggering parent onClick
                             handleRestaurantClick(meal);

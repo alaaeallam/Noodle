@@ -56,7 +56,7 @@ const AddressItem: FC<IAddressItemProps> = ({
         </span>
 
         {activeDropdown === address?._id && (
-          <div className="absolute right-0 top-full mt-2 w-40 bg-white dark:bg-gray-800  border dark:border-gray-700 rounded shadow-lg z-10">
+          <div className="absolute right-0 top-full mt-2 w-40 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded shadow-lg z-10">
             <div
               className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer dark:text-gray-100"
               onClick={() => onEditAddress && onEditAddress(address)}

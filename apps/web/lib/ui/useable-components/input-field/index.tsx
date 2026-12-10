@@ -22,7 +22,7 @@ export default function CustomTextField({
       )}
 
       <InputText
-        className={`h-10 w-full rounded-lg border ${error? 'border-red-500': 'border-gray-300 dark:border-gray-600'} dark:bg-gray-800 dark:text-white  px-2 text-sm focus:shadow-none focus:outline-none ${className}`}
+        className={`h-10 w-full rounded-lg border ${error? 'border-red-500': 'border-gray-300 dark:border-gray-600'} dark:bg-gray-800 dark:text-white px-2 text-sm focus:shadow-none focus:outline-none ${className}`}
         placeholder={placeholder}
         {...props}
       />

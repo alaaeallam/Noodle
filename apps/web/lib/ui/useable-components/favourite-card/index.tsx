@@ -48,7 +48,7 @@ const FavoriteCard: React.FC<IFavoriteCardProps> = ({ item }) => {
                 className="text-sm text-gray-600 dark:text-gray-400 mb-6"
               />
             </div>
-            <p className=" text-[#FF1D02] bg-[#F4F2EF] dark:bg-gray-700 p-2 rounded-md font-light text-xs flex items-center justify-center">
+            <p className=" text-[#006B64] bg-[#F9F5E8] dark:bg-gray-700 p-2 rounded-md font-light text-xs flex items-center justify-center">
               {`${item?.deliveryTime}`} min
             </p>
           </div>

@@ -32,7 +32,7 @@ const CustomDropdownComponent = ({
       <div className="flex justify-between space-x-2 dark:border-gray-600">
         {extraFooterButton?.title && (
           <TextIconClickable
-            className="w-full h-fit rounded  text-black dark:bg-gray-700 "
+            className="w-full h-fit rounded text-black dark:bg-gray-700 "
             icon={faAdd}
             iconStyles={{ color: "black" }}
             title={extraFooterButton.title}
@@ -62,8 +62,8 @@ const CustomDropdownComponent = ({
         placeholder={placeholder}
         itemTemplate={itemTemplate}
         className="md:w-20rem m-0 h-10 w-full border border-gray-300 dark:border-gray-600 
-             bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100
-             rounded focus:shadow-none focus:outline-none text-sm"
+ bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100
+ rounded focus:shadow-none focus:outline-none text-sm"
         panelClassName="border-2 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100"
         filter={filter}
         checkmark
