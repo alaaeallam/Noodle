@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "BTB-Store",
+    "name": "B Burgers Store",
     "slug": "enatega-multivendor-restaurant",
     "description": "BTB store app for managing orders.",
     "version": "1.0.58",
     "orientation": "portrait",
-    "icon": "./lib/assets/images/icon.png",
+    "icon": "./assets/brand/app-icon.png",
     "assetBundlePatterns": [
       "**/*"
     ],
     "scheme": "myapp",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "runtimeVersion": "1.0.58",
     "updates": {
@@ -20,9 +20,9 @@
       }
     },
     "splash": {
-      "image": "./lib/assets/images/black.png",
-      "resizeMode": "cover",
-      "backgroundColor": "#000000"
+      "image": "./assets/brand/splash-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F9F5E8"
     },
     "plugins": [
       "expo-router",
@@ -40,7 +40,16 @@
           "photosPermission": "The app accesses your photos for license, vehicle plate and profile image. Please allow these to continue using the app."
         }
       ],
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/brand/splash-logo.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#F9F5E8"
+        }
+      ]
     ],
     "platforms": [
       "ios",
@@ -56,7 +65,8 @@
         ],
         "ITSAppUsesNonExemptEncryption": false,
         "UIRequiresFullScreen": true
-      }
+      },
+      "userInterfaceStyle": "light"
     },
     "android": {
       "versionCode": 58,
@@ -68,9 +78,10 @@
       ],
       "package": "multivendor.enatega.restaurant",
       "adaptiveIcon": {
-        "foregroundImage": "./lib/assets/images/appIcon.png",
-        "backgroundColor": "#FA4D09"
-      }
+        "foregroundImage": "./assets/brand/adaptive-icon.png",
+        "backgroundColor": "#006B64"
+      },
+      "userInterfaceStyle": "light"
     },
     "experiments": {
       "typedRoutes": true
@@ -81,6 +92,10 @@
         "projectId": "2613dfbe-6b10-4178-9a93-e60d8abf7ca5"
       }
     },
-    "owner": "alaaeallam"
+    "owner": "alaaeallam",
+    "androidStatusBar": {
+      "backgroundColor": "#F9F5E8",
+      "barStyle": "dark-content"
+    }
   }
 }

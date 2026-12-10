@@ -9,6 +9,8 @@ import { MutationTuple, useMutation } from "@apollo/client";
 import { useTranslation } from "react-i18next";
 import { Image, Text, View } from "react-native";
 import { showMessage } from "react-native-flash-message";
+import { font } from "@/lib/utils/constants/typography";
+import { BrandLogo } from "@/lib/ui/useable-components/brand";
 
 const CustomDrawerHeader = () => {
   // Hooks
@@ -53,8 +55,8 @@ const CustomDrawerHeader = () => {
     >
       <View className="flex-row items-start justify-between">
         <View
-          className="w-[60px] h-[60px] items-center justify-center overflow-hidden"
-          style={{ backgroundColor: appTheme.black }}
+          className="w-[60px] h-[60px] items-center justify-center overflow-hidden rounded-md"
+          style={{ backgroundColor: appTheme.deepTurquoise }}
         >
           {dataProfile?.logo ? (
             <Image
@@ -64,16 +66,7 @@ const CustomDrawerHeader = () => {
               resizeMode="cover"
             />
           ) : (
-            <Text
-              style={{
-                color: appTheme.white,
-                fontFamily: "Anton",
-                fontSize: 20,
-                letterSpacing: 0.4,
-              }}
-            >
-              BTB
-            </Text>
+            <BrandLogo variant="light" symbol size={40} />
           )}
         </View>
 
@@ -81,10 +74,8 @@ const CustomDrawerHeader = () => {
           <Text
             style={{
               color: appTheme.white,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 11,
-              letterSpacing: 1.5,
-              textTransform: "uppercase",
             }}
           >
             {t("Availability")}
@@ -101,10 +92,8 @@ const CustomDrawerHeader = () => {
           <Text
             style={{
               color: appTheme.white,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 11,
-              letterSpacing: 1,
-              textTransform: "uppercase",
             }}
           >
             {dataProfile?.isAvailable ? t("available") : t("notAvailable")}
@@ -116,9 +105,8 @@ const CustomDrawerHeader = () => {
         <Text
           style={{
             color: appTheme.black,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 26,
-            textTransform: "uppercase",
             lineHeight: 28,
           }}
           numberOfLines={2}
@@ -129,9 +117,8 @@ const CustomDrawerHeader = () => {
         <Text
           style={{
             color: appTheme.black,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 12,
-            letterSpacing: 1,
             opacity: 0.85,
           }}
         >

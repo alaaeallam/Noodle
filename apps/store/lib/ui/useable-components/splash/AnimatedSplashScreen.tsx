@@ -1,6 +1,6 @@
 import "expo-dev-client";
 import * as SplashScreen from "expo-splash-screen";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, {
   Easing,
@@ -8,36 +8,28 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
-import SplashVideo from "./SplashVideo";
+import { BrandLogo } from "@/lib/ui/useable-components/brand";
+import { palette } from "@/lib/utils/constants/tokens";
 
-// The app underneath is always rendered - the video is purely a fade-out
-// overlay on top, so a stuck/broken video (expo-av is deprecated and
-// unreliable on some devices) can never strand the user on a black screen.
-export default function AnimatedSplashScreen({ children }) {
-  const opacityAnimation = useSharedValue(1);
+// Continues the native splash (B Burgers logo on Desert Cream) and fades it
+// out over the app. The app underneath always renders, so nothing here can
+// strand the user. Replaces the old template splash video.
+export default function AnimatedSplashScreen({ children }: { children: React.ReactNode }) {
+  const opacity = useSharedValue(1);
   const [showOverlay, setShowOverlay] = useState(true);
 
   const dismissOverlay = useCallback(() => {
-    SplashScreen.hideAsync().catch(() => {});
-    opacityAnimation.value = withTiming(0, {
-      duration: 300,
-      easing: Easing.out(Easing.exp),
-    });
+    opacity.value = withTiming(0, { duration: 300, easing: Easing.out(Easing.exp) });
     setTimeout(() => setShowOverlay(false), 350);
-  }, [opacityAnimation]);
+  }, [opacity]);
 
   useEffect(() => {
-    const timer = setTimeout(dismissOverlay, 4000);
+    SplashScreen.hideAsync().catch(() => {});
+    const timer = setTimeout(dismissOverlay, 600);
     return () => clearTimeout(timer);
   }, [dismissOverlay]);
 
-  const videoElement = useMemo(() => {
-    return <SplashVideo onLoaded={dismissOverlay} onFinish={dismissOverlay} />;
-  }, [dismissOverlay]);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    opacity: opacityAnimation.value,
-  }));
+  const animatedStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
 
   return (
     <View style={{ flex: 1 }}>
@@ -45,15 +37,19 @@ export default function AnimatedSplashScreen({ children }) {
       {showOverlay && (
         <Animated.View
           pointerEvents="none"
-          style={[
-            StyleSheet.absoluteFill,
-            animatedStyle,
-            { backgroundColor: "black" },
-          ]}
+          style={[StyleSheet.absoluteFill, styles.overlay, animatedStyle]}
         >
-          {videoElement}
+          <BrandLogo variant="primary" size={180} />
         </Animated.View>
       )}
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  overlay: {
+    backgroundColor: palette.desertCream,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+});

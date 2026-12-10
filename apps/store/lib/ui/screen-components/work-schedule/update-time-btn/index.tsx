@@ -35,11 +35,11 @@ function UpdateTimeBtn({
           time,
         )
       }
-      className="p-2 border-b "
+      className="p-2 border-b"
       style={{ borderColor: appTheme.borderLineColor }}
     >
       <Text
-        className="font-[Inter] text-center text-lg"
+        className="font-body text-center text-lg"
         style={{ color: appTheme.fontMainColor }}
       >
         {time}

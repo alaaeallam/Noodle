@@ -19,6 +19,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 // React Native Calendars
 import { Calendar, DateData } from "react-native-calendars";
 import { MarkedDates } from "react-native-calendars/src/types";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function EarningDetailsDateFilter({
   dateFilter,
@@ -113,10 +114,8 @@ export default function EarningDetailsDateFilter({
             <Text
               style={{
                 color: appTheme.fontMainColor,
-                fontFamily: "Archivo800",
+                fontFamily: font("button"),
                 fontSize: 13,
-                letterSpacing: 0.4,
-                textTransform: "uppercase",
               }}
             >
               {t("Date Filter")}
@@ -142,10 +141,8 @@ export default function EarningDetailsDateFilter({
               <Text
                 style={{
                   color: Colors.light.primary,
-                  fontFamily: "Archivo800",
+                  fontFamily: font("button"),
                   fontSize: 13,
-                  letterSpacing: 0.4,
-                  textTransform: "uppercase",
                 }}
               >
                 {t("Clear Filters")}

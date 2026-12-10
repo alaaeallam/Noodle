@@ -8,6 +8,7 @@ import { Dispatch, SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
 import { TouchableOpacity } from "react-native";
 import { Switch } from "react-native-switch";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function WorkScheduleStack({
   item,
@@ -47,7 +48,7 @@ export default function WorkScheduleStack({
       className="p-4 my-2"
       style={{
         backgroundColor: appTheme.white,
-        borderWidth: 2,
+        borderWidth: 1, borderRadius: 10,
         borderColor: appTheme.horizontalLine,
       }}
     >
@@ -56,9 +57,8 @@ export default function WorkScheduleStack({
         <Text
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 17,
-            textTransform: "uppercase",
           }}
         >
           {t(item.day)}
@@ -107,7 +107,7 @@ export default function WorkScheduleStack({
                   }
                   className="w-[40%] p-2"
                   style={{
-                    borderWidth: 2,
+                    borderWidth: 1, borderRadius: 10,
                     borderColor: isStartTapped
                       ? appTheme.primary
                       : appTheme.horizontalLine,
@@ -116,7 +116,7 @@ export default function WorkScheduleStack({
                 >
                   <Text
                     className="text-center"
-                    style={{ color: appTheme.fontMainColor, fontFamily: "Archivo800" }}
+                    style={{ color: appTheme.fontMainColor, fontFamily: font("button") }}
                   >
                     {slot.startTime.join(":")}
                   </Text>
@@ -135,7 +135,7 @@ export default function WorkScheduleStack({
                   }
                   className="w-[40%] p-2"
                   style={{
-                    borderWidth: 2,
+                    borderWidth: 1, borderRadius: 10,
                     borderColor: isEndTapped
                       ? appTheme.primary
                       : appTheme.horizontalLine,
@@ -144,7 +144,7 @@ export default function WorkScheduleStack({
                 >
                   <Text
                     className="text-center"
-                    style={{ color: appTheme.fontMainColor, fontFamily: "Archivo800" }}
+                    style={{ color: appTheme.fontMainColor, fontFamily: font("button") }}
                   >
                     {slot.endTime.join(":")}
                   </Text>
@@ -155,7 +155,7 @@ export default function WorkScheduleStack({
                   <TouchableOpacity
                     onPress={() => removeSlot(index, slotIndex)}
                     className="w-8 h-8 justify-center items-center"
-                    style={{ borderWidth: 2, borderColor: appTheme.primary }}
+                    style={{ borderWidth: 1, borderRadius: 10, borderColor: appTheme.primary }}
                   >
                     <Text style={{ color: appTheme.primary, fontWeight: "800" }}>
                       −
@@ -167,7 +167,7 @@ export default function WorkScheduleStack({
                 {slotIndex === 0 && (
                   <TouchableOpacity
                     onPress={() => addSlot(index)}
-                    className="w-8 h-8 justify-center items-center"
+                    className="w-10 h-10 justify-center items-center rounded-md"
                     style={{
                       backgroundColor: appTheme.primary,
                     }}

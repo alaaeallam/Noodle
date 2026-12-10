@@ -10,6 +10,7 @@ import { Tabs, usePathname } from "expo-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 const RootLayout = () => {
   const [tabKey, setTabKey] = useState(0);
@@ -26,26 +27,26 @@ const RootLayout = () => {
       key={tabKey}
       screenOptions={{
         tabBarActiveTintColor: appTheme.primary,
-        tabBarInactiveTintColor: "#7A7A7A",
+        tabBarInactiveTintColor: appTheme.mutedText,
         tabBarLabelStyle: {
-          fontFamily: "Archivo800",
-          fontSize: 11,
-          letterSpacing: 0.6,
-          textTransform: "uppercase",
+          fontFamily: font("label"),
+          fontSize: 12,
         },
         headerShown: false,
         tabBarButton: HapticTab,
         tabBarStyle: Platform.select({
           ios: {
             backgroundColor: appTheme.tabNaviatorBackground,
-            borderTopWidth: 0,
+            borderTopWidth: 1,
+            borderTopColor: appTheme.border,
             paddingTop: 8,
             zIndex: 0,
           },
           android: {
             backgroundColor: appTheme.tabNaviatorBackground,
             display: pathName.startsWith("/wallet/success") ? "none" : "flex",
-            borderTopWidth: 0,
+            borderTopWidth: 1,
+            borderTopColor: appTheme.border,
             paddingTop: 8,
             elevation: 0,
           },

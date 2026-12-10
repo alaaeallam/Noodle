@@ -32,10 +32,10 @@ const ItemDetails = ({ orderData: order }: ItemDetailsProps) => {
   return (
     <View className="pb-4">
       <View className="flex-1 flex-row justify-between items-center">
-        <Text className="font-[Inter] text-[11px] text-base font-[500] text-gray-600">
+        <Text className="font-body text-[11px] text-base font-[500] text-gray-600">
           {t("ITEMS AND QUANTITY")}
         </Text>
-        <Text className="font-[Inter] text-[11px] text-base font-[500] text-gray-600">
+        <Text className="font-body text-[11px] text-base font-[500] text-gray-600">
           {t("PRICE")}
         </Text>
       </View>
@@ -56,7 +56,7 @@ const ItemDetails = ({ orderData: order }: ItemDetailsProps) => {
               <View className="flex-1">
                 <View>
                   <Text
-                    className="font-[Inter] text-[14px] font-semibold text-left"
+                    className="font-body text-[14px] font-semibold text-left"
                     style={{ color: appTheme.fontMainColor }}
                   >
                     {item?.title ?? "-"}
@@ -64,7 +64,7 @@ const ItemDetails = ({ orderData: order }: ItemDetailsProps) => {
                 </View>
                 <View>
                   <Text
-                    className="font-[Inter] text-[12px] font-semibold text-left"
+                    className="font-body text-[12px] font-semibold text-left"
                     style={{ color: appTheme.fontSecondColor }}
                   >
                     {item?.description ?? "-"}
@@ -72,7 +72,7 @@ const ItemDetails = ({ orderData: order }: ItemDetailsProps) => {
                 </View>
                 <View>
                   <Text
-                    className="font-[Inter] text-[12px] font-semibold text-left"
+                    className="font-body text-[12px] font-semibold text-left"
                     style={{ color: appTheme.fontMainColor }}
                   >
                     x{item?.quantity ?? "0"}
@@ -82,7 +82,7 @@ const ItemDetails = ({ orderData: order }: ItemDetailsProps) => {
 
               <View>
                 <Text
-                  className="font-[Inter] text-[14px] font-semibold text-left"
+                  className="font-body text-[14px] font-semibold text-left"
                   style={{ color: appTheme.fontMainColor }}
                 >
                   {configuration?.currencySymbol}{' '}
@@ -103,14 +103,14 @@ const ItemDetails = ({ orderData: order }: ItemDetailsProps) => {
       {/* Order Amount */}
       <View className="flex-1 flex-row justify-between mb-4">
         <Text
-          className="font-[Inter] text-[16px] text-base font-[500]"
+          className="font-body text-[16px] text-base font-[500]"
           style={{ color: appTheme.fontSecondColor }}
         >
           {t("Total")}
         </Text>
         <View className="flex-row gap-x-1">
           <Text
-            className="font-[Inter] font-semibold text-left"
+            className="font-body font-semibold text-left"
             style={{ color: appTheme.fontMainColor }}
           >
             {configuration?.currencySymbol}{' '}

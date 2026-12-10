@@ -3,6 +3,7 @@ import { Entypo } from "@expo/vector-icons";
 import { ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, TouchableOpacity, View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 export default function HelpAccordian({
   heading,
   children,
@@ -21,7 +22,7 @@ export default function HelpAccordian({
       className="flex w-full items-center justify-between"
       style={{
         backgroundColor: appTheme.white,
-        borderWidth: 2,
+        borderWidth: 1, borderRadius: 10,
         borderColor: appTheme.horizontalLine,
         marginBottom: isLast ? 30 : 0,
       }}
@@ -35,7 +36,7 @@ export default function HelpAccordian({
           className="w-80"
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 15,
           }}
         >

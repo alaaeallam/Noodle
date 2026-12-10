@@ -20,6 +20,7 @@ import {
   View,
 } from "react-native";
 import { showMessage } from "react-native-flash-message";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function BankManagementMain() {
   // Hooks
@@ -179,20 +180,18 @@ export default function BankManagementMain() {
           contentContainerClassName={`flex flex-col justify-between items-center w-full ${keyboardVisible ? "h-[100%]" : "h-[85%]"} my-6 px-4`}
         > */}
         <KeyboardAvoidingView
-          className={`${keyboardVisible ? "h-[100%] " : "h-[85%"}`}
+          className={`${keyboardVisible ?"h-[100%] " : "h-[85%"}`}
         >
           <FlatList
             data={[
               <View
-                className={`flex flex-col w-full items-start justify-start  gap-2`}
+                className={`flex flex-col w-full items-start justify-start gap-2`}
               >
                 <Text
                   style={{
                     color: appTheme.fontMainColor,
-                    fontFamily: "Archivo800",
+                    fontFamily: font("button"),
                     fontSize: 12,
-                    letterSpacing: 1.2,
-                    textTransform: "uppercase",
                   }}
                 >
                   {t("Bank Name")}
@@ -201,7 +200,7 @@ export default function BankManagementMain() {
                   className="min-w-[100%] p-3 my-2"
                   style={{
                     color: appTheme.fontMainColor,
-                    borderWidth: 2,
+                    borderWidth: 1, borderRadius: 10,
                     borderColor:
                       isError.field === "bankName"
                         ? appTheme.primary
@@ -209,7 +208,7 @@ export default function BankManagementMain() {
                   }}
                   value={formData.bankName}
                   placeholder={t("Swiss Bank") ?? ""}
-                  placeholderTextColor="#A6A6A6"
+                  placeholderTextColor="#A39C8F"
                   onChangeText={(val) => {
                     setIsError({ field: "", message: "" });
                     handleChange("bankName", val);
@@ -220,10 +219,8 @@ export default function BankManagementMain() {
                 <Text
                   style={{
                     color: appTheme.fontMainColor,
-                    fontFamily: "Archivo800",
+                    fontFamily: font("button"),
                     fontSize: 12,
-                    letterSpacing: 1.2,
-                    textTransform: "uppercase",
                   }}
                 >
                   {t("Account Name")}
@@ -232,7 +229,7 @@ export default function BankManagementMain() {
                   className="min-w-[100%] p-3 my-2"
                   style={{
                     color: appTheme.fontMainColor,
-                    borderWidth: 2,
+                    borderWidth: 1, borderRadius: 10,
                     borderColor:
                       isError.field === "accountName"
                         ? appTheme.primary
@@ -240,7 +237,7 @@ export default function BankManagementMain() {
                   }}
                   value={formData.accountName}
                   placeholder={t("Account_Name_Placeholder") ?? ""}
-                  placeholderTextColor="#A6A6A6"
+                  placeholderTextColor="#A39C8F"
                   onChangeText={(val) => {
                     setIsError({ field: "", message: "" });
                     handleChange("accountName", val);
@@ -251,10 +248,8 @@ export default function BankManagementMain() {
                 <Text
                   style={{
                     color: appTheme.fontMainColor,
-                    fontFamily: "Archivo800",
+                    fontFamily: font("button"),
                     fontSize: 12,
-                    letterSpacing: 1.2,
-                    textTransform: "uppercase",
                   }}
                 >
                   {t("IBAN_SWIFT_BSB")}
@@ -263,7 +258,7 @@ export default function BankManagementMain() {
                   className="min-w-[100%] p-3 my-2"
                   style={{
                     color: appTheme.fontMainColor,
-                    borderWidth: 2,
+                    borderWidth: 1, borderRadius: 10,
                     borderColor:
                       isError.field === "accountCode"
                         ? appTheme.primary
@@ -271,7 +266,7 @@ export default function BankManagementMain() {
                   }}
                   value={formData.accountCode}
                   placeholder={t("IBAN_Placeholder") ?? ""}
-                  placeholderTextColor="#A6A6A6"
+                  placeholderTextColor="#A39C8F"
                   onChangeText={(val) => {
                     setIsError({ field: "", message: "" });
                     handleChange("accountCode", val);
@@ -282,10 +277,8 @@ export default function BankManagementMain() {
                 <Text
                   style={{
                     color: appTheme.fontMainColor,
-                    fontFamily: "Archivo800",
+                    fontFamily: font("button"),
                     fontSize: 12,
-                    letterSpacing: 1.2,
-                    textTransform: "uppercase",
                   }}
                 >
                   {t("Account Number")}
@@ -294,7 +287,7 @@ export default function BankManagementMain() {
                   className="min-w-[100%] p-3 my-2"
                   style={{
                     color: appTheme.fontMainColor,
-                    borderWidth: 2,
+                    borderWidth: 1, borderRadius: 10,
                     borderColor:
                       isError.field === "accountNumber"
                         ? appTheme.primary
@@ -304,7 +297,7 @@ export default function BankManagementMain() {
                   placeholder="7838246824682346"
                   keyboardType="number-pad"
                   textContentType="password"
-                  placeholderTextColor="#A6A6A6"
+                  placeholderTextColor="#A39C8F"
                   onChangeText={(val) => {
                     setIsError({ field: "", message: "" });
                     handleChange("accountNumber", val);

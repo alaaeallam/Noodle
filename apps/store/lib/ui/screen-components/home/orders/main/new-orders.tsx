@@ -34,6 +34,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import SpinnerComponent from "@/lib/ui/useable-components/spinner";
+import { font } from "@/lib/utils/constants/typography";
 
 const { height } = Dimensions.get("window");
 
@@ -134,16 +135,14 @@ function HomeNewOrdersMain(props: IOrderTabsComponentProps) {
 
           <TouchableOpacity
             onPress={() => router.push("/pos")}
-            className="flex-row items-center justify-center px-6 py-2.5 mt-3"
+            className="flex-row items-center justify-center px-6 min-h-[48px] mt-3 rounded-md"
             style={{ backgroundColor: appTheme.primary }}
           >
             <Text
               style={{
                 color: appTheme.white,
-                fontFamily: "Anton",
+                fontFamily: font("title"),
                 fontSize: 14,
-                letterSpacing: 0.4,
-                textTransform: "uppercase",
               }}
             >
               {t("New Order")}
@@ -194,7 +193,7 @@ function HomeNewOrdersMain(props: IOrderTabsComponentProps) {
                       color={appTheme.fontMainColor}
                     />
                     {orders?.length === 0 ? (
-                      <Text className="font-[Inter] text-[18px] text-base font-[500] text-gray-600">
+                      <Text className="font-body text-[18px] text-base font-[500] text-gray-600">
                         {t(NO_ORDER_PROMPT[route.key])}
                       </Text>
                     ) : (
@@ -220,7 +219,7 @@ function HomeNewOrdersMain(props: IOrderTabsComponentProps) {
               />
 
               {orders?.length === 0 ? (
-                <Text className="font-[Inter] text-[18px] text-base font-[500] text-gray-600">
+                <Text className="font-body text-[18px] text-base font-[500] text-gray-600">
                   {t(NO_ORDER_PROMPT[route.key])}
                 </Text>
               ) : (

@@ -27,7 +27,7 @@ export default function CustomRadioButton({
         }}
       >
         <View
-          className={` rounded-full w-4 h-4`}
+          className={`rounded-full w-4 h-4`}
           style={{
             backgroundColor: isSelected ? appTheme.primary : appTheme.white,
           }}

@@ -1,5 +1,6 @@
 import { useApptheme } from "@/lib/context/theme.context";
 import { Text, TouchableOpacity, View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 interface IQuantityStepperProps {
   value: number;
@@ -19,7 +20,7 @@ export default function QuantityStepper({
   return (
     <View
       className="flex-row items-center"
-      style={{ borderWidth: 2, borderColor: appTheme.black }}
+      style={{ borderWidth: 1, borderRadius: 10, borderColor: appTheme.black }}
     >
       <TouchableOpacity
         onPress={onDecrement}
@@ -39,14 +40,14 @@ export default function QuantityStepper({
       </TouchableOpacity>
       <Text
         className="min-w-[36px] text-center"
-        style={{ color: appTheme.fontMainColor, fontFamily: "Anton", fontSize: 18 }}
+        style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 18 }}
       >
         {value}
       </Text>
       <TouchableOpacity
         onPress={onIncrement}
-        className="w-10 h-10 items-center justify-center"
-        style={{ backgroundColor: appTheme.black }}
+        className="w-10 h-10 items-center justify-center rounded-md"
+        style={{ backgroundColor: appTheme.primary }}
       >
         <Text style={{ color: appTheme.white, fontSize: 20, fontWeight: "800" }}>
           +

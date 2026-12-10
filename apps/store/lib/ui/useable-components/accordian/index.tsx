@@ -30,7 +30,7 @@ export default function AccordionItem({
         onPress={toggleItem}
       >
         <Text
-          className="font-[Inter] text-[14px] font-semibold text-left"
+          className="font-body text-[14px] font-semibold text-left"
           style={{ color: appTheme.fontSecondColor }}
         >
           {title}

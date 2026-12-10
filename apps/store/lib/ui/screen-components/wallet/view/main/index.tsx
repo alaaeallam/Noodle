@@ -44,6 +44,7 @@ import { WalletScreenMainLoading } from "@/lib/ui/skeletons";
 import { useTranslation } from "react-i18next";
 import { showMessage } from "react-native-flash-message";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function WalletMain() {
   // Hooks
@@ -221,7 +222,7 @@ export default function WalletMain() {
   else
     return (
       <View
-        className="flex flex-col justify-between items-center -top-8  w-full h-[110%] "
+        className="flex flex-col justify-between items-center -top-8 w-full h-[110%]"
         // style={{ backgroundColor: appTheme.themeBackground }}
       >
         {storeProfileData?.restaurant ? (
@@ -232,16 +233,14 @@ export default function WalletMain() {
             <Text
               className="mt-12"
               style={{
-                color: "#6B6B6B",
-                fontFamily: "Archivo800",
+                color: "#6B655C",
+                fontFamily: font("button"),
                 fontSize: 12,
-                letterSpacing: 1.4,
-                textTransform: "uppercase",
               }}
             >
               {t("Current Balance")}
             </Text>
-            <Text style={{ color: appTheme.fontMainColor, fontFamily: "Anton", fontSize: 36 }}>
+            <Text style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 36 }}>
               {currency}{' '}
               {String(
                 storeProfileData?.restaurant?.currentWalletAmount?.toFixed(2) ??
@@ -266,10 +265,8 @@ export default function WalletMain() {
               style={{
                 backgroundColor: appTheme.themeBackground,
                 color: appTheme.fontMainColor,
-                fontFamily: "Archivo800",
+                fontFamily: font("button"),
                 fontSize: 12,
-                letterSpacing: 1.2,
-                textTransform: "uppercase",
               }}
             >
               {t("Pending Request")}
@@ -305,10 +302,8 @@ export default function WalletMain() {
                   style={{
                     color: appTheme.fontMainColor,
                     backgroundColor: appTheme.themeBackground,
-                    fontFamily: "Archivo800",
+                    fontFamily: font("button"),
                     fontSize: 12,
-                    letterSpacing: 1.2,
-                    textTransform: "uppercase",
                   }}
                 >
                   {t("Recent Transactions")}

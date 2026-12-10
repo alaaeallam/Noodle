@@ -22,6 +22,7 @@ import {
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native-gesture-handler";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function CustomDrawerContent(
   props: DrawerContentComponentProps,
@@ -85,7 +86,7 @@ export default function CustomDrawerContent(
                   <Text
                     style={{
                       color: appTheme.fontMainColor,
-                      fontFamily: "Archivo800",
+                      fontFamily: font("button"),
                       fontSize: 15,
                     }}
                   >
@@ -129,7 +130,7 @@ export default function CustomDrawerContent(
                   <Text
                     style={{
                       color: isFocused ? appTheme.primary : appTheme.fontMainColor,
-                      fontFamily: "Archivo800",
+                      fontFamily: font("button"),
                       fontSize: 15,
                     }}
                   >
@@ -166,7 +167,7 @@ export default function CustomDrawerContent(
             <Text
               style={{
                 color: appTheme.fontMainColor,
-                fontFamily: "Archivo800",
+                fontFamily: font("button"),
                 fontSize: 15,
               }}
             >
