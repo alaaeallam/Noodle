@@ -15,9 +15,9 @@ Scope agreed: **all apps**, starting with `apps/app`; then store, rider, web, ad
 | 0 | Brand assets → `assets/brand/` | ✅ done |
 | 1 | Tokens, theme remap, Montserrat/Cairo, TextDefault | ✅ done (bundle verified) |
 | 2 | Shared components (BrandLogo, Button, inputs, header, tabs, states) | ✅ done (bundle verified) |
-| 3 | Screen-by-screen sweep (hardcoded hex/radius/fonts, EGP formatter) | ✅ code done (bundle verified); visual check on device pending |
+| 3 | Screen-by-screen sweep (hardcoded hex/radius/fonts, EGP formatter) | ✅ done |
 | 4 | Native config: icon, splash, adaptive icon, notification icon, `userInterfaceStyle: light` | ✅ config done (verified with `expo config`); takes effect on next store build |
-| 5 | Verify on device (EN + AR), contrast | ⏳ |
+| 5 | Verify on device (EN + AR), contrast | ✅ user confirmed working on iPhone (2026-12-10, local `.alaadev` build) |
 
 ## Decisions
 - **Single light theme.** `App.js` always uses `Pink`; `themeColors.Dark` is the same
