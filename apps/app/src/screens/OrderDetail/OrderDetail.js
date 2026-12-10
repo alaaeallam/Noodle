@@ -99,12 +99,18 @@ function OrderDetail(props) {
 
   useEffect(() => {
     props?.navigation.setOptions({
-      headerRight: () => HelpButton({ iconBackground: currentTheme.main, navigation, t }),
+      headerRight: () =>
+        HelpButton({
+          iconBackground: currentTheme.main,
+          navigation,
+          t,
+          orderNo: order?.orderId
+        }),
       headerTitle: `${order ? order?.deliveryAddress?.deliveryAddress?.substr(0, 15) : ''}...`,
       headerTitleStyle: { color: currentTheme.newFontcolor },
       headerStyle: { backgroundColor: currentTheme.newheaderBG }
     })
-  }, [orders])
+  }, [orders, order?.orderId])
 
   const [remainingTimeState, setRemainingTimeState] = useState(0)
   

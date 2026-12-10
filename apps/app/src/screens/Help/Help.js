@@ -63,35 +63,49 @@ const Help = (props) => {
   const themeContext = useContext(ThemeContext)
   const currentTheme = { isRTL: i18n.dir() === 'rtl', ...theme[themeContext.ThemeValue] }
   const [isModalVisible, setisModalVisible] = useState(false)
+  const orderNo = props?.route?.params?.orderNo || null
+  const isAr = (i18n.language || '').startsWith('ar')
 
   const handleNavigation = () => {
     setisModalVisible(false)
     Linking.openURL('https://play.google.com/store/apps/details?id=com.whatsapp')
   }
 
-  const openWhatsAppChat = async () => {
-    const phoneNumber = '+14232600408'
+  const openLiveSupportChat = () => {
+    props?.navigation.navigate('SupportChat', orderNo ? { orderNo } : undefined)
+  }
+
+  const openWhatsAppChat = async() => {
+    const phoneNumber = '+201550095956'
+    const digits = phoneNumber.replace('+', '')
+    const prefill = orderNo
+      ? isAr
+        ? `مرحباً، محتاج مساعدة في طلبي رقم ${orderNo}`
+        : `Hi, I need help with order ${orderNo}`
+      : ''
+    const queryText = prefill ? `&text=${encodeURIComponent(prefill)}` : ''
+    const waWebUrl = `https://wa.me/${digits}${prefill ? `?text=${encodeURIComponent(prefill)}` : ''}`
 
     if (Platform.OS === 'android') {
-      const androidUrl = `whatsapp://send?phone=${phoneNumber}`
+      const androidUrl = `whatsapp://send?phone=${digits}${queryText}`
 
       try {
-        const supported = Linking.canOpenURL(androidUrl)
+        const supported = await Linking.canOpenURL(androidUrl)
         if (supported) {
           await Linking.openURL(androidUrl)
+        } else {
+          await Linking.openURL(waWebUrl)
         }
       } catch (error) {
         setisModalVisible(true)
         console.error('Error opening URL', error)
       }
     } else if (Platform.OS === 'ios') {
-      const iosUrl = `https://wa.me/${phoneNumber.replace('+', '')}`
-
       try {
-        const supported = await Linking.canOpenURL(iosUrl)
+        const supported = await Linking.canOpenURL(waWebUrl)
 
         if (supported) {
-          await Linking.openURL(iosUrl)
+          await Linking.openURL(waWebUrl)
         } else {
           console.log('WhatsApp is not installed on the device')
           setisModalVisible(true)
@@ -176,17 +190,23 @@ const Help = (props) => {
           )}
         />
 
-        <View>
-          <View style={styles(currentTheme).containerButton}>
-            <TouchableOpacity activeOpacity={0.5} style={styles(currentTheme).addButton} onPress={openWhatsAppChat}>
-              <View style={styles(currentTheme).contentContainer}>
-                <FontAwesome name='whatsapp' size={24} color={currentTheme.black} />
-                <TextDefault textColor={currentTheme.black} bold H5 style={styles(currentTheme).whatsAppText}>
-                  {t('whatsAppText')}
-                </TextDefault>
-              </View>
-            </TouchableOpacity>
-          </View>
+        <View style={styles(currentTheme).containerButton}>
+          <TouchableOpacity activeOpacity={0.7} style={styles(currentTheme).liveChatButton} onPress={openLiveSupportChat}>
+            <View style={styles(currentTheme).contentContainer}>
+              <MaterialIcons name='chat' size={22} color='#FFFFFF' />
+              <TextDefault textColor='#FFFFFF' bold H5 style={styles(currentTheme).whatsAppText}>
+                {isAr ? 'تحدث مع خدمة العملاء مباشرة' : 'Chat with Live Support'}
+              </TextDefault>
+            </View>
+          </TouchableOpacity>
+          <TouchableOpacity activeOpacity={0.5} style={styles(currentTheme).addButton} onPress={openWhatsAppChat}>
+            <View style={styles(currentTheme).contentContainer}>
+              <FontAwesome name='whatsapp' size={24} color={currentTheme.black} />
+              <TextDefault textColor={currentTheme.black} bold H5 style={styles(currentTheme).whatsAppText}>
+                {t('whatsAppText')}
+              </TextDefault>
+            </View>
+          </TouchableOpacity>
         </View>
 
         <WhatsAppNotInstalledModal theme={currentTheme} modalVisible={isModalVisible} setModalVisible={() => setisModalVisible(!isModalVisible)} handleNavigation={handleNavigation} />

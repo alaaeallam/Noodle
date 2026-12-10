@@ -310,7 +310,12 @@ function HelpButton(props) {
         borderRadius: scale(10),
         margin: scale(5)
       }}
-      onPress={() => props?.navigation.navigate('Help')}
+      onPress={() =>
+        props?.navigation.navigate(
+          'Help',
+          props?.orderNo ? { orderNo: props.orderNo } : undefined
+        )
+      }
     >
       <TextDefault style={styles().rightButtonContainer} center small bold>
         {t('help')}

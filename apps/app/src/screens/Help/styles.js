@@ -48,8 +48,18 @@ const styles = (props = null) =>
     containerButton: {
       backgroundColor: props !== null ? props?.themeBackground : 'transparent',
       width: '90%',
-      height: scale(40),
       bottom: verticalScale(0),
+      justifyContent: 'center',
+      alignItems: 'center',
+      alignSelf: 'center',
+      gap: scale(10),
+      paddingBottom: scale(6)
+    },
+    liveChatButton: {
+      backgroundColor: '#FF1D02',
+      width: '100%',
+      height: scale(44),
+      borderRadius: 50,
       justifyContent: 'center',
       alignItems: 'center',
       alignSelf: 'center'
@@ -57,7 +67,7 @@ const styles = (props = null) =>
     addButton: {
       backgroundColor: props !== null ? props?.newheaderColor : 'transparent',
       width: '100%',
-      height: scale(40),
+      height: scale(44),
       borderRadius: 50,
       justifyContent: 'center',
       alignItems: 'center',
