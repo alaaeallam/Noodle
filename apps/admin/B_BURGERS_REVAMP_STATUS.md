@@ -19,7 +19,7 @@ Branch `rebrand/admin` — pushing `apps/admin/**` to `main` triggers `deploy-ad
 ## Verified
 - Clean `npm ci && npm run build` passes (MISSING_MESSAGE warnings are pre-existing).
 - Login page rendered: cream background, B logo, turquoise button.
-- **Dashboard screens not checked by me (need a login) — user to review.**
+- Dashboard screens not checked by me (need a login); user previewed and approved (2026-12-10), merged to main.
 
 ## Left as is
 - Support search placeholder `BTB-104` is a sample order-ID format, not branding.
