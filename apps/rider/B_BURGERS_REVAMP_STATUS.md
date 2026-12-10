@@ -21,7 +21,7 @@ Branch `rebrand/rider` — pushing to `main` triggers `ota-rider.yml` (productio
 ## Verified
 - `tsc --noEmit -p . --module esnext` (the tsconfig needs the override to run at all):
   49 errors vs 52 on main, none new. `expo export --platform ios` bundles.
-- **Not yet on device.**
+- Verified on iPhone by the user (2026-12-10), incl. new app icon; merged to main.
 
 ## Not done
 - RTL layout (none in the app, same as store).
