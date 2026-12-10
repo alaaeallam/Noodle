@@ -21,6 +21,7 @@ Branch `rebrand/web` — pushing `apps/web/**` to `main` triggers `deploy-web.ym
 ## Verified
 - Clean `npm ci && npm run build` (same as CI) passes.
 - Home, About rendered in headless Chrome; Arabic returns `dir="rtl"`.
+- Previewed locally by the user (2026-12-10); merged to main (live deploy).
 
 ## Not done / outside code
 - Chatwoot chat bubble colour is set in Chatwoot (Inbox → Settings → Widget colour);
