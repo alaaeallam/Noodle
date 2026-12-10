@@ -12,6 +12,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // I18n
 import { changeLanguage } from "i18next";
+import { syncLayoutDirection } from "@/lib/utils/rtl";
 
 // Hooks
 import { useApptheme } from "@/lib/context/theme.context";
@@ -41,8 +42,10 @@ export default function LanguageMain() {
     try {
       setIsChangingLang(true);
       await AsyncStorage.setItem("lang", isSelected);
-      changeLanguage(isSelected);
+      await changeLanguage(isSelected);
       setIsChangingLang(false);
+      // Switching to/from Arabic flips the layout direction (app restarts).
+      await syncLayoutDirection(isSelected, { force: true });
     } catch (e) {
       console.error(e);
     }

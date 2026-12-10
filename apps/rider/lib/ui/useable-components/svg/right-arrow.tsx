@@ -1,4 +1,5 @@
 import { FC } from "react";
+import { flipInRTL } from "@/lib/utils/rtl";
 import { Svg, Path } from "react-native-svg";
 
 interface IconProps {
@@ -13,7 +14,7 @@ const RightArrowIcon: FC<IconProps> = ({
   color = "#000",
 }) => {
   return (
-    <Svg width={width} height={height} viewBox="0 0 10 18" fill="none">
+    <Svg width={width} height={height} viewBox="0 0 10 18" fill="none" style={flipInRTL}>
       <Path
         d="M1.25 1.5L8.75 9L1.25 16.5"
         stroke={color}

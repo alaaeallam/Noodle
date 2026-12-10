@@ -1,5 +1,6 @@
 // Contexts
 import { useApptheme } from "@/lib/context/global/theme.context";
+import { flipInRTL } from "@/lib/utils/rtl";
 import { useUserContext } from "@/lib/context/global/user.context";
 
 // Interfaces
@@ -152,7 +153,7 @@ export default function EarningBottomBar({
             <Text style={{ color: appTheme.primary, fontFamily: font("title"), fontSize: 18 }}>
               {currency} {totalEarnings - totalTips}
             </Text>
-            <Ionicons name="arrow-forward" size={20} color={appTheme.primary} />
+            <Ionicons name="arrow-forward" style={flipInRTL} size={20} color={appTheme.primary} />
           </View>
         </TouchableOpacity>
       </View>

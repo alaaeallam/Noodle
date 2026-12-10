@@ -1,3 +1,12 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Arabic (right-to-left layout): brand fonts switch to Cairo, matching
+   font() in lib/utils/constants/typography.ts. NativeWind turns [dir="rtl"]
+   into an I18nManager.isRTL condition. */
+[dir="rtl"] .font-hero { font-family: Cairo900; }
+[dir="rtl"] .font-title { font-family: Cairo700; }
+[dir="rtl"] .font-button { font-family: Cairo700; }
+[dir="rtl"] .font-body { font-family: Cairo400; }
+[dir="rtl"] .font-label { font-family: Cairo500; }

@@ -7,6 +7,7 @@ import {
 import { LANGUAGES } from "@/lib/utils/constants";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { changeLanguage } from "i18next";
+import { syncLayoutDirection } from "@/lib/utils/rtl";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -47,8 +48,10 @@ export default function LanguageMain() {
     try {
       setIsChangingLang(true);
       await AsyncStorage.setItem("lang", isSelected);
-      changeLanguage(isSelected);
+      await changeLanguage(isSelected);
       setIsChangingLang(false);
+      // Switching to/from Arabic flips the layout direction (app restarts).
+      await syncLayoutDirection(isSelected, { force: true });
     } catch (e) {
       console.log(e);
     }

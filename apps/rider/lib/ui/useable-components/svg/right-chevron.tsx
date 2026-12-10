@@ -1,4 +1,5 @@
 import { FC } from "react";
+import { flipInRTL } from "@/lib/utils/rtl";
 import { Svg, Path } from "react-native-svg";
 
 interface IconProps {
@@ -13,7 +14,7 @@ const ChatIcon: FC<IconProps> = ({
   color = "#000",
 }) => {
   return (
-    <Svg width={width} height={height} viewBox="0 0 24 24" fill="none">
+    <Svg width={width} height={height} viewBox="0 0 24 24" fill="none" style={flipInRTL}>
       <Path
         d="M8.25 4.5L15.75 12L8.25 19.5"
         stroke={color}
