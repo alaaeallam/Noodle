@@ -27,7 +27,7 @@ Work happens on branch `rebrand/store` — pushing to `main` triggers `ota-store
 ## Verified
 - `npx tsc --noEmit`: 59 errors (baseline on main 67; none new).
 - `npx expo export --platform ios` bundles.
-- **Not yet on device.**
+- Verified on iPhone by the user (2026-12-10); merged to main.
 
 ## Not done
 - RTL layout: the store app has no RTL handling at all (0 `isRTL`/`I18nManager`), even
