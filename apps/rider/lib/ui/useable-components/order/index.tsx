@@ -19,6 +19,8 @@ import { calculateDistance } from "@/lib/utils/methods/custom-functions";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import SpinnerComponent from "../spinner";
+import { font } from "@/lib/utils/constants/typography";
+import { BrandLogo } from "@/lib/ui/useable-components/brand";
 
 const Order = ({
   orderId,
@@ -101,7 +103,7 @@ const Order = ({
                 className="flex-1 mx-4 my-3"
                 style={{
                   backgroundColor: appTheme.white,
-                  borderWidth: 2,
+                  borderWidth: 1, borderRadius: 10,
                   borderColor: appTheme.borderLineColor,
                 }}
               >
@@ -112,10 +114,8 @@ const Order = ({
                       <Text
                         style={{
                           color: appTheme.fontSecondColor,
-                          fontFamily: "Archivo800",
+                          fontFamily: font("button"),
                           fontSize: 12,
-                          letterSpacing: 1,
-                          textTransform: "uppercase",
                         }}
                       >
                         {t("Status")}
@@ -139,10 +139,8 @@ const Order = ({
                               tab === "new_orders"
                                 ? appTheme.black
                                 : appTheme.white,
-                            fontFamily: "Anton",
+                            fontFamily: font("title"),
                             fontSize: 12,
-                            letterSpacing: 0.6,
-                            textTransform: "uppercase",
                           }}
                         >
                           {orderStatus}
@@ -157,25 +155,21 @@ const Order = ({
                       <Text
                         style={{
                           color: appTheme.fontSecondColor,
-                          fontFamily: "Archivo800",
+                          fontFamily: font("button"),
                           fontSize: 12,
-                          letterSpacing: 1,
-                          textTransform: "uppercase",
                         }}
                       >
                         {t("Pickup")}
                       </Text>
                       <View
-                        className="px-3 py-1.5"
+                        className="px-3 py-1.5 rounded-full"
                         style={{ backgroundColor: appTheme.primary }}
                       >
                         <Text
                           style={{
                             color: appTheme.white,
-                            fontFamily: "Anton",
+                            fontFamily: font("title"),
                             fontSize: 12,
-                            letterSpacing: 0.6,
-                            textTransform: "uppercase",
                           }}
                         >
                           {t("Ready for pickup")}
@@ -190,10 +184,8 @@ const Order = ({
                       <Text
                         style={{
                           color: appTheme.fontSecondColor,
-                          fontFamily: "Archivo800",
+                          fontFamily: font("button"),
                           fontSize: 12,
-                          letterSpacing: 1,
-                          textTransform: "uppercase",
                         }}
                       >
                         {t("Order ID")}
@@ -201,9 +193,8 @@ const Order = ({
                       <Text
                         style={{
                           color: appTheme.fontMainColor,
-                          fontFamily: "Anton",
+                          fontFamily: font("title"),
                           fontSize: 20,
-                          letterSpacing: 0.4,
                         }}
                       >
                         #{orderId}
@@ -218,6 +209,8 @@ const Order = ({
                     style={{
                       width: 44,
                       height: 44,
+                      borderRadius: 10,
+                      overflow: "hidden",
                       backgroundColor: appTheme.primary,
                       alignItems: "center",
                       justifyContent: "center",
@@ -229,23 +222,14 @@ const Order = ({
                         style={{ width: 44, height: 44 }}
                       />
                     ) : (
-                      <Text
-                        style={{
-                          color: appTheme.white,
-                          fontFamily: "Anton",
-                          fontSize: 14,
-                        }}
-                      >
-                        BTB
-                      </Text>
+                      <BrandLogo variant="light" symbol size={28} />
                     )}
                   </View>
                   <Text
                     style={{
                       color: appTheme.fontMainColor,
-                      fontFamily: "Archivo900",
+                      fontFamily: font("hero"),
                       fontSize: 17,
-                      textTransform: "uppercase",
                     }}
                   >
                     {restaurant?.name}
@@ -262,7 +246,7 @@ const Order = ({
                       style={{
                         width: 22,
                         color: appTheme.primary,
-                        fontFamily: "Anton",
+                        fontFamily: font("title"),
                         fontSize: 13,
                         paddingTop: 2,
                       }}
@@ -273,10 +257,8 @@ const Order = ({
                       <Text
                         style={{
                           color: appTheme.fontSecondColor,
-                          fontFamily: "Archivo800",
+                          fontFamily: font("button"),
                           fontSize: 11,
-                          letterSpacing: 1,
-                          textTransform: "uppercase",
                         }}
                       >
                         {t("Pick up")}
@@ -284,7 +266,7 @@ const Order = ({
                       <Text
                         style={{
                           color: appTheme.fontMainColor,
-                          fontFamily: "Archivo800",
+                          fontFamily: font("button"),
                           fontSize: 14,
                           lineHeight: 18,
                         }}
@@ -300,7 +282,7 @@ const Order = ({
                       style={{
                         width: 22,
                         color: appTheme.fontMainColor,
-                        fontFamily: "Anton",
+                        fontFamily: font("title"),
                         fontSize: 13,
                         paddingTop: 2,
                       }}
@@ -311,10 +293,8 @@ const Order = ({
                       <Text
                         style={{
                           color: appTheme.fontSecondColor,
-                          fontFamily: "Archivo800",
+                          fontFamily: font("button"),
                           fontSize: 11,
-                          letterSpacing: 1,
-                          textTransform: "uppercase",
                         }}
                       >
                         {t("Drop off")}
@@ -322,7 +302,7 @@ const Order = ({
                       <Text
                         style={{
                           color: appTheme.fontMainColor,
-                          fontFamily: "Archivo800",
+                          fontFamily: font("button"),
                           fontSize: 14,
                           lineHeight: 18,
                         }}
@@ -355,7 +335,7 @@ const Order = ({
                       <Text
                         style={{
                           color: appTheme.fontMainColor,
-                          fontFamily: "Archivo700",
+                          fontFamily: font("title"),
                           fontSize: 14,
                         }}
                       >
@@ -369,7 +349,7 @@ const Order = ({
                     <Text
                       style={{
                         color: appTheme.fontMainColor,
-                        fontFamily: "Archivo700",
+                        fontFamily: font("title"),
                         fontSize: 14,
                       }}
                     >
@@ -395,9 +375,8 @@ const Order = ({
                     <Text
                       style={{
                         color: appTheme.fontMainColor,
-                        fontFamily: "Archivo900",
+                        fontFamily: font("hero"),
                         fontSize: 15,
-                        textTransform: "uppercase",
                       }}
                     >
                       {paymentMethod}
@@ -412,7 +391,7 @@ const Order = ({
                     <Text
                       style={{
                         color: appTheme.fontMainColor,
-                        fontFamily: "Archivo800",
+                        fontFamily: font("button"),
                         fontSize: 15,
                       }}
                     >
@@ -449,7 +428,7 @@ const Order = ({
                         <View
                           className="p-3"
                           style={{
-                            borderWidth: 2,
+                            borderWidth: 1, borderRadius: 10,
                             borderColor: hasUnreadChatForRider
                               ? appTheme.primary
                               : appTheme.borderLineColor,
@@ -501,7 +480,7 @@ const Order = ({
                 {tab === "new_orders" && (
                   <View className="px-4 pb-4">
                     <TouchableOpacity
-                      style={{ height: 56, backgroundColor: appTheme.primary }}
+                      style={{ height: 52, borderRadius: 10, backgroundColor: appTheme.primary }}
                       className="items-center justify-center"
                       disabled={loadingAssignOrder}
                       onPress={() =>
@@ -516,10 +495,8 @@ const Order = ({
                         <Text
                           style={{
                             color: appTheme.white,
-                            fontFamily: "Anton",
+                            fontFamily: font("title"),
                             fontSize: 18,
-                            letterSpacing: 0.4,
-                            textTransform: "uppercase",
                           }}
                         >
                           {t("Assign me")}

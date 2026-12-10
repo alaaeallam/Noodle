@@ -7,6 +7,7 @@ import { Platform, Pressable, Text, View } from "react-native";
 // Hooks
 import { useApptheme } from "@/lib/context/global/theme.context";
 import { useTranslation } from "react-i18next";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function Layout() {
   // Hooks
@@ -28,7 +29,7 @@ export default function Layout() {
             className="w-full"
             style={{
               alignItems: "center",
-              borderBottomWidth: focused ? 4 : 0,
+              borderBottomWidth: focused ? 3 : 0,
               borderBottomColor: focused ? appTheme.primary : "transparent",
               paddingBottom: 11,
               backgroundColor: appTheme.white,
@@ -36,11 +37,9 @@ export default function Layout() {
           >
             <Text
               style={{
-                color: focused ? appTheme.fontMainColor : "#9A9A9A",
-                fontFamily: focused ? "Archivo900" : "Archivo800",
+                color: focused ? appTheme.primary : appTheme.mutedText,
+                fontFamily: focused ? font("title") : font("label"),
                 fontSize: 13,
-                letterSpacing: 0.6,
-                textTransform: "uppercase",
               }}
             >
               {children}

@@ -26,6 +26,7 @@ import { EarningScreenMainLoading } from "@/lib/ui/skeletons";
 // Components
 import EarningStack from "../earnings-stack";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 type TRange = "Day" | "Week" | "Month";
 
@@ -119,11 +120,9 @@ export default function EarningsMain() {
             >
               <Text
                 style={{
-                  color: on ? appTheme.fontMainColor : "#9A9A9A",
-                  fontFamily: "Archivo900",
+                  color: on ? appTheme.fontMainColor : "#6B655C",
+                  fontFamily: font("hero"),
                   fontSize: 12,
-                  letterSpacing: 1,
-                  textTransform: "uppercase",
                 }}
               >
                 {t(r)}
@@ -145,10 +144,8 @@ export default function EarningsMain() {
         <Text
           style={{
             color: appTheme.fontSecondColor,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 11,
-            letterSpacing: 1.4,
-            textTransform: "uppercase",
           }}
         >
           {t(range)} {t("total")}
@@ -156,7 +153,7 @@ export default function EarningsMain() {
         <Text
           style={{
             color: appTheme.primary,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 42,
             lineHeight: 46,
           }}
@@ -166,7 +163,7 @@ export default function EarningsMain() {
         <Text
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Archivo700",
+            fontFamily: font("title"),
             fontSize: 13,
           }}
         >
@@ -198,7 +195,7 @@ export default function EarningsMain() {
                   <Text
                     style={{
                       fontSize: 10,
-                      fontFamily: "Archivo800",
+                      fontFamily: font("button"),
                       color: on ? appTheme.primary : appTheme.fontSecondColor,
                     }}
                   >
@@ -219,9 +216,7 @@ export default function EarningsMain() {
                     numberOfLines={1}
                     style={{
                       fontSize: 10,
-                      fontFamily: "Archivo800",
-                      letterSpacing: 0.6,
-                      textTransform: "uppercase",
+                      fontFamily: font("button"),
                       color: on ? appTheme.fontMainColor : appTheme.fontSecondColor,
                     }}
                   >
@@ -245,9 +240,8 @@ export default function EarningsMain() {
         <Text
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 20,
-            textTransform: "uppercase",
           }}
         >
           {t("Recent Activity")}
@@ -269,10 +263,8 @@ export default function EarningsMain() {
           <Text
             style={{
               color: appTheme.primary,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 12,
-              letterSpacing: 0.8,
-              textTransform: "uppercase",
             }}
           >
             {t("See More")}
@@ -286,10 +278,10 @@ export default function EarningsMain() {
           keyExtractor={(_, index) => index.toString()}
           ListEmptyComponent={
             <Text
-              className="block mx-auto text-center w-full my-12 "
+              className="block mx-auto text-center w-full my-12"
               style={{
                 color: appTheme.fontSecondColor,
-                fontFamily: "Archivo800",
+                fontFamily: font("button"),
               }}
             >
               {t("No record found")}

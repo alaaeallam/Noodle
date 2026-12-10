@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { Alert, Linking, Text, TouchableOpacity, View } from "react-native";
 import Modal from "react-native-modal";
 import SpinnerComponent from "../spinner";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function LocationPermissionComponent({
   children,
@@ -95,16 +96,15 @@ export default function LocationPermissionComponent({
             style={{
               backgroundColor: appTheme.white,
               borderColor: appTheme.borderLineColor,
-              borderWidth: 2,
+              borderWidth: 1, borderRadius: 10,
             }}
           >
             <View className="gap-y-2.5">
               <Text
                 style={{
                   color: appTheme.fontMainColor,
-                  fontFamily: "Anton",
+                  fontFamily: font("title"),
                   fontSize: 20,
-                  textTransform: "uppercase",
                   textAlign: "center",
                   lineHeight: 22,
                 }}
@@ -127,7 +127,7 @@ export default function LocationPermissionComponent({
 
             <TouchableOpacity
               className="items-center justify-center mt-4 w-full"
-              style={{ height: 52, backgroundColor: appTheme.primary }}
+              style={{ height: 52, borderRadius: 10, backgroundColor: appTheme.primary }}
               onPress={() => {
                 askLocationPermission();
               }}
@@ -138,10 +138,8 @@ export default function LocationPermissionComponent({
                 <Text
                   style={{
                     color: appTheme.white,
-                    fontFamily: "Anton",
+                    fontFamily: font("title"),
                     fontSize: 15,
-                    textTransform: "uppercase",
-                    letterSpacing: 0.4,
                   }}
                 >
                   {t("Continue")}

@@ -3,6 +3,7 @@ import { usePathname } from "expo-router";
 import { isBoolean } from "lodash";
 import { Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function UnavailableStatus() {
   // Hooks
@@ -30,10 +31,8 @@ export default function UnavailableStatus() {
         style={{
           color: "#FFF",
           textAlign: "center",
-          fontFamily: "Archivo800",
+          fontFamily: font("button"),
           fontSize: 12,
-          letterSpacing: 0.6,
-          textTransform: "uppercase",
         }}
       >
         You are currently unavailable.

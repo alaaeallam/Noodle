@@ -4,76 +4,53 @@ import { useCallback, useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, {
   Easing,
-  runOnJS,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
+import { BrandLogo } from "@/lib/ui/useable-components/brand";
+import { palette } from "@/lib/utils/constants/tokens";
 
-export default function AnimatedSplashScreen({ children }:any) {
-  const opacityAnimation = useSharedValue(1); // Shared value for opacity
-  const scaleAnimation = useSharedValue(1); // Shared value for scale
-  const [isAppReady, setAppReady] = useState(false);
-  const [isSplashVideoComplete, setSplashVideoComplete] = useState(false);
-  const [isSplashAnimationComplete, setAnimationComplete] = useState(false);
+// Continues the native splash (B Burgers logo on Desert Cream) and fades it
+// out over the app. The app underneath always renders, so nothing here can
+// strand the user. Replaces the old template splash video.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export default function AnimatedSplashScreen({ children }: any) {
+  const opacity = useSharedValue(1);
+  const [showOverlay, setShowOverlay] = useState(true);
 
-  useEffect(() => {
-    if (isAppReady && isSplashVideoComplete) {
-      // Start fade out and scale down animation when the app is ready and video has completed
-      opacityAnimation.value = withTiming(0, {
-        duration: 300,
-        easing: Easing.out(Easing.exp),
-      });
-
-      scaleAnimation.value = withTiming(
-        2,
-        {
-          duration: 300,
-          easing: Easing.out(Easing.exp),
-        },
-        () => {
-          runOnJS(setAnimationComplete)(true); // Update the animation completion state
-        },
-      );
-    }
-  }, [isAppReady, isSplashVideoComplete]);
-
-  const onImageLoaded = useCallback(async () => {
-    try {
-      await SplashScreen.hideAsync();
-      // Load stuff
-      await Promise.all([]);
-    } catch (e) {
-      console.log("Error hiding splash screen:", e);
-      // Handle errors
-    } finally {
-      setAppReady(true);
-    }
-  }, []);
+  const dismissOverlay = useCallback(() => {
+    opacity.value = withTiming(0, { duration: 300, easing: Easing.out(Easing.exp) });
+    setTimeout(() => setShowOverlay(false), 350);
+  }, [opacity]);
 
   useEffect(() => {
-    onImageLoaded();
-    setSplashVideoComplete(true);
-  }, [onImageLoaded]);
+    SplashScreen.hideAsync().catch(() => {});
+    const timer = setTimeout(dismissOverlay, 600);
+    return () => clearTimeout(timer);
+  }, [dismissOverlay]);
 
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      opacity: opacityAnimation.value, // Use shared value for opacity
-      transform: [{ scale: scaleAnimation.value }], // Use shared value for scale
-    };
-  });
+  const animatedStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
 
   return (
     <View style={{ flex: 1 }}>
-      {isSplashAnimationComplete ? children : null}
-      <Animated.View
-        pointerEvents="none"
-        style={[
-          StyleSheet.absoluteFill,
-          animatedStyle,
-          { backgroundColor: "black" },
-        ]}
-      />
+      {children}
+      {showOverlay && (
+        <Animated.View
+          pointerEvents="none"
+          style={[StyleSheet.absoluteFill, styles.overlay, animatedStyle]}
+        >
+          <BrandLogo variant="primary" size={180} />
+        </Animated.View>
+      )}
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  overlay: {
+    backgroundColor: palette.desertCream,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+});

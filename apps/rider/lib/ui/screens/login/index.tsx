@@ -32,20 +32,9 @@ import setupApollo from "@/lib/apollo";
 import { useApptheme } from "@/lib/context/global/theme.context";
 import { ILoginInitialValues } from "@/lib/utils/interfaces";
 import { CustomContinueButton } from "../../useable-components";
+import { font } from "@/lib/utils/constants/typography";
+import { BrandLogo } from "@/lib/ui/useable-components/brand";
 
-// BTB brand mark reused from the drawer header — black square, Anton "BTB".
-function BrandMark({ appTheme }: { appTheme: { black: string; white: string } }) {
-  return (
-    <View
-      className="w-[64px] h-[64px] items-center justify-center"
-      style={{ backgroundColor: appTheme.black }}
-    >
-      <Text style={{ color: appTheme.white, fontFamily: "Anton", fontSize: 22 }}>
-        BTB
-      </Text>
-    </View>
-  );
-}
 
 const initial: ILoginInitialValues = {
   username: "",
@@ -123,15 +112,14 @@ const LoginScreen = () => {
             {({ handleChange, handleBlur, handleSubmit, values, errors }) => {
               return (
                 <View className="mt-24 px-6 items-center gap-y-3">
-                  <BrandMark appTheme={appTheme} />
+                  <BrandLogo variant="primary" size={120} />
 
                   {/* Title */}
                   <Text
                     style={{
                       color: appTheme.fontMainColor,
-                      fontFamily: "Anton",
+                      fontFamily: font("title"),
                       fontSize: 26,
-                      textTransform: "uppercase",
                       textAlign: "center",
                       lineHeight: 28,
                       marginTop: 8,
@@ -152,7 +140,7 @@ const LoginScreen = () => {
                     className="flex-row items-center w-full px-3.5"
                     style={{
                       backgroundColor: appTheme.white,
-                      borderWidth: 2,
+                      borderWidth: 1, borderRadius: 10,
                       borderColor: appTheme.horizontalLine,
                     }}
                   >
@@ -160,7 +148,7 @@ const LoginScreen = () => {
                       className="flex-1 h-[52px]"
                       style={{ color: appTheme.fontMainColor, fontSize: 15 }}
                       placeholder={t("Email") ?? ""}
-                      placeholderTextColor="#A6A6A6"
+                      placeholderTextColor="#A39C8F"
                       keyboardType="email-address"
                       inputMode="email"
                       autoCapitalize="none"
@@ -188,7 +176,7 @@ const LoginScreen = () => {
                     className="flex-row items-center w-full px-3.5"
                     style={{
                       backgroundColor: appTheme.white,
-                      borderWidth: 2,
+                      borderWidth: 1, borderRadius: 10,
                       borderColor: appTheme.horizontalLine,
                     }}
                   >
@@ -196,7 +184,7 @@ const LoginScreen = () => {
                       className="flex-1 h-[52px]"
                       style={{ color: appTheme.fontMainColor, fontSize: 15 }}
                       placeholder={t("Password") ?? ""}
-                      placeholderTextColor="#A6A6A6"
+                      placeholderTextColor="#A39C8F"
                       secureTextEntry={!passwordVisible}
                       autoCapitalize="none"
                       autoCorrect={false}

@@ -122,7 +122,7 @@ export default function HomeNewOrdersMain(props: IOrderTabsComponentProps) {
                 />
                 {orders?.length === 0 ? (
                   <Text
-                    className="font-[Inter] text-[18px] text-base font-[500]"
+                    className="font-body text-[18px] text-base font-[500]"
                     style={{ color: appTheme.fontSecondColor }}
                   >
                     {t(NO_ORDER_PROMPT[route.key])}
@@ -149,7 +149,7 @@ export default function HomeNewOrdersMain(props: IOrderTabsComponentProps) {
 
           {orders?.length === 0 ? (
             <Text
-              className="font-[Inter] text-[18px] text-base font-[500]"
+              className="font-body text-[18px] text-base font-[500]"
               style={{ color: appTheme.fontSecondColor }}
             >
               {t(NO_ORDER_PROMPT[route.key])}

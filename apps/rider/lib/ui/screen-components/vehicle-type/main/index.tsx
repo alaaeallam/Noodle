@@ -23,6 +23,7 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function VehicleTypeMainScreen() {
   // Context
@@ -62,7 +63,7 @@ export default function VehicleTypeMainScreen() {
         className="flex-row items-center p-4 my-1"
         style={{
           width: width * 0.95,
-          borderWidth: 2,
+          borderWidth: 1, borderRadius: 10,
           borderColor: isSelected ? appTheme.primary : appTheme.borderLineColor,
         }}
         onPress={() => setSelectedCode(item.code)}
@@ -75,7 +76,7 @@ export default function VehicleTypeMainScreen() {
         </View>
         <Text
           className="flex-1"
-          style={{ color: appTheme.fontMainColor, fontFamily: "Archivo800", fontSize: 15, textTransform: "uppercase" }}
+          style={{ color: appTheme.fontMainColor, fontFamily: font("button"), fontSize: 15 }}
         >
           {t(item.label)}
         </Text>
@@ -85,7 +86,7 @@ export default function VehicleTypeMainScreen() {
         >
           {isSelected && (
             <View
-              className="w-2.5 h-2.5"
+              className="w-2.5 h-2.5 rounded-full"
               style={{ backgroundColor: appTheme.primary }}
             />
           )}
@@ -137,7 +138,7 @@ export default function VehicleTypeMainScreen() {
       <View className="h-[20%]">
         <TouchableOpacity
           className="items-center justify-center mt-2"
-          style={{ width: width * 0.9, height: 56, backgroundColor: appTheme.primary }}
+          style={{ width: width * 0.9, height: 52, borderRadius: 10, backgroundColor: appTheme.primary }}
           onPress={() => onHandlerSubmit()}
         >
           {mutationLoading ? (
@@ -146,10 +147,8 @@ export default function VehicleTypeMainScreen() {
             <Text
               style={{
                 color: appTheme.white,
-                fontFamily: "Anton",
+                fontFamily: font("title"),
                 fontSize: 18,
-                textTransform: "uppercase",
-                letterSpacing: 0.4,
               }}
             >
               {t("Update")}

@@ -5,6 +5,7 @@ import { Stack } from "expo-router";
 // Hooks
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function StackLayout() {
   // Hooks
@@ -20,12 +21,11 @@ export default function StackLayout() {
             headerTitle: t("Wallet"),
             headerTitleAlign: "center",
             headerShadowVisible: false,
-            headerStyle: { backgroundColor: appTheme.black },
+            headerStyle: { backgroundColor: appTheme.headerBackground },
             headerTitleStyle: {
               color: appTheme.white,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 20,
-              textTransform: "uppercase",
             },
             contentStyle: {
               backgroundColor: appTheme.screenBackground,

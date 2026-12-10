@@ -10,7 +10,7 @@ export default function EarningStackSkeleton() {
   const { appTheme, currentTheme } = useApptheme();
   return (
     <MotiView
-      className="flex flex-row justify-between items-center p-4 w-[95%] mx-auto my-2  border-b-2 w"
+      className="flex flex-row justify-between items-center p-4 w-[95%] mx-auto my-2 border-b-2 w"
       style={{ borderBottomColor: appTheme.borderLineColor }}
     >
       <MotiView className="flex flex-row gap-2 items-center flex-2">

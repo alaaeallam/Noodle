@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 import { useFonts } from "expo-font";
+import { FONT_FILES } from "@/lib/utils/constants/typography";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
@@ -48,16 +49,10 @@ Clarity.initialize('mc98tsj0ik', {
 
 function RootLayout() {
   // Hooks
+  // Brand fonts: Montserrat (Latin) + Cairo (Arabic) — lib/utils/constants/typography.ts
   const [loaded] = useFonts({
     SpaceMono: require("../lib/assets/fonts/SpaceMono-Regular.ttf"),
-    Inter: require("../lib/assets/fonts/Inter.ttf"),
-    Anton: require("../lib/assets/fonts/Anton/Anton-Regular.ttf"),
-    Archivo: require("../lib/assets/fonts/Archivo/Archivo-Regular.ttf"),
-    Archivo500: require("../lib/assets/fonts/Archivo/Archivo-Medium.ttf"),
-    Archivo600: require("../lib/assets/fonts/Archivo/Archivo-SemiBold.ttf"),
-    Archivo700: require("../lib/assets/fonts/Archivo/Archivo-Bold.ttf"),
-    Archivo800: require("../lib/assets/fonts/Archivo/Archivo-ExtraBold.ttf"),
-    Archivo900: require("../lib/assets/fonts/Archivo/Archivo-Black.ttf"),
+    ...FONT_FILES,
   });
   const client = setupApollo();
 

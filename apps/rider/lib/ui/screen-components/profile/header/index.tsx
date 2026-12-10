@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 
 // Core
 import { Text, View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function ProfileHeader() {
   // Hooks
@@ -23,13 +24,13 @@ export default function ProfileHeader() {
       }}
     >
       <View
-        className="w-[60px] h-[60px] items-center justify-center"
+        className="w-[60px] h-[60px] items-center justify-center rounded-full"
         style={{ backgroundColor: appTheme.black }}
       >
         <Text
           style={{
             color: appTheme.white,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 22,
           }}
         >
@@ -52,9 +53,8 @@ export default function ProfileHeader() {
           numberOfLines={1}
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 26,
-            textTransform: "uppercase",
             lineHeight: 30,
           }}
         >
@@ -63,9 +63,8 @@ export default function ProfileHeader() {
         <Text
           style={{
             color: appTheme.fontSecondColor,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 12,
-            letterSpacing: 1,
           }}
         >
           {dataProfile?._id.substring(0, 9).toUpperCase() ?? "rider id"}

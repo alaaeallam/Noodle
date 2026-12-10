@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 // Core
 import { Text, View } from "react-native";
 import { Switch } from "react-native-switch";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function OtherDetailsSection() {
   // Hooks
@@ -20,10 +21,8 @@ export default function OtherDetailsSection() {
       <Text
         style={{
           color: appTheme.fontSecondColor,
-          fontFamily: "Archivo800",
+          fontFamily: font("button"),
           fontSize: 12,
-          letterSpacing: 1.4,
-          textTransform: "uppercase",
         }}
       >
         {t("Other information")}
@@ -37,19 +36,17 @@ export default function OtherDetailsSection() {
           <Text
             style={{
               color: appTheme.fontSecondColor,
-              fontFamily: "Archivo800",
+              fontFamily: font("button"),
               fontSize: 11,
-              letterSpacing: 1,
-              textTransform: "uppercase",
             }}
           >
             {field.label}
           </Text>
           <View
             className="w-full px-3.5 justify-center"
-            style={{ height: 46, borderWidth: 2, borderColor: appTheme.borderLineColor }}
+            style={{ height: 46, borderWidth: 1, borderRadius: 10, borderColor: appTheme.borderLineColor }}
           >
-            <Text style={{ color: appTheme.fontMainColor, fontFamily: "Archivo700", fontSize: 15 }}>
+            <Text style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 15 }}>
               {field.value}
             </Text>
           </View>
@@ -60,9 +57,8 @@ export default function OtherDetailsSection() {
         <Text
           style={{
             color: appTheme.fontMainColor,
-            fontFamily: "Anton",
+            fontFamily: font("title"),
             fontSize: 18,
-            textTransform: "uppercase",
           }}
         >
           {t("Theme")}

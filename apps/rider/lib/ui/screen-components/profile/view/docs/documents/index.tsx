@@ -9,6 +9,7 @@ import { Dispatch, SetStateAction } from "react";
 // Core
 import { useApptheme } from "@/lib/context/global/theme.context";
 import { Text, TouchableOpacity, View } from "react-native";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function DocumentsSection({
   setIsFormOpened,
@@ -28,10 +29,8 @@ export default function DocumentsSection({
         <Text
           style={{
             color: appTheme.fontSecondColor,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 12,
-            letterSpacing: 1.4,
-            textTransform: "uppercase",
           }}
         >
           {t("Documents")}
@@ -45,9 +44,8 @@ export default function DocumentsSection({
           <Text
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Archivo900",
+              fontFamily: font("hero"),
               fontSize: 15,
-              textTransform: "uppercase",
             }}
           >
             {t("Driving License")}
@@ -57,16 +55,14 @@ export default function DocumentsSection({
             style={{
               backgroundColor: dataProfile?.licenseDetails
                 ? appTheme.themeBackground
-                : "#FFE3DE",
+                : "#F6E7E2",
             }}
           >
             <Text
               style={{
-                color: dataProfile?.licenseDetails ? appTheme.fontMainColor : "#C21400",
-                fontFamily: "Archivo900",
+                color: dataProfile?.licenseDetails ? appTheme.fontMainColor : "#B5482E",
+                fontFamily: font("hero"),
                 fontSize: 11,
-                letterSpacing: 1,
-                textTransform: "uppercase",
               }}
             >
               {dataProfile?.licenseDetails
@@ -80,7 +76,7 @@ export default function DocumentsSection({
           className="items-center justify-center px-4"
           style={{
             height: 40,
-            borderWidth: 2,
+            borderWidth: 1, borderRadius: 10,
             borderColor: dataProfile?.licenseDetails ? appTheme.borderLineColor : appTheme.primary,
             backgroundColor: dataProfile?.licenseDetails ? appTheme.white : appTheme.primary,
           }}
@@ -88,9 +84,8 @@ export default function DocumentsSection({
           <Text
             style={{
               color: dataProfile?.licenseDetails ? appTheme.fontMainColor : appTheme.white,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 14,
-              textTransform: "uppercase",
             }}
           >
             {dataProfile?.licenseDetails ? t("Update") : t("Add")}
@@ -105,9 +100,8 @@ export default function DocumentsSection({
           <Text
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Archivo900",
+              fontFamily: font("hero"),
               fontSize: 15,
-              textTransform: "uppercase",
             }}
           >
             {t("Vehicle Plate")}
@@ -117,16 +111,14 @@ export default function DocumentsSection({
             style={{
               backgroundColor: dataProfile?.vehicleDetails
                 ? appTheme.themeBackground
-                : "#FFE3DE",
+                : "#F6E7E2",
             }}
           >
             <Text
               style={{
-                color: dataProfile?.vehicleDetails ? appTheme.fontMainColor : "#C21400",
-                fontFamily: "Archivo900",
+                color: dataProfile?.vehicleDetails ? appTheme.fontMainColor : "#B5482E",
+                fontFamily: font("hero"),
                 fontSize: 11,
-                letterSpacing: 1,
-                textTransform: "uppercase",
               }}
             >
               {dataProfile?.vehicleDetails
@@ -140,7 +132,7 @@ export default function DocumentsSection({
           className="items-center justify-center px-4"
           style={{
             height: 40,
-            borderWidth: 2,
+            borderWidth: 1, borderRadius: 10,
             borderColor: dataProfile?.vehicleDetails ? appTheme.borderLineColor : appTheme.primary,
             backgroundColor: dataProfile?.vehicleDetails ? appTheme.white : appTheme.primary,
           }}
@@ -148,9 +140,8 @@ export default function DocumentsSection({
           <Text
             style={{
               color: dataProfile?.vehicleDetails ? appTheme.fontMainColor : appTheme.white,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 14,
-              textTransform: "uppercase",
             }}
           >
             {dataProfile?.vehicleDetails ? t("Update") : t("Add")}

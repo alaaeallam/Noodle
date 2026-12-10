@@ -13,6 +13,7 @@ import { useApptheme } from "@/lib/context/global/theme.context";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function WithdrawModal({
   isBottomModalOpen,
@@ -70,23 +71,22 @@ export default function WithdrawModal({
           style={{ borderBottomWidth: 2, borderBottomColor: appTheme.borderLineColor }}
         >
           <Text
-            style={{ color: appTheme.fontMainColor, fontFamily: "Archivo800", fontSize: 16 }}
+            style={{ color: appTheme.fontMainColor, fontFamily: font("button"), fontSize: 16 }}
           >
             {t("Available Amount")}
           </Text>
           <Text
-            style={{ color: appTheme.fontMainColor, fontFamily: "Anton", fontSize: 18 }}
+            style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 18 }}
           >
             {currency} {currentTotal}
           </Text>
         </View>
-        <View className=" flex flex-col gap-3 w-full">
+        <View className="flex flex-col gap-3 w-full">
           <Text
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Anton",
+              fontFamily: font("title"),
               fontSize: 18,
-              textTransform: "uppercase",
             }}
           >
             {t("Enter Amount")}
@@ -102,7 +102,7 @@ export default function WithdrawModal({
             returnKeyType="done"
             style={{
               color: appTheme.fontMainColor,
-              borderWidth: 2,
+              borderWidth: 1, borderRadius: 10,
               borderColor: amountErrMsg ? appTheme.textErrorColor : appTheme.borderLineColor,
             }}
             className="w-full h-[52px] p-3 placeholder:text-gray-500"

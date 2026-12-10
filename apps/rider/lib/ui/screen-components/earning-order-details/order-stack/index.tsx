@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 // Core
 import { Text, View } from "react-native";
 import { useCurrencySymbol } from "@/lib/hooks/useCurrencySymbol";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function OrderStack({
   orderId,
@@ -27,17 +28,15 @@ export default function OrderStack({
       }}
     >
       <View className="gap-1.5">
-        <Text style={{ color: appTheme.fontMainColor, fontFamily: "Anton", fontSize: 16 }}>
+        <Text style={{ color: appTheme.fontMainColor, fontFamily: font("title"), fontSize: 16 }}>
           {t("Order ID")}
           {orderId.slice(0, orderId.length - orderId.length / 2)}
         </Text>
         <Text
           style={{
             color: appTheme.fontSecondColor,
-            fontFamily: "Archivo800",
+            fontFamily: font("button"),
             fontSize: 11,
-            letterSpacing: 1,
-            textTransform: "uppercase",
           }}
         >
           {t("Payment")}
@@ -48,16 +47,14 @@ export default function OrderStack({
           <Text
             style={{
               color: appTheme.fontMainColor,
-              fontFamily: "Archivo900",
+              fontFamily: font("hero"),
               fontSize: 11,
-              letterSpacing: 1,
-              textTransform: "uppercase",
             }}
           >
             {t("Completed")}
           </Text>
         </View>
-        <Text style={{ color: appTheme.primary, fontFamily: "Anton", fontSize: 17 }}>
+        <Text style={{ color: appTheme.primary, fontFamily: font("title"), fontSize: 17 }}>
           {currency} {amount}
         </Text>
       </View>

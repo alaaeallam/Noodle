@@ -21,6 +21,7 @@ import {
 
 // Components
 import QuickReplies from "../quick-replies";
+import { font } from "@/lib/utils/constants/typography";
 
 export default function ChatMain() {
   // Hooks
@@ -42,7 +43,9 @@ export default function ChatMain() {
         <InputToolbar
           {...props}
           containerStyle={{
-            backgroundColor: appTheme.black,
+            backgroundColor: appTheme.white,
+            borderTopWidth: 1,
+            borderTopColor: appTheme.border,
             paddingHorizontal: 10,
             paddingVertical: 8,
           }}
@@ -60,7 +63,7 @@ export default function ChatMain() {
           height: 40,
           marginRight: 6,
           marginBottom: 2,
-          borderWidth: 2,
+          borderWidth: 1, borderRadius: 10,
           borderColor: "rgba(255,255,255,0.34)",
         }}
       >
@@ -87,6 +90,7 @@ export default function ChatMain() {
           marginBottom: 2,
           alignItems: "center",
           justifyContent: "center",
+          borderRadius: 10,
           backgroundColor: appTheme.primary,
         }}
       >
@@ -106,7 +110,7 @@ export default function ChatMain() {
         }}
         usernameStyle={{
           color: appTheme.fontSecondColor,
-          fontFamily: "Archivo800",
+          fontFamily: font("button"),
           fontSize: 11,
           marginBottom: 2,
         }}
@@ -120,7 +124,7 @@ export default function ChatMain() {
             ...styles.bubbleText,
             color: appTheme.fontMainColor,
             backgroundColor: appTheme.white,
-            borderWidth: 2,
+            borderWidth: 1, borderRadius: 10,
             borderColor: appTheme.borderLineColor,
             borderLeftWidth: 5,
             borderLeftColor: appTheme.black,
@@ -195,7 +199,7 @@ export default function ChatMain() {
 
 const styles = StyleSheet.create({
   bubbleText: {
-    fontFamily: "Archivo700",
+    fontFamily: font("title"),
     fontSize: 15,
     lineHeight: 20,
     padding: 10,
@@ -203,7 +207,7 @@ const styles = StyleSheet.create({
   composer: {
     flex: 1,
     fontSize: 14,
-    fontFamily: "Archivo700",
+    fontFamily: font("title"),
     paddingHorizontal: 14,
     paddingVertical: 10,
     marginVertical: 4,
