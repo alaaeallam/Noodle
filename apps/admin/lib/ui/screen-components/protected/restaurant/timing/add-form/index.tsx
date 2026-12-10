@@ -287,7 +287,7 @@ const TimingAddForm = () => {
                     </div>
                   ) : (
                     <div className="flex min-h-10 flex-1 items-center justify-start">
-                      <span className="select-none rounded-full bg-mango px-3 py-1 text-xs text-ink">
+                      <span className="select-none rounded-full bg-mango px-3 py-1 text-xs text-white">
                         {t('Closed all Day')}
                       </span>
                     </div>

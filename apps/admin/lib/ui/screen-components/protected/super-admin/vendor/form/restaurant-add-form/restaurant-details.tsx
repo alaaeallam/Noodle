@@ -570,7 +570,7 @@ export default function RestaurantDetails({
                           </small>
                         )}
                         <CustomButton
-                          className="h-10 w-fit border-gray-300 bg-mango px-8 text-ink"
+                          className="h-10 w-fit border-gray-300 bg-mango px-8 text-white"
                           label={t('Add')}
                           type="submit"
                           loading={isSubmitting}

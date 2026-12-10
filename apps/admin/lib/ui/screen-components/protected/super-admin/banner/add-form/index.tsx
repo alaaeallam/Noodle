@@ -259,7 +259,7 @@ const BannersAddForm = ({
 
                         <div
                           className={`${errors.file && !values.file
-                            ? 'border-red-500'
+ ? 'border-red-500'
                             : 'border-gray-200'
                             } rounded-lg border p-4`}
                         >
@@ -290,7 +290,7 @@ const BannersAddForm = ({
 
                         <div className="m-4 flex justify-end">
                           <CustomButton
-                            className="h-10 w-fit border-gray-300 bg-mango px-8 text-ink"
+                            className="h-10 w-fit border-gray-300 bg-mango px-8 text-white"
                             label={banner ? t('Update') : t('Add')}
                             type="submit"
                             loading={mutationLoading}

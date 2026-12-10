@@ -18,8 +18,8 @@ interface IChatSkeletonProps {
             <div 
               key={index}
               className={`p-3 rounded-lg max-w-[80%] ${
-                isAdmin 
-                  ? 'bg-green-200 text-white ms-auto rounded-tr-none' 
+ isAdmin 
+ ? 'bg-green-200 text-white ms-auto rounded-tr-none' 
                   : 'bg-gray-200 text-gray-800 me-auto rounded-tl-none'
               }`}
             >

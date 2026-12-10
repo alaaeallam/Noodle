@@ -119,10 +119,10 @@ export default function WithdrawRequestSuperAdminTableHeader({
         <div className="mx-4 flex items-center">
           <TextIconClickable
             className={`${
-              selectedActions.find(
-                (action) =>
-                  filterOptions.find((opt) => opt.value === action)?.type ===
-                  'status'
+ selectedActions.find(
+ (action) =>
+ filterOptions.find((opt) => opt.value === action)?.type ===
+ 'status'
               )
                 ? 'w-32' // Wider when a filter is selected
                 : 'w-20'

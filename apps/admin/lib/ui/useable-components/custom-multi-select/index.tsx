@@ -40,7 +40,7 @@ const CustomMultiSelectComponent = ({
       <div className="flex justify-between space-x-2">
         {extraFooterButton?.title ? (
           <TextIconClickable
-            className="w-full h-fit rounded  text-black"
+            className="w-full h-fit rounded text-black"
             icon={faAdd}
             iconStyles={{ color: 'black' }}
             title={`${extraFooterButton.title} (${length} Selected)`}

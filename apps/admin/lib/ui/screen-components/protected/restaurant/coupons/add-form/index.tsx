@@ -179,7 +179,7 @@ export default function CouponsAddForm({
                         />
 
                         <CustomButton
-                          className="h-10 ms-auto  w-fit border-gray-300 bg-mango px-8 text-ink"
+                          className="h-10 ms-auto w-fit border-gray-300 bg-mango px-8 text-white"
                           label={coupon ? t('Update') : t('Add')}
                           type="submit"
                           loading={mutationLoading}

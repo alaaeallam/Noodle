@@ -426,7 +426,7 @@ export default function SupportSidebarPage() {
               type="button"
               onClick={() => setMode('phone')}
               className={`flex-1 py-1 rounded text-[11px] font-medium border ${
-                mode === 'phone'
+ mode === 'phone'
                   ? 'bg-slate-900 text-white border-slate-900'
                   : 'bg-white text-slate-700 border-slate-200'
               }`}
@@ -437,7 +437,7 @@ export default function SupportSidebarPage() {
               type="button"
               onClick={() => setMode('order')}
               className={`flex-1 py-1 rounded text-[11px] font-medium border ${
-                mode === 'order'
+ mode === 'order'
                   ? 'bg-slate-900 text-white border-slate-900'
                   : 'bg-white text-slate-700 border-slate-200'
               }`}
@@ -486,7 +486,7 @@ export default function SupportSidebarPage() {
         {/* Customer Info */}
         {(customerData?.customer || chatwootContact) && (
           <div className="bg-white border border-slate-200 rounded-lg p-2.5 shadow-sm">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase mb-1">
+            <div className="text-[11px] font-semibold text-slate-500 mb-1">
               Customer
             </div>
             <div className="font-semibold text-slate-900">
@@ -510,7 +510,7 @@ export default function SupportSidebarPage() {
         {/* Orders List */}
         {allOrders.length > 0 && (
           <div className="space-y-2">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase px-0.5">
+            <div className="text-[11px] font-semibold text-slate-500 px-0.5">
               Orders ({allOrders.length})
             </div>
             {allOrders.map(ord => {
@@ -522,8 +522,8 @@ export default function SupportSidebarPage() {
                 <div
                   key={ord._id}
                   className={`bg-white border rounded-lg p-2.5 shadow-sm space-y-1.5 ${
-                    isSelected
-                      ? 'border-slate-900 ring-1 ring-slate-900'
+ isSelected
+ ? 'border-slate-900 ring-1 ring-slate-900'
                       : 'border-slate-200'
                   }`}
                 >
@@ -639,7 +639,7 @@ export default function SupportSidebarPage() {
                     </div>
                   </div>
                   {selectedTimeline.order.proofOfDelivery.otpCode && (
-                    <span className="font-mono text-sm font-bold tracking-widest bg-white border border-indigo-200 text-indigo-900 px-2 py-0.5 rounded">
+                    <span className="font-mono text-sm font-bold bg-white border border-indigo-200 text-indigo-900 px-2 py-0.5 rounded">
                       {selectedTimeline.order.proofOfDelivery.otpCode}
                     </span>
                   )}
@@ -648,7 +648,7 @@ export default function SupportSidebarPage() {
 
             {/* Financials */}
             <div>
-              <div className="text-[11px] font-semibold text-slate-500 uppercase mb-1">
+              <div className="text-[11px] font-semibold text-slate-500 mb-1">
                 Financials ({selectedTimeline.financials.currency})
               </div>
               <div className="grid grid-cols-2 gap-1 bg-slate-50 p-2 rounded border border-slate-100 text-[11px]">
@@ -683,7 +683,7 @@ export default function SupportSidebarPage() {
 
             {/* Status History */}
             <div>
-              <div className="text-[11px] font-semibold text-slate-500 uppercase mb-1">
+              <div className="text-[11px] font-semibold text-slate-500 mb-1">
                 Status Timeline
               </div>
               {selectedTimeline.statusHistory.length === 0 ? (
@@ -717,7 +717,7 @@ export default function SupportSidebarPage() {
 
             {/* ERPNext Sync Status */}
             <div>
-              <div className="text-[11px] font-semibold text-slate-500 uppercase mb-1">
+              <div className="text-[11px] font-semibold text-slate-500 mb-1">
                 ERPNext Sync Events
               </div>
               {selectedTimeline.erpEvents.length === 0 ? (
@@ -735,7 +735,7 @@ export default function SupportSidebarPage() {
                         <span className="font-semibold">{evt.eventType}</span>
                         <span
                           className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
-                            ERP_BADGE[evt.status] || 'bg-slate-100 text-slate-700'
+ ERP_BADGE[evt.status] || 'bg-slate-100 text-slate-700'
                           }`}
                         >
                           {evt.status}
@@ -770,7 +770,7 @@ export default function SupportSidebarPage() {
             {/* Egypt ETA e-Receipt v1.2 Preview */}
             <div className="border-t border-slate-100 pt-2 space-y-1.5">
               <div className="flex items-center justify-between">
-                <div className="text-[11px] font-semibold text-slate-500 uppercase">
+                <div className="text-[11px] font-semibold text-slate-500 ">
                   Egypt ETA e-Receipt (v1.2)
                 </div>
                 <button
@@ -791,8 +791,8 @@ export default function SupportSidebarPage() {
                   <div className="flex items-center justify-between">
                     <span
                       className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
-                        etaReceipt.validation.ok
-                          ? 'bg-emerald-100 text-emerald-800'
+ etaReceipt.validation.ok
+ ? 'bg-emerald-100 text-emerald-800'
                           : 'bg-rose-100 text-rose-800'
                       }`}
                     >
@@ -830,7 +830,7 @@ export default function SupportSidebarPage() {
 
             {/* Agent Actions */}
             <div className="border-t border-slate-200 pt-2.5 space-y-2.5">
-              <div className="text-[11px] font-semibold text-slate-500 uppercase">
+              <div className="text-[11px] font-semibold text-slate-500 ">
                 Agent Actions
               </div>
 
@@ -902,8 +902,8 @@ export default function SupportSidebarPage() {
                       type="button"
                       onClick={() => setCouponPercent(pct)}
                       className={`flex-1 py-1 rounded border font-medium ${
-                        couponPercent === pct
-                          ? 'bg-slate-900 text-white border-slate-900'
+ couponPercent === pct
+ ? 'bg-slate-900 text-white border-slate-900'
                           : 'bg-white text-slate-700 border-slate-300'
                       }`}
                     >

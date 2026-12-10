@@ -32,8 +32,8 @@ export default function ChatMessage({ message, isAdmin = false }: IChatMessagePr
       )}
       
       <div className={`max-w-[70%] px-4 py-2 rounded-lg ${
-        isAdmin 
-          ? 'bg-green-500 text-white rounded-tr-none' 
+ isAdmin 
+ ? 'bg-green-500 text-white rounded-tr-none' 
           : 'bg-gray-100 text-gray-800 rounded-tl-none'
       }`}>
         <p className="text-sm">{message.text}</p>
@@ -48,7 +48,7 @@ export default function ChatMessage({ message, isAdmin = false }: IChatMessagePr
             width={36}
             height={36}
             src="/assets/images/png/logo.png"
-            alt="BTB support"
+            alt="B Burgers support"
             className="h-9 w-9 rounded-full"
           />
         </div>

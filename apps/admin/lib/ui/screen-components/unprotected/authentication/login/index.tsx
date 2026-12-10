@@ -34,7 +34,7 @@ export default function LoginMain() {
               />
 
               <CustomButton
-                className="border-gray-30 px-32: h-12 w-full bg-mango text-ink hover:bg-gray-100 hover:text-black"
+                className="border-gray-30 px-32: h-12 w-full bg-mango text-white hover:bg-[#005A54] hover:text-white"
                 label="Login with Apple"
                 rounded={true}
                 icon="pi pi-apple"
@@ -45,14 +45,14 @@ export default function LoginMain() {
 
             <div className="flex flex-col items-center justify-center gap-2">
               <CustomButton
-                className="border-gray-30 h-12 w-full border bg-primary-color text-white hover:bg-gray-100 hover:text-black"
+                className="border-gray-30 h-12 w-full border bg-primary-color text-white hover:bg-[#005A54] hover:text-white"
                 label="Login"
                 rounded={true}
                 onClick={() => router.push('/authentication/login')}
               />
 
               <CustomButton
-                className="border-gray-30 h-12 w-full border bg-secondary-color text-white hover:bg-gray-100 hover:text-black"
+                className="border-gray-30 h-12 w-full border bg-secondary-color text-white hover:bg-[#005A54] hover:text-white"
                 label="Sign up"
                 rounded={true}
                 onClick={() => router.push('/authentication/sign-up')}

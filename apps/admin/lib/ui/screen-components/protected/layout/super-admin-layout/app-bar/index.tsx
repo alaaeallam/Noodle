@@ -275,8 +275,8 @@ const AppTopbar = () => {
                     <Link
                       key={notification._id}
                       className={`p-2 mx-3 rounded-md text-sm cursor-pointer ${
-                        notification.read
-                          ? 'text-black'
+ notification.read
+ ? 'text-black'
                           : 'text-[#484848] bg-[#d8e3a369]'
                       } hover:bg-gray-300`}
                       href={

@@ -19,8 +19,8 @@ const CustomTab = ({
           <div
             key={String(option)}
             className={`flex cursor-pointer items-center justify-center rounded px-4 ${
-              selectedTab === option
-                ? 'bg-white text-black shadow'
+ selectedTab === option
+ ? 'bg-white text-black shadow'
                 : 'text-gray-500'
             }`}
             onClick={() => setSelectedTab(option)}

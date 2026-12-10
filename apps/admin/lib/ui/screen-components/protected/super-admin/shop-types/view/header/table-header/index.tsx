@@ -29,7 +29,7 @@ export default function ShopTypesTableHeader({
 
   return (
     <div className="mb-4 flex flex-col gap-6">
-      <div className="flex-colm:flex-row  mt-4 flex w-fit items-center gap-2">
+      <div className="flex-colm:flex-row mt-4 flex w-fit items-center gap-2">
         <div className="w-60">
           <CustomTextField
             type="text"

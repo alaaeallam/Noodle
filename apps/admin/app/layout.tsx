@@ -3,23 +3,32 @@ import { getLocale, getMessages } from 'next-intl/server';
 import Script from 'next/script';
 import Providers from './providers';
 import React from 'react';
-import { Anton, Baloo_Bhaijaan_2, IBM_Plex_Sans_Arabic, IBM_Plex_Mono } from 'next/font/google';
+import { IBM_Plex_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 
-const displayFont = Baloo_Bhaijaan_2({
-  subsets: ['arabic', 'latin'],
-  // Only weight 700 is ever actually used (KPI values, buttons) — 600/800
-  // were dead weight, confirmed via grep across every font-display call site.
-  weight: ['700'],
-  variable: '--font-display',
+// B Burgers brand type (same files as the mobile apps + web): Montserrat for
+// Latin, Cairo for Arabic. global.css builds --font-body / --font-display /
+// --font-brand from these two, leading with Cairo under [dir="rtl"].
+const montserrat = localFont({
+  src: [
+    { path: '../lib/assets/fonts/Montserrat_400Regular.ttf', weight: '400' },
+    { path: '../lib/assets/fonts/Montserrat_500Medium.ttf', weight: '500' },
+    { path: '../lib/assets/fonts/Montserrat_600SemiBold.ttf', weight: '600' },
+    { path: '../lib/assets/fonts/Montserrat_700Bold.ttf', weight: '700' },
+    { path: '../lib/assets/fonts/Montserrat_800ExtraBold.ttf', weight: '800' },
+  ],
+  variable: '--font-montserrat',
   display: 'swap',
 });
 
-const bodyFont = IBM_Plex_Sans_Arabic({
-  subsets: ['arabic', 'latin'],
-  // 700 added so `font-bold` body text (19 call sites) renders with a real
-  // bold file instead of the browser synthesizing a fake bold from 600.
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-body',
+const cairo = localFont({
+  src: [
+    { path: '../lib/assets/fonts/Cairo_400Regular.ttf', weight: '400' },
+    { path: '../lib/assets/fonts/Cairo_500Medium.ttf', weight: '500' },
+    { path: '../lib/assets/fonts/Cairo_700Bold.ttf', weight: '700' },
+    { path: '../lib/assets/fonts/Cairo_900Black.ttf', weight: '900' },
+  ],
+  variable: '--font-cairo',
   display: 'swap',
 });
 
@@ -30,18 +39,10 @@ const monoFont = IBM_Plex_Mono({
   display: 'swap',
 });
 
-// BTB brand wordmark font (matches the store/customer apps' Anton headline font).
-const brandFont = Anton({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-brand',
-  display: 'swap',
-});
-
 const RTL_LOCALES = new Set(['ar']);
 
 export const metadata = {
-  title: 'BTB Admin Dashboard',
+  title: 'B Burgers Admin',
   icons: { icon: '/favicon.png' },
 };
 
@@ -56,7 +57,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={dir}
-      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} ${brandFont.variable}`}
+      className={`${montserrat.variable} ${cairo.variable} ${monoFont.variable}`}
     >
       <head>
         <Script id="microsoft-clarity" strategy="afterInteractive">

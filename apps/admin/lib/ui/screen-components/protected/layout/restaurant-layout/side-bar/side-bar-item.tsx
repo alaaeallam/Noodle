@@ -21,7 +21,7 @@ function HoveredSubMenuItem({ icon, text, active }: SubMenuItemProps) {
   return (
     <div
       className={`my-2 rounded-md p-2 ${
-        active ? 'bg-gray-300' : 'hover:bg-indigo-50'
+ active ? 'bg-gray-300' : 'hover:bg-indigo-50'
       }`}
     >
       <div className="flex items-center justify-center">

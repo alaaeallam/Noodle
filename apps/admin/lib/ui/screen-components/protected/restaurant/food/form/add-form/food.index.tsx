@@ -267,7 +267,7 @@ export default function FoodDetails({
                             return (
                               <div className="flex justify-between space-x-2">
                                 <TextIconClickable
-                                  className="w-full h-fit rounded  text-black"
+                                  className="w-full h-fit rounded text-black"
                                   icon={faAdd}
                                   iconStyles={{ color: 'black' }}
                                   title={t('Add New Category')}
@@ -404,7 +404,7 @@ export default function FoodDetails({
 
                     <div className="flex justify-end mt-4">
                       <CustomButton
-                        className="w-fit h-10 bg-mango text-ink border-gray-300 px-8"
+                        className="w-fit h-10 bg-mango text-white border-gray-300 px-8"
                         label={t('Next')}
                         type="submit"
                         loading={isSubmitting}

@@ -256,7 +256,7 @@ export default function SupportCodLedgerPage() {
         {/* KPI Bar */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="bg-white border border-slate-200 rounded-lg p-3 shadow-sm">
-            <div className="text-[11px] text-slate-500 uppercase font-semibold">
+            <div className="text-[11px] text-slate-500 font-semibold">
               Tracked Riders
             </div>
             <div className="text-xl font-bold text-slate-900 mt-0.5">
@@ -264,7 +264,7 @@ export default function SupportCodLedgerPage() {
             </div>
           </div>
           <div className="bg-white border border-slate-200 rounded-lg p-3 shadow-sm">
-            <div className="text-[11px] text-slate-500 uppercase font-semibold">
+            <div className="text-[11px] text-slate-500 font-semibold">
               Total Cash In Hand
             </div>
             <div className="text-xl font-bold text-slate-900 mt-0.5 font-mono">
@@ -272,12 +272,12 @@ export default function SupportCodLedgerPage() {
             </div>
           </div>
           <div className="bg-white border border-slate-200 rounded-lg p-3 shadow-sm">
-            <div className="text-[11px] text-slate-500 uppercase font-semibold">
+            <div className="text-[11px] text-slate-500 font-semibold">
               Riders Over Limit
             </div>
             <div
               className={`text-xl font-bold mt-0.5 ${
-                overLimitCount > 0 ? 'text-rose-600' : 'text-emerald-700'
+ overLimitCount > 0 ? 'text-rose-600' : 'text-emerald-700'
               }`}
             >
               {overLimitCount}
@@ -290,7 +290,7 @@ export default function SupportCodLedgerPage() {
           {/* Left: Riders List */}
           <div className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-3 shadow-sm space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <div className="text-[11px] font-semibold text-slate-500 uppercase">
+              <div className="text-[11px] font-semibold text-slate-500 ">
                 Riders ({filteredRiders.length})
               </div>
               <input
@@ -316,8 +316,8 @@ export default function SupportCodLedgerPage() {
                       type="button"
                       onClick={() => loadLedger(r._id)}
                       className={`w-full text-left border rounded-md p-2.5 transition ${
-                        isSelected
-                          ? 'border-slate-900 bg-slate-50'
+ isSelected
+ ? 'border-slate-900 bg-slate-50'
                           : 'border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -382,7 +382,7 @@ export default function SupportCodLedgerPage() {
                       <div className="text-[11px] text-slate-500">Cash In Hand</div>
                       <div
                         className={`text-base font-bold font-mono ${
-                          ledger.rider.overLimit ? 'text-rose-600' : 'text-slate-900'
+ ledger.rider.overLimit ? 'text-rose-600' : 'text-slate-900'
                         }`}
                       >
                         {ledger.rider.codCashInHand.toFixed(2)} EGP
@@ -486,7 +486,7 @@ export default function SupportCodLedgerPage() {
 
                 {/* Entries Table */}
                 <div className="bg-white border border-slate-200 rounded-lg p-4 shadow-sm space-y-2">
-                  <div className="text-[11px] font-semibold text-slate-500 uppercase">
+                  <div className="text-[11px] font-semibold text-slate-500 ">
                     Recent Ledger Entries ({ledger.entries.length})
                   </div>
                   {ledger.entries.length === 0 ? (

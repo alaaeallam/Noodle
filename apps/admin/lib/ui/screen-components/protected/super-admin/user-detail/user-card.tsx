@@ -26,7 +26,7 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
   );
 
   return (
-    <Card header={header} className="shadow-sm border  rounded-xl"></Card>
+    <Card header={header} className="shadow-sm border rounded-xl"></Card>
   );
 };
 

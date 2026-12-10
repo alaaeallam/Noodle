@@ -12,7 +12,7 @@ export default function VendorMobilesTabs({
     <div className="flex border-b bg-gray-100 sm:hidden">
       <button
         className={`flex-1 px-4 py-2 text-center ${
-          activeTab === 'vendors'
+ activeTab === 'vendors'
             ? 'border-b-2 border-black bg-white font-bold'
             : ''
         }`}
@@ -22,7 +22,7 @@ export default function VendorMobilesTabs({
       </button>
       <button
         className={`flex-1 px-4 py-2 text-center ${
-          activeTab === 'restaurants'
+ activeTab === 'restaurants'
             ? 'border-b-2 border-black bg-white font-bold'
             : ''
         }`}

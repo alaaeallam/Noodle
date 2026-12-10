@@ -80,7 +80,7 @@ function UserTicketCard({
     <div 
       onClick={onClick} 
       className={`flex items-center border-b border-gray-200 p-3 cursor-pointer ${
-        isSelected ? 'bg-nile text-white' : 'bg-white text-black'
+ isSelected ? 'bg-nile text-white' : 'bg-white text-black'
       }`}
     >
       {/* User avatar */}
@@ -118,8 +118,8 @@ function UserTicketCard({
         {latestTicket && (
           <div className="mt-1">
             <span className={`text-xs px-2 py-0.5 rounded-full ${
-              isSelected
-                ? 'bg-gray-700 text-white'
+ isSelected
+ ? 'bg-gray-700 text-white'
                 : latestTicket.status === 'open'
                   ? 'bg-blue-100 text-blue-800'
                   : latestTicket.status === 'inProgress'

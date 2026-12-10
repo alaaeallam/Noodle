@@ -23,7 +23,7 @@ export default function StatsCard({
   const stats_card = () => (
      <div
     className={`card flex flex-col justify-between min-h-28 ${
-      isClickable ? 'cursor-pointer' : 'cursor-default'
+ isClickable ? 'cursor-pointer' : 'cursor-default'
     }`}
   >
       <div className="mb-2 flex items-center justify-between">

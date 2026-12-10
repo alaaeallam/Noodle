@@ -107,8 +107,8 @@ export default function PaymentMain() {
       <div className="w-full rounded-lg border border-gray-200 p-8 md:p-16">
         <div
           className={`grid gap-6 pb-16 ${
-            paymentMethods.length === 1
-              ? 'grid-cols-1 place-items-center'
+ paymentMethods.length === 1
+ ? 'grid-cols-1 place-items-center'
               : 'grid-cols-1 sm:grid-cols-2'
           }`}
         >

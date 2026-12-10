@@ -188,7 +188,7 @@ export default function LoginEmailPasswordMain() {
                       </div>
 
                       <CustomButton
-                        className="hover-border-black h-10 w-full border border-black bg-[#18181B] px-32 text-white hover:bg-white hover:text-black"
+                        className="h-12 w-full rounded-btn border border-mango bg-mango px-32 text-white hover:bg-[#005A54]"
                         label="Login"
                         type="submit"
                         loading={loginLoading}

@@ -292,7 +292,7 @@ onSubmit={async (values, { setSubmitting }) => {
                   />
 
                   <button
-                    className="float-end my-2 block rounded-md bg-mango px-12 py-2 text-ink"
+                    className="float-end my-2 block rounded-md bg-mango px-12 py-2 text-white"
                     disabled={
                       isSubmitting || createCuisineLoading || editCuisineLoading
                     }
